@@ -1,0 +1,346 @@
+---
+// The home page's live graphic: a Gaussian process forecasting a daily closing price.
+// Prices are a saved snapshot in src/data/stock-*.json; nothing is fetched in the browser.
+import nvda from '../data/stock-nvda.json';
+import { fullDate } from '../lib/format';
+
+const through = fullDate(new Date(nvda.asOf));
+---
+
+<figure id="hero-stock" class="border-t border-hairline" data-hero-stock>
+  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-hairline px-6 py-3 text-sm sm:px-10 lg:px-14">
+    <div class="flex gap-1" role="group" aria-label="Stock">
+      <button type="button" class="stock-tab" data-ticker="NVDA" aria-pressed="true">NVIDIA</button>
+      <button type="button" class="stock-tab" data-ticker="MSFT" aria-pressed="false">Microsoft</button>
+    </div>
+    <span class="flex flex-wrap items-center gap-3">
+      <button type="button" class="stock-button stock-button--main" data-next>Add next close</button>
+      <button type="button" class="stock-button" data-all>Add all</button>
+      <button type="button" class="stock-button" data-reset>Reset</button>
+    </span>
+  </div>
+
+  <div class="relative h-[300px] bg-paper sm:h-[320px] lg:h-[clamp(300px,40vh,420px)]">
+    <canvas
+      class="block size-full cursor-crosshair touch-manipulation"
+      role="img"
+      aria-label="Daily closing prices followed by many possible price paths drawn from a Gaussian process. The paths gather at each real close you add."
+    ></canvas>
+  </div>
+
+  <figcaption class="border-t border-hairline px-6 py-3 text-sm sm:px-10 lg:px-14">
+    <p aria-live="polite" data-summary></p>
+    <p class="mt-1 min-h-[1.5em] font-medium text-signal-deep" aria-live="polite" data-verdict></p>
+    <div class="mt-1 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 text-xs leading-relaxed text-muted">
+      <p>
+        Click any day right of the dashed line to add its real close; click it again to remove it. A teaching demo of a
+        Gaussian process, not investment advice. Daily closes from Yahoo Finance through {through}.
+      </p>
+      <a href="/teaching/regression-rope/" class="text-signal-deep underline underline-offset-4">How Gaussian processes work</a>
+    </div>
+  </figcaption>
+</figure>
+<noscript><style>#hero-stock { display: none; }</style></noscript>
+
+<style>
+  .stock-tab,
+  .stock-button {
+    cursor: pointer;
+    border: 1px solid var(--color-hairline);
+    padding: 0.4rem 0.85rem;
+  }
+  .stock-tab:hover,
+  .stock-button:hover {
+    border-color: var(--color-ink);
+  }
+  .stock-tab[aria-pressed='true'],
+  .stock-button--main {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-sheet);
+  }
+  .stock-button:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+</style>
+
+<script>
+  import nvda from '../data/stock-nvda.json';
+  import msft from '../data/stock-msft.json';
+  import { condition, fit, predict, samples, type Fit } from '../lib/price-gp';
+
+  const HOLDOUT = 35; // real closes held back for the visitor to add, in any order
+  const BEYOND = 5; // trading days shown after the last real close
+  const HISTORY = HOLDOUT + BEYOND; // closes shown before the start, so it sits mid-chart
+  const CURVES = 40; // functions drawn from the posterior
+  const stocks = { NVDA: nvda, MSFT: msft };
+  type Ticker = keyof typeof stocks;
+
+  const root = document.querySelector<HTMLElement>('[data-hero-stock]');
+  if (root) {
+    const canvas = root.querySelector('canvas')!;
+    const context = canvas.getContext('2d')!;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+    const verdict = root.querySelector<HTMLElement>('[data-verdict]')!;
+    const nextButton = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const allButton = root.querySelector<HTMLButtonElement>('[data-all]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-ticker]')];
+    const styles = getComputedStyle(document.documentElement);
+    const colour = (name: string) => styles.getPropertyValue(name).trim();
+    const ink = colour('--color-ink');
+    const muted = colour('--color-muted');
+    const signal = colour('--color-signal');
+    const hairline = colour('--color-hairline');
+    const mono = colour('--font-mono');
+
+    let ticker: Ticker = 'NVDA';
+    const pinned = new Set<number>(); // days after the start whose real close has been added
+    let hover: number | null = null;
+    let width = 0;
+    let height = 0;
+    let base: Fit; // settings chosen once, from the closes before the start
+    let startStd = 0;
+    let scene: ReturnType<typeof predict>;
+    let curves: number[][] = [];
+    let axis = { low: 0, high: 1 };
+
+    const money = (value: number) => `$${value.toFixed(value < 1000 ? 2 : 0)}`;
+    const shortDate = (iso: string) =>
+      new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+    const data = () => stocks[ticker];
+    const final = () => data().close.length - 1;
+    const start = () => final() - HOLDOUT;
+    const firstDay = () => start() - HISTORY;
+    const lastDay = () => final() + BEYOND;
+    const forecastDays = () => Array.from({ length: lastDay() - start() + 1 }, (_, i) => start() + i);
+    const history = () => data().close.slice(0, start() + 1).map((price, day) => ({ day, price }));
+    const model = () =>
+      condition([...history(), ...[...pinned].sort((a, b) => a - b).map((day) => ({ day, price: data().close[day] }))], base);
+    // Average spread over the forecast window, the headline measure of uncertainty.
+    const spread = (std: number[]) => std.reduce((a, b) => a + b, 0) / std.length;
+
+    const inset = { left: 8, right: 62, top: 14, bottom: 26 };
+    const px = (day: number) => inset.left + ((day - firstDay()) / (lastDay() - firstDay())) * (width - inset.left - inset.right);
+    const py = (price: number) => inset.top + (1 - (price - axis.low) / (axis.high - axis.low)) * (height - inset.top - inset.bottom);
+
+    function line(points: [number, number][]) {
+      context.beginPath();
+      for (const [day, price] of points) context.lineTo(px(day), py(price));
+      context.stroke();
+    }
+
+    function dot(day: number, price: number, radius: number) {
+      context.beginPath();
+      context.arc(px(day), py(price), radius, 0, Math.PI * 2);
+      context.fillStyle = ink;
+      context.fill();
+    }
+
+    function draw() {
+      if (!width || !scene) return;
+      const days = forecastDays();
+      const { low, high } = axis;
+      context.clearRect(0, 0, width, height);
+      context.font = `11px ${mono}`;
+      context.textBaseline = 'middle';
+
+      // Price gridlines at round numbers.
+      const rough = (high - low) / 4;
+      const unit = 10 ** Math.floor(Math.log10(rough));
+      const step = [1, 2, 2.5, 5, 10].map((m) => m * unit).find((s) => s >= rough)!;
+      context.lineWidth = 1;
+      context.textAlign = 'left';
+      for (let price = Math.ceil(low / step) * step; price < high; price += step) {
+        const y = Math.round(py(price)) + 0.5;
+        context.strokeStyle = hairline;
+        context.beginPath();
+        context.moveTo(0, y);
+        context.lineTo(width - inset.right + 6, y);
+        context.stroke();
+        context.fillStyle = muted;
+        context.fillText(`$${price.toFixed(0)}`, width - inset.right + 12, y);
+      }
+
+      // Date labels: the history, then the end of the closes that can be added.
+      context.textAlign = 'center';
+      context.fillStyle = muted;
+      const every = width < 600 ? 25 : 12;
+      for (let day = start(); day >= firstDay() + 4; day -= every) {
+        context.fillText(shortDate(data().dates[day]), px(day), height - 11);
+      }
+      // The same spacing after the start, or just the day under the pointer.
+      if (hover === null) {
+        for (let day = start() + every; day <= final(); day += every) {
+          context.fillText(shortDate(data().dates[day]), px(day), height - 11);
+        }
+      } else {
+        context.fillStyle = ink;
+        context.fillText(shortDate(data().dates[hover]), px(hover), height - 11);
+      }
+
+      context.save();
+      context.beginPath();
+      context.rect(0, 0, width - inset.right + 6, height - inset.bottom);
+      context.clip();
+
+      if (hover !== null) {
+        context.fillStyle = ink;
+        context.globalAlpha = 0.07;
+        const column = px(start() + 1) - px(start());
+        context.fillRect(px(hover) - column / 2, 0, column, height);
+        context.globalAlpha = 1;
+      }
+
+      // A faint 95% range, which tightens as closes are added.
+      context.beginPath();
+      days.forEach((day, i) => context.lineTo(px(day), py(Math.exp(scene.mean[i] + 1.96 * scene.std[i]))));
+      for (let i = days.length - 1; i >= 0; i--) context.lineTo(px(days[i]), py(Math.exp(scene.mean[i] - 1.96 * scene.std[i])));
+      context.closePath();
+      context.fillStyle = signal;
+      context.globalAlpha = 0.08;
+      context.fill();
+
+      // The family of functions consistent with the known closes.
+      context.strokeStyle = signal;
+      context.lineWidth = 1;
+      context.globalAlpha = 0.4;
+      for (const curve of curves) line(days.map((day, i) => [day, curve[i]]));
+      context.globalAlpha = 1;
+
+      // Known closes join the price line wherever two neighbouring days are both known.
+      context.strokeStyle = ink;
+      context.lineWidth = 2;
+      line(history().slice(firstDay()).map((p) => [p.day, p.price]));
+      for (const day of pinned) {
+        const previous = day - 1;
+        if (previous === start() || pinned.has(previous)) {
+          line([
+            [previous, data().close[previous]],
+            [day, data().close[day]],
+          ]);
+        }
+      }
+      context.restore();
+
+      // Where the starting data ends.
+      context.strokeStyle = muted;
+      context.lineWidth = 1;
+      context.setLineDash([4, 4]);
+      context.beginPath();
+      context.moveTo(px(start()), 0);
+      context.lineTo(px(start()), height - inset.bottom);
+      context.stroke();
+      context.setLineDash([]);
+
+      dot(start(), data().close[start()], 4);
+      for (const day of pinned) dot(day, data().close[day], 3);
+    }
+
+    function update() {
+      const posterior = model();
+      scene = predict(posterior, forecastDays());
+      curves = samples(posterior, start(), lastDay(), CURVES);
+      const left = Math.round((100 * spread(scene.std)) / startStd);
+      summary.textContent =
+        `${pinned.size} of ${HOLDOUT} real closes added after ${shortDate(data().dates[start()])}. ` +
+        `Average uncertainty is ${left}% of where it started.`;
+      const done = pinned.size >= HOLDOUT;
+      nextButton.disabled = done;
+      allButton.disabled = done;
+      nextButton.textContent = done ? 'All closes added' : 'Add next close';
+      for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.ticker === ticker));
+      draw();
+    }
+
+    function reset() {
+      pinned.clear();
+      hover = null;
+      verdict.textContent = '';
+      base = fit(history());
+      scene = predict(condition(history(), base), forecastDays());
+      startStd = spread(scene.std);
+      // A fixed price axis per stock, so adding a close never rescales the chart.
+      const shown = data().close.slice(firstDay());
+      const edges = forecastDays().flatMap((_, i) => [-1.96, 1.96].map((z) => Math.exp(scene.mean[i] + z * scene.std[i])));
+      axis = { low: Math.min(...shown, ...edges) * 0.94, high: Math.max(...shown, ...edges) * 1.06 };
+      update();
+    }
+
+    function add(day: number) {
+      // Compare the close with what the model expected for that day just before seeing it.
+      const before = predict(model(), [day]);
+      const actual = data().close[day];
+      const low = Math.exp(before.mean[0] - 1.96 * before.std[0]);
+      const high = Math.exp(before.mean[0] + 1.96 * before.std[0]);
+      verdict.textContent =
+        `${shortDate(data().dates[day])} closed at ${money(actual)}, ` +
+        `${actual >= low && actual <= high ? 'inside' : 'outside'} the 95% range of ${money(low)} to ${money(high)}.`;
+      pinned.add(day);
+      update();
+    }
+
+    const dayAt = (event: MouseEvent) => {
+      const box = canvas.getBoundingClientRect();
+      const span = width - inset.left - inset.right;
+      return Math.round(firstDay() + ((event.clientX - box.left - inset.left) / span) * (lastDay() - firstDay()));
+    };
+
+    canvas.addEventListener('click', (event) => {
+      const day = dayAt(event);
+      if (day <= start()) return;
+      if (day > final()) {
+        verdict.textContent = `No real close after ${shortDate(data().dates[final()])} yet.`;
+        return;
+      }
+      if (pinned.delete(day)) {
+        verdict.textContent = `Removed ${shortDate(data().dates[day])}.`;
+        update();
+      } else {
+        add(day);
+      }
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      const day = dayAt(event);
+      const next = day > start() && day <= final() ? day : null;
+      if (next !== hover) {
+        hover = next;
+        draw();
+      }
+    });
+    canvas.addEventListener('pointerleave', () => {
+      hover = null;
+      draw();
+    });
+
+    nextButton.addEventListener('click', () => {
+      for (let day = start() + 1; day <= final(); day++) {
+        if (!pinned.has(day)) return add(day);
+      }
+    });
+    allButton.addEventListener('click', () => {
+      for (let day = start() + 1; day <= final(); day++) pinned.add(day);
+      verdict.textContent = '';
+      update();
+    });
+    root.querySelector('[data-reset]')!.addEventListener('click', reset);
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => {
+        ticker = tab.dataset.ticker as Ticker;
+        reset();
+      });
+    }
+
+    reset();
+    new ResizeObserver(() => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw();
+    }).observe(canvas);
+  }
+</script>

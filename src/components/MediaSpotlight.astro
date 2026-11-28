@@ -56,8 +56,8 @@ const { slides } = Astro.props;
     ))}
   </div>
   <div class="spotlight-intro">
-    <p class="micro-label spotlight-eyebrow">Media <span lang="ja">メディア</span></p>
-    <h1>Ideas in<br />the <span>conversation.</span></h1>
+    <p class="micro-label spotlight-eyebrow">Media</p>
+    <h1>Media and talks</h1>
     <span aria-hidden="true" class="spotlight-rule"></span>
     <p class="spotlight-description">Interviews, columns, and conversations on AI, business, and the technology shaping Mexico’s future.</p>
     <a href="#media-inquiries" class="spotlight-contact">Media &amp; speaking inquiries <span aria-hidden="true">↗</span></a>
@@ -128,22 +128,14 @@ const { slides } = Astro.props;
     pointer-events: none;
   }
   .spotlight-eyebrow {
-    display: flex;
-    gap: 1rem;
     color: #f9a28e;
   }
-  .spotlight-eyebrow span { color: rgb(245 243 238 / 65%); }
   .spotlight-intro h1 {
     margin-top: 1.5rem;
     font-size: clamp(2.75rem, 5.5vw, 5rem);
     font-weight: 600;
     line-height: 1.02;
     letter-spacing: -0.035em;
-  }
-  .spotlight-intro h1 span {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-style: italic;
   }
   .spotlight-rule {
     display: block;

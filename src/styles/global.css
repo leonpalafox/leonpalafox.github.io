@@ -52,11 +52,6 @@ html {
   font-weight: 500;
 }
 
-@utility vertical-text {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-}
-
 /* Long-form article body (blog posts) */
 .prose-post {
   font-family: var(--font-serif);

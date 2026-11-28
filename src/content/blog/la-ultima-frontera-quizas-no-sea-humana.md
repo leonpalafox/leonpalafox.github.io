@@ -1,5 +1,5 @@
 ---
-title: "La última frontera quizas no sea humana"
+title: "La última frontera quizás no sea humana"
 description: "La IA ya resuelve problemas que llevaban décadas abiertos. Quizá la frontera del conocimiento deje de ser humana."
 pubDate: 2026-09-13
 lang: es

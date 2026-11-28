@@ -3,8 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import heroCollage from '../assets/hero-collage.jpg';
-import bioPhoto from '../assets/bio-photo.jpg';
+import portrait from '../assets/about-portrait.jpg';
 
 const logos = import.meta.glob<ImageMetadata>('../assets/logos/*.{png,jpg}', {
   eager: true,
@@ -16,15 +15,13 @@ const facets = [
   {
     id: 'research',
     en: 'Research',
-    jp: '研究',
-    glyph: '研',
-    title: 'Where data meets complex systems',
-    lead: 'Applied machine learning, pointed at whatever field has the hardest data.',
+    title: 'Machine learning research',
+    lead: 'Applied to neuroscience, astronomy, planetary science and fintech.',
     items: [
       '<strong>Neuroscience</strong> — endovascular EEG signal quality at UCLA',
       '<strong>Astrophysics</strong> — searching for exoplanets with deep learning',
       '<strong>Planetary science</strong> — MarsNet: CNNs on HiRISE imagery of Mars',
-      '<strong>Finance</strong> — recommender systems and decision analytics for retail investors',
+      '<strong>Fintech</strong> — machine learning for personalization, recommendations and decision analytics',
     ],
     href: '/publications/',
     linkLabel: 'Publications',
@@ -37,10 +34,8 @@ const facets = [
   {
     id: 'academia',
     en: 'Academia',
-    jp: '学界',
-    glyph: '学',
     title: 'UNAM → Tokyo → UCLA → Arizona',
-    lead: 'Trained across three continents, funded by Japan, seasoned in the American Southwest.',
+    lead: 'Trained in Mexico, Japan and the US. PhD in Tokyo on a Japanese government (MEXT) scholarship.',
     items: [
       "<strong>B.Eng, UNAM</strong> — Magna Cum Laude, Medalla Gabino Barreda (top of class)",
       "<strong>M.Sc &amp; PhD, University of Tokyo</strong> — ML for bioinformatics, Monbukagakusho (MEXT) scholar",
@@ -53,25 +48,23 @@ const facets = [
       'PhD thesis: reverse-engineering gene regulatory networks with evolutionary and swarm methods',
       'Today: Deep Learning and ML 2 at Universidad Panamericana; Deep RL at Colegio de Matemáticas Bourbaki',
     ],
-    stat: '3 continents · MEXT scholar',
+    stat: 'Mexico · Japan · US · MEXT scholar',
   },
   {
     id: 'industry',
     en: 'Industry',
-    jp: '産業',
-    glyph: '産',
-    title: 'A decade of AI that ships',
-    lead: 'Models are the easy part; the job is products that move real money responsibly.',
+    title: 'Banking, pharma and fintech',
+    lead: 'I lead teams that put machine learning models into production.',
     items: [
       '<strong>"Genome"</strong> — investor-profile projects powering personalization at GBM',
-      '<strong>Recommenders</strong> — KNN, ALS, and BM25 with embeddings, in production',
-      '<strong>Mechagodzilla</strong> — the experimentation layer that keeps it all honest',
+      '<strong>Machine learning</strong> — embeddings and recommenders (KNN, ALS, BM25) in production',
+      '<strong>Mechagodzilla</strong> — our experimentation platform',
       '<strong>Previously</strong> — Novartis, Algorithia (Grupo Salinas), Banorte',
     ],
     href: '#timeline',
     linkLabel: 'Full timeline',
     more: [
-      'Built and led data science teams across banking, pharma, and retail investing',
+      'Built and led data science teams across banking, pharma and fintech',
       'Stack: AWS pipelines, embedding services, experimentation and telemetry layers',
     ],
     stat: 'GBM · Novartis · Salinas · Banorte',
@@ -80,6 +73,7 @@ const facets = [
 
 const timeline = [
   { from: '2025.07', to: 'Present', role: 'AI Innovation Lab Director', org: 'GBM', logo: logo('gbm.png'), current: true },
+  { from: '', to: 'Present', role: 'Lecturer, Deep Learning & Machine Learning', org: 'Universidad Panamericana', logo: logo('up.png'), current: true },
   { from: '2024.05', to: '2025.07', role: 'AI Innovation Lab Director', org: 'Novartis', logo: logo('novartis.png') },
   { from: '2022.10', to: '2024.05', role: 'AI Head', org: 'Algorithia (Grupo Salinas)', logo: logo('algorithia.png') },
   { from: '2021.07', to: '2022.10', role: 'Machine Learning Director', org: 'Banorte Financial Group', logo: logo('banorte.png') },
@@ -101,77 +95,30 @@ const timeline = [
   title="León Palafox — Director, AI Innovation Lab at GBM"
   description="Director of the AI Innovation Lab at GBM, PhD from the University of Tokyo, lecturer at Universidad Panamericana, and columnist at El Financiero."
 >
-  <!-- Collage hero: recreates assets/hero_anout.png as a live composition.
-       Both crops below are lazy on purpose: whichever one CSS hides is never
-       downloaded, and the visible one still starts as soon as layout runs. -->
+  <!-- Hero: the whole photo, melting into the paper behind the introduction. -->
   <section class="relative overflow-hidden border-b border-hairline bg-[#f4ebd7]">
-    <!-- Collage panel (lg+): owns the right side, melts into the paper on its left edge -->
     <Image
-      src={heroCollage}
-      alt=""
-      aria-hidden="true"
-      widths={[640, 1280]}
-      sizes="(min-width: 1024px) 44vw, 100vw"
-      loading="lazy"
-      class="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[44%] object-cover object-right lg:block [mask-image:linear-gradient(to_left,#000_72%,transparent_100%)]"
+      src={portrait}
+      alt="León Palafox in the Formula 1 pit lane"
+      widths={[640, 960, 1280, 1542]}
+      sizes="(min-width: 1024px) 760px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="about-photo aspect-[4/3] w-full object-cover object-left lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:h-full lg:w-[50%]"
     />
 
-    <!-- Banner crop of the collage (below lg) -->
-    <Image
-      src={heroCollage}
-      alt="Paper collage of neural networks, market charts, books, and Mexico City architecture"
-      widths={[768, 1280, 1672]}
-      sizes="100vw"
-      loading="lazy"
-      class="h-56 w-full object-cover object-right sm:h-72 lg:hidden"
-    />
-
-    <!-- Drafting-sketch decorations -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden lg:block">
-      <div
-        class="absolute left-10 top-[52%] h-16 w-20 opacity-45"
-        style="background-image: radial-gradient(var(--color-ink) 1px, transparent 1px); background-size: 9px 9px;"
-      >
-      </div>
-      <div class="absolute -bottom-16 -left-12 size-44 rounded-full border border-ink/25"></div>
-      <div class="absolute bottom-24 left-16 size-14 rounded-full border border-ink/20"></div>
-      <svg class="absolute left-[52%] top-14 size-4 opacity-40" viewBox="0 0 16 16">
-        <path d="M8 0 V16 M0 8 H16" stroke="var(--color-ink)" stroke-width="1"></path>
-      </svg>
-    </div>
-
-    <div class="relative flex flex-col px-6 py-12 sm:px-10 lg:min-h-[520px] lg:w-[62%] lg:px-14 lg:py-14">
+    <div class="relative flex flex-col justify-center px-6 pb-12 pt-4 sm:px-10 lg:ml-auto lg:min-h-[580px] lg:w-[48%] lg:py-14 lg:pl-0 lg:pr-14">
       <header data-reveal>
-        <p class="micro-label flex items-center gap-3 text-signal-deep">
-          <span>About</span>
-          <span lang="ja" class="text-muted tracking-[0.2em]">略歴</span>
-        </p>
+        <p class="micro-label text-signal-deep">About</p>
         <h1 class="mt-5 text-4xl font-semibold leading-[1.02] tracking-[-0.02em] sm:text-5xl">Hi, I'm León Palafox.</h1>
         <span aria-hidden="true" class="mt-6 block h-[3px] w-14 bg-signal"></span>
       </header>
 
-      <div class="mt-12 flex flex-col gap-10 sm:flex-row sm:items-end lg:gap-12">
-        <!-- Portrait in a drafting frame -->
-        <figure data-reveal style="--reveal-delay: 130ms" class="relative w-44 shrink-0">
-          <span aria-hidden="true" class="absolute -left-6 -top-3 h-px w-[calc(100%+3rem)] bg-ink/30"></span>
-          <span aria-hidden="true" class="absolute -top-6 -left-3 h-[calc(100%+3rem)] w-px bg-ink/30"></span>
-          <span aria-hidden="true" class="absolute -bottom-3 -right-6 h-px w-[calc(100%+3rem)] bg-ink/30"></span>
-          <span aria-hidden="true" class="absolute -bottom-6 -right-3 h-[calc(100%+3rem)] w-px bg-ink/30"></span>
-          <Image
-            src={bioPhoto}
-            alt="Portrait of León Palafox"
-            widths={[176, 352]}
-            sizes="176px"
-            loading="eager"
-            class="aspect-[4/5] w-full object-cover mix-blend-multiply grayscale sepia-[.28] contrast-105"
-          />
-        </figure>
-
-        <div data-reveal style="--reveal-delay: 260ms" class="max-w-md space-y-0 text-[0.98rem] leading-[1.75]">
+      <div data-reveal style="--reveal-delay: 260ms" class="mt-8 max-w-md space-y-0 text-[0.98rem] leading-[1.75]">
           <p>
             I'm the <strong>Director of the AI Innovation Lab at <a class="text-signal-deep underline underline-offset-3 hover:text-signal" href="https://www.gbm.com/">GBM</a></strong>,
-            where I lead large-scale personalization, recommender systems, embeddings, and experimentation
-            platforms for retail investing.
+            where I lead machine learning for fintech, including large-scale personalization, recommender systems,
+            embeddings and experimentation platforms.
           </p>
           <span aria-hidden="true" class="my-5 block h-[2px] w-10 bg-[#c0952f]"></span>
           <p>
@@ -181,7 +128,6 @@ const timeline = [
             innovation.
           </p>
           <SocialLinks profilesOnly class="mt-7" />
-        </div>
       </div>
     </div>
   </section>
@@ -200,18 +146,8 @@ const timeline = [
               aria-hidden="true"
               class="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-signal transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
             />
-            <span
-              lang="ja"
-              aria-hidden="true"
-              class="pointer-events-none absolute -bottom-7 -right-3 select-none overflow-hidden text-[7.5rem] font-semibold leading-none text-ink/[0.05]"
-            >
-              {facet.glyph}
-            </span>
 
-            <p class="micro-label flex items-center gap-3 text-signal-deep">
-              <span>{facet.en}</span>
-              <span lang="ja" class="text-muted tracking-[0.2em]">{facet.jp}</span>
-            </p>
+            <p class="micro-label text-signal-deep">{facet.en}</p>
             <h2 class="mt-3 text-xl font-semibold tracking-tight">
               {facet.title}
               <span
@@ -280,12 +216,12 @@ const timeline = [
                 <span class="size-10 shrink-0" />
               )}
               <span class="micro-label hidden w-44 shrink-0 text-muted transition-colors duration-300 sm:block group-hover:text-signal">
-                {item.from} — {item.to}
+                {item.from ? `${item.from} — ${item.to}` : item.to}
               </span>
               <span class="flex-1 leading-snug">
                 {item.role} <span class="text-muted">· {item.org}</span>
                 <span class="micro-label mt-0.5 block text-muted sm:hidden">
-                  {item.from} — {item.to}
+                  {item.from ? `${item.from} — ${item.to}` : item.to}
                 </span>
               </span>
               {item.current && (
@@ -303,6 +239,20 @@ const timeline = [
 </Base>
 
 <style is:global>
+  /* Phones: the photo sits on top and fades out below. Wide screens: it fades out before the text starts. */
+  .about-photo {
+    filter: saturate(0.75) sepia(0.18);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+  @media (min-width: 1024px) {
+    .about-photo {
+      mask-image:
+        linear-gradient(to right, #000 48%, transparent 98%),
+        linear-gradient(to bottom, transparent, #000 14%, #000 70%, transparent);
+      mask-composite: intersect;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     body.reveal-armed [data-reveal] {
       opacity: 0;

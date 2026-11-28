@@ -84,11 +84,11 @@ const leadCoverPortrait = leadCover ? leadCover.src.height > leadCover.src.width
 ---
 
 <section aria-labelledby="writing-title" class="border-t border-hairline bg-sheet">
-  <div class="px-6 py-16 sm:px-10 lg:px-14 lg:py-24">
+  <div class="px-6 pb-16 pt-10 sm:px-10 lg:px-14 lg:pb-24">
     <header class="section-header">
       <div>
-        <p class="micro-label text-signal-deep">Latest writing <span aria-hidden="true">/</span> <span lang="ja">最新</span></p>
-        <h2 id="writing-title" class="section-title">Ideas worth examining.</h2>
+        <p class="micro-label text-signal-deep">Latest writing</p>
+        <h2 id="writing-title" class="section-title">Recent columns</h2>
       </div>
       <div class="section-intro">
         <p>Essays on artificial intelligence, finance, technology, and the decisions shaping Mexico.</p>
@@ -175,11 +175,6 @@ const leadCoverPortrait = leadCover ? leadCover.src.height > leadCover.src.width
         })
       }
     </div>
-
-    <footer class="section-footer">
-      <p class="micro-label text-muted">Six recent columns · Updated as published</p>
-      <p class="micro-label text-muted"><span lang="ja">改善</span> · Mexico City</p>
-    </footer>
   </div>
 </section>
 
@@ -187,17 +182,16 @@ const leadCoverPortrait = leadCover ? leadCover.src.height > leadCover.src.width
   .section-header {
     display: grid;
     gap: 2rem;
-    margin-bottom: clamp(3rem, 7vw, 5rem);
+    margin-bottom: 2rem;
   }
 
   .section-title {
-    max-width: 10ch;
     margin-top: 0.8rem;
     font-family: var(--font-serif);
-    font-size: clamp(2.8rem, 7vw, 5.75rem);
-    font-weight: 500;
-    line-height: 0.94;
-    letter-spacing: -0.055em;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 520;
+    line-height: 1;
+    letter-spacing: -0.04em;
     text-wrap: balance;
   }
 
@@ -401,14 +395,6 @@ const leadCoverPortrait = leadCover ? leadCover.src.height > leadCover.src.width
   .article-card:hover .article-cover :global(img) {
     filter: grayscale(0.2) contrast(0.96);
     transform: scale(1.015);
-  }
-
-  .section-footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 1.5rem;
   }
 
   @media (min-width: 768px) {

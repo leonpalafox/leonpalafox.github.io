@@ -24,10 +24,10 @@ interface Props {
 
 const {
   title,
-  description = 'León Palafox — AI strategy and recommender systems for finance. Director of the AI Innovation Lab at GBM, professor, and columnist at El Financiero.',
+  description = 'León Palafox — machine learning systems for fintech. Director of the AI Innovation Lab at GBM, lecturer, and columnist at El Financiero.',
   lang = 'en',
   ogImage = '/images/og-default.jpg',
-  ogImageAlt = 'León Palafox — AI strategy and recommender systems for finance',
+  ogImageAlt = 'León Palafox — machine learning systems for fintech',
   ogImageWidth = 1200,
   ogImageHeight = 630,
   ogType = 'website',
@@ -49,7 +49,7 @@ const personJsonLd = {
   name: 'León Palafox',
   alternateName: 'Leon Palafox',
   description:
-    'León Palafox is an AI leader in Mexico focused on financial AI, recommender systems, personalization engines, MLOps, experimentation, and AI strategy.',
+    'León Palafox is an AI leader in Mexico focused on machine learning for fintech, recommender systems, personalization engines, MLOps, experimentation, and AI strategy.',
   jobTitle: 'Director, AI Innovation Lab',
   knowsAbout: [
     'Artificial intelligence',
@@ -167,22 +167,6 @@ breadcrumbs.push({ name: pageNames[path] ?? title.replace(/ — León Palafox$/,
   </head>
   <body class="bg-paper font-sans text-ink antialiased">
     <div class="relative mx-auto max-w-[1480px]">
-      <!-- Left margin rail: rising signal, per the identity mockup -->
-      <div
-        aria-hidden="true"
-        class="absolute inset-y-0 left-0 hidden w-24 flex-col items-center justify-between py-16 xl:flex"
-      >
-        <div class="flex flex-col items-center gap-6">
-          <span class="h-16 w-px bg-ink/30"></span>
-          <span class="vertical-text text-sm tracking-[0.4em] text-ink/80" lang="ja">上昇する信号</span>
-          <span class="h-10 w-px bg-ink/30"></span>
-          <span class="vertical-text micro-label text-signal-deep">Rising Signal</span>
-        </div>
-        <span class="border border-signal px-2 py-2.5 text-center text-sm leading-6 text-signal-deep" lang="ja">
-          改<br />善
-        </span>
-      </div>
-
       <div class="min-h-screen bg-sheet xl:mx-24 xl:border-x xl:border-hairline">
         <a
           href="#main"

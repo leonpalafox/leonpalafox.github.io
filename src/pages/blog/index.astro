@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getAsset } from '../../lib/assets';
-import { kanjiYear, monthDay } from '../../lib/format';
+import { monthDay } from '../../lib/format';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -45,7 +45,7 @@ const blogJsonLd = {
   '@id': new URL('/blog/#collection', Astro.site).toString(),
   url: new URL('/blog/', Astro.site).toString(),
   name: 'León Palafox — Blog on AI & Data Strategy',
-  description: 'Columns and notes on AI, data strategy, and innovation — most published in El Financiero.',
+  description: 'Columns and notes on AI and data, in Spanish and English. Many ran in El Financiero.',
   inLanguage: ['en', 'es'],
   isPartOf: { '@type': 'WebSite', name: 'León Palafox', url: Astro.site.toString() },
   mainEntity: {
@@ -64,22 +64,18 @@ const blogJsonLd = {
 
 <Base
   title="León Palafox — Blog on AI & Data Strategy"
-  description="Columns and notes on AI, data strategy, and innovation — most published in El Financiero."
+  description="Columns and notes on AI and data, in Spanish and English. Many ran in El Financiero."
 >
   <script type="application/ld+json" set:html={JSON.stringify(blogJsonLd).replace(/</g, '\\u003c')} />
   <PageHero
     eyebrow="Blog"
-    jp="記事"
     title="Writing"
-    description="Columns and notes on AI, data strategy, and innovation. Most of these ran in El Financiero, so the majority are in Spanish."
+    description="Columns and notes on AI and data, in Spanish and English. Many ran in El Financiero."
   />
 
   {/* Revealed by the script below; without JavaScript the full list simply shows. */}
   <div class="topic-filter border-b border-hairline px-6 py-5 sm:px-10 lg:px-14" data-topic-filter hidden>
-    <p id="topic-filter-label" class="micro-label mb-3 flex items-center gap-3 text-muted">
-      <span>Filter by topic</span>
-      <span lang="ja" class="tracking-[0.2em]">分類</span>
-    </p>
+    <p id="topic-filter-label" class="micro-label mb-3 text-muted">Filter by topic</p>
     <ul class="flex flex-wrap gap-2" aria-labelledby="topic-filter-label">
       <li>
         <button type="button" class="topic-chip" data-topic="all" aria-pressed="true">
@@ -104,9 +100,6 @@ const blogJsonLd = {
       <section data-year-section class="border-b border-hairline px-6 py-10 last:border-b-0 sm:px-10 lg:px-14">
         <h2 class="flex items-baseline gap-4">
           <span class="text-3xl font-semibold tracking-tight">{year}</span>
-          <span lang="ja" class="text-sm text-muted">
-            {kanjiYear(yearPosts[0].data.pubDate)}
-          </span>
           <span aria-hidden="true" class="inline-block size-1.5 translate-y-[-2px] rounded-full bg-signal" />
         </h2>
         <ul class="mt-6 divide-y divide-hairline">

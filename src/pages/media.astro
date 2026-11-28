@@ -35,7 +35,7 @@ const publications = [
   },
 ];
 
-const columns = [
+const earlierColumns = [
   {
     year: '2025',
     items: [
@@ -76,6 +76,22 @@ const columns = [
       },
     ],
   },
+];
+
+// Columns from 2026 on come from the blog collection, so this list stays current.
+const columnDate = new Intl.DateTimeFormat('en', { month: 'short', day: '2-digit', timeZone: 'UTC' });
+const collectionColumns = (
+  await getCollection('blog', (post) => post.data.sourceName === 'El Financiero' && post.data.pubDate.getUTCFullYear() >= 2026)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const columnYears = [...new Set(collectionColumns.map((post) => String(post.data.pubDate.getUTCFullYear())))];
+const columns = [
+  ...columnYears.map((year) => ({
+    year,
+    items: collectionColumns
+      .filter((post) => String(post.data.pubDate.getUTCFullYear()) === year)
+      .map((post) => ({ title: post.data.title, date: columnDate.format(post.data.pubDate), href: post.data.source! })),
+  })),
+  ...earlierColumns,
 ];
 
 const talks = [
@@ -341,8 +357,7 @@ const postDate = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric',
   </section>
 
   <section aria-labelledby="talks" class="media-section border-b border-hairline">
-    <SectionHeading title="Behind the microphone" id="talks" />
-    <p class="mt-6 max-w-2xl leading-relaxed text-muted">Longer conversations on data, the possibilities of AI, and the people putting it to work.</p>
+    <SectionHeading title="Podcasts and talks" id="talks" />
     <div class="mt-8 grid border-l border-t border-hairline md:grid-cols-2">
       {talks.map((talk, index) => (
         <a href={talk.href} class="group flex gap-5 border-b border-r border-hairline p-6 transition-colors hover:bg-paper sm:p-8">
@@ -362,9 +377,9 @@ const postDate = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric',
   <section aria-labelledby="columns" class="media-section border-b border-hairline">
     <div class="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
       <div>
-        <SectionHeading title="A regular point of view" id="columns" />
+        <SectionHeading title="Columns" id="columns" />
         <p class="mt-6 font-serif text-3xl italic">El Financiero</p>
-        <p class="mt-4 leading-relaxed text-muted">My column on the business impact of AI, digital sovereignty, and technical strategy. Written from Mexico, with a global perspective.</p>
+        <p class="mt-4 leading-relaxed text-muted">My column on the business impact of AI, digital sovereignty, and technical strategy.</p>
         <a href="/blog/" class="media-link mt-6">Explore all writing <span aria-hidden="true">→</span></a>
       </div>
       <div>
@@ -422,7 +437,7 @@ const postDate = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric',
   <section aria-labelledby="media-inquiries" class="media-section bg-paper">
     <div class="grid items-center gap-8 md:grid-cols-[1fr_auto]">
       <div>
-        <p class="micro-label text-signal-deep">Let’s talk / お問い合わせ</p>
+        <p class="micro-label text-signal-deep">Let’s talk</p>
         <h2 id="media-inquiries" class="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Have a conversation in mind?</h2>
         <p class="mt-4 max-w-xl leading-relaxed text-muted">For interviews, podcast appearances, and speaking engagements on AI, data strategy, and financial technology, get in touch.</p>
       </div>

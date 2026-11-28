@@ -8,16 +8,15 @@ interface Props {
     description?: string;
     heading?: string;
     eyebrow?: string;
-    jp?: string;
   };
 }
 
 const { frontmatter } = Astro.props;
-const { title, description, heading, eyebrow = 'Teaching', jp } = frontmatter;
+const { title, description, heading, eyebrow = 'Teaching' } = frontmatter;
 ---
 
 <Base title={title} description={description}>
-  <PageHero eyebrow={eyebrow} jp={jp} title={heading ?? title} description={description} />
+  <PageHero eyebrow={eyebrow} title={heading ?? title} description={description} />
   <div class="prose-post mx-auto max-w-3xl px-6 pb-20 sm:px-10 lg:px-14">
     <slot />
   </div>

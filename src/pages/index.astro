@@ -1,55 +1,32 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import HeroStock from '../components/HeroStock.astro';
 import Portada from '../components/Portada.astro';
 import MoreColumns from '../components/MoreColumns.astro';
-import heroSun from '../assets/hero-sun.jpg';
 ---
 
-<Base title="León Palafox — AI Strategy and Recommender Systems for Finance">
-  <!-- Hero -->
-  <section class="px-6 py-16 sm:px-10 lg:px-14 lg:py-24">
-    <div class="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
-      <div>
-        <p class="micro-label text-signal-deep">León Palafox</p>
-        <h1 class="mt-5 text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl xl:text-[4rem] xl:leading-[0.98]">
-          AI Strategy and Recommender Systems for&nbsp;Finance
-        </h1>
-        <p class="mt-7 text-lg text-muted">
-          Director, AI Innovation Lab at GBM&ensp;·&ensp;Professor&ensp;·&ensp;Columnist
+<Base title="León Palafox — Machine Learning Systems for Fintech">
+  <!-- Hero: headline over a live Gaussian process forecast of a stock price. -->
+  <section>
+    <div class="px-6 pb-6 pt-10 sm:px-10 lg:px-14">
+      <p class="micro-label text-signal-deep">León Palafox</p>
+      <h1 class="mt-4 text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.5rem] lg:leading-[0.98] xl:text-[4.5rem]">
+        I build machine learning <br class="hidden lg:block" />systems for&nbsp;fintech
+      </h1>
+      <div class="mt-5 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+        <p class="text-lg text-muted">
+          Director, AI Innovation Lab at GBM&ensp;·&ensp;Lecturer&ensp;·&ensp;Columnist
         </p>
         <a
           href="/portfolio/"
-          class="group mt-10 inline-flex items-center gap-3 bg-signal-deep px-7 py-4 text-[0.95rem] font-medium text-white transition-colors hover:brightness-90"
+          class="group inline-flex shrink-0 items-center gap-3 bg-signal-deep px-7 py-4 text-[0.95rem] font-medium text-white transition-colors hover:brightness-90"
         >
-          Explore my work
+          See projects
           <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
         </a>
       </div>
-
-      <div class="relative mx-auto w-full max-w-xl">
-        <Image
-          src={heroSun}
-          alt="A textured vermillion sun rising behind a black halftone wave, inside thin orbit rings"
-          widths={[384, 576, 1152]}
-          sizes="(min-width: 1024px) 576px, 90vw"
-          loading="eager"
-          fetchpriority="high"
-          class="h-auto w-full"
-        />
-        <div aria-hidden="true" class="absolute -right-14 top-1/2 hidden -translate-y-1/2 flex-col gap-10 2xl:flex">
-          <p class="micro-label leading-5 text-muted">
-            Signal<br />strength
-            <span class="mt-1 block h-px w-4 bg-signal"></span>
-            <span class="text-ink">Rising</span>
-          </p>
-          <p class="micro-label leading-5 text-muted">
-            Data<br />intelligence<br />impact
-            <span class="mt-1 block h-px w-4 bg-signal"></span>
-          </p>
-        </div>
-      </div>
     </div>
+    <HeroStock />
   </section>
 
   <Portada />

@@ -1,15 +1,3 @@
-const KANJI_DIGITS = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
-
-/** 2026 → 二〇二六年, matching the vertical date treatment in the identity mockup. */
-export function kanjiYear(date: Date): string {
-  return (
-    String(date.getUTCFullYear())
-      .split('')
-      .map((d) => KANJI_DIGITS[Number(d)])
-      .join('') + '年'
-  );
-}
-
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
