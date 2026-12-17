@@ -1,5 +1,5 @@
 {
-  "week": 12,
+  "week": 15,
   "season": 2026,
   "sources": [
     {
@@ -9,7 +9,7 @@
       "kind": "analyst",
       "url_tpl": "https://www.nfl.com/news/nfl-power-rankings-week-{week}-{season}-nfl-season",
       "urls": [
-        "https://www.nfl.com/news/nfl-power-rankings-week-12-2026-nfl-season"
+        "https://www.nfl.com/news/nfl-power-rankings-week-15-2026-nfl-season"
       ],
       "extract": "nflcom_rank_marker",
       "prior_weight": 1.0,
@@ -20,9 +20,8 @@
       "outlet": "CBS Sports",
       "analyst": "Pete Prisco",
       "kind": "analyst",
-      "url_tpl": "https://www.cbssports.com/nfl/news/priscos-nfl-week-{week}-power-rankings/",
+      "url_tpl": "https://www.cbssports.com/nfl/powerrankings/",
       "urls": [
-        "https://www.cbssports.com/nfl/news/priscos-nfl-week-12-power-rankings-thanksgiving-games/",
         "https://www.cbssports.com/nfl/powerrankings/"
       ],
       "extract": "cbs_table",
@@ -36,7 +35,7 @@
       "kind": "analyst",
       "url_tpl": "",
       "urls": [
-        "https://www.foxsports.com/stories/nfl/2026-nfl-power-rankings-week-12"
+        "https://www.foxsports.com/stories/nfl/2026-nfl-power-rankings-week-15"
       ],
       "extract": "si_numbered",
       "prior_weight": 0.9,
@@ -49,7 +48,7 @@
       "kind": "analyst",
       "url_tpl": "",
       "urls": [
-        "https://www.si.com/nfl/conor-orr-week-12-nfl-power-rankings-49ers-cowboys-bengals"
+        "https://www.si.com/nfl/conor-orr-week-15-nfl-power-rankings-seahawks-continue-playoff-push"
       ],
       "extract": "si_numbered",
       "prior_weight": 0.9,
@@ -62,11 +61,11 @@
       "kind": "analyst",
       "url_tpl": "",
       "urls": [
-        "https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-week-12-bears-lions-giants-vikings-steelers/1a41edf25b0cb242d23ca265"
+        "https://sports.yahoo.com/nfl/articles/nfl-power-rankings-chiefs-patriots-130349691.html"
       ],
       "extract": "sportingnews_numbered",
       "prior_weight": 0.85,
-      "tier": "Analyst column; the search result surfaced the /en/ locale, the /us/ path of the same hash works."
+      "tier": "Vinnie Iyer column, syndicated by Yahoo Sports; one ballot from the Sporting News desk."
     },
     {
       "id": "sharp-summerlin",
@@ -74,7 +73,9 @@
       "analyst": "Raymond Summerlin",
       "kind": "analyst",
       "url_tpl": "https://www.sharpfootballanalysis.com/analysis/nfl-power-rankings/",
-      "urls": [],
+      "urls": [
+        "https://www.sharpfootballanalysis.com/analysis/nfl-power-rankings/"
+      ],
       "extract": "sharp_embedded_table",
       "prior_weight": 0.75,
       "tier": "Fixed hub page updated in place; embeds a JSON rank table. Rolling page."
@@ -86,7 +87,7 @@
       "kind": "panel",
       "url_tpl": "",
       "urls": [
-        "https://www.thescore.com/nfl/news/3663420/nfl-power-rankings-week-12-what-each-team-should-be-thankful-for"
+        "https://www.thescore.com/nfl/news/3683688"
       ],
       "extract": "thescore_numbered",
       "prior_weight": 0.8,
@@ -99,7 +100,7 @@
       "kind": "panel",
       "url_tpl": "",
       "urls": [
-        "https://bleacherreport.com/articles/25536885-br-experts-week-12-nfl-power-rankings"
+        "https://bleacherreport.com/articles/25545211-br-experts-week-15-nfl-power-rankings"
       ],
       "extract": "si_numbered",
       "prior_weight": 0.8,
@@ -112,11 +113,11 @@
       "kind": "analyst",
       "url_tpl": "",
       "urls": [
-        "https://www.centraloregondaily.com/sports/nfl-power-rankings-week-12-how-far-do-bengals-fall-after-mondays-loss-to-commanders/article_34549fa9-c6f2-5177-ade8-da2847eab2fb.html"
+        "https://sports.yahoo.com/nfl/articles/nfl-power-rankings-week-15-113217684.html"
       ],
       "extract": "usatoday_numbered",
       "prior_weight": 0.9,
-      "tier": "Nate Davis's national column, read from an independent TownNews reprint because usatoday.com and every Gannett domain return HTTP 402 to all user agents. No publication metadata on reprints, so the freshness gate logs this as unverified."
+      "tier": "Nate Davis column, syndicated by Yahoo Sports; one ballot from the USA Today desk."
     }
   ]
 }

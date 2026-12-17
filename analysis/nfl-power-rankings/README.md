@@ -32,7 +32,7 @@ play and reset what it does not want.
 ```bash
 cd analysis/nfl-power-rankings
 
-python3 -m unittest discover -s tests     # 28 tests, no network needed
+python3 -m unittest discover -s tests     # no network needed
 python3 run.py --validate                 # fetch, parse, validate; write nothing
 python3 run.py                            # full run, writes site data too
 python3 run.py --offline                  # re-analyse from the HTML cache
@@ -295,3 +295,14 @@ when it was not, so it is visible either way.
 The post reads its payload from the week-stamped bundle via
 `src/components/PollOfPollsData.astro`, which takes the week as a prop, so each
 published edition keeps rendering its own numbers.
+
+## Publication timestamp gate
+
+Blend fitting and evaluation require each saved bundle's timezone-aware
+`generated` timestamp to precede kickoff (nflverse `gametime`, US Eastern).
+Missing or malformed timing evidence excludes the game. This conservatively
+excludes regenerated files with late timestamps, even if an earlier version may
+have existed. See [the December 17 audit](AUDIT-2026-12-17.md).
+
+When editions are skipped, pass `--previous` explicitly and label the movement
+chart with both actual weeks; never describe that comparison as week-over-week.

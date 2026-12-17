@@ -426,7 +426,6 @@ Here is where the panel landed after Week 11.
     var gap = Math.abs(first.score - second.score);
     var third = ranked[2];
     var nextGap = Math.abs(second.score - third.score);
-    var ratio = gap >= 0.05 ? Math.round(nextGap / gap) : null;
     // Two different situations need different sentences: the leaders being
     // level with each other, versus the leaders being clear of the field while
     // second and third are level. The ratio decides which.
@@ -844,9 +843,9 @@ Here is where the panel landed after Week 11.
 
 San Francisco takes the top spot on six of nine first-place votes, and the gap to Buffalo is 0.045 rank standard deviations — the narrowest since Week 5, and a shade tighter than last week's 0.051 with the order now reversed.
 
-Chicago holds third. **Denver climbs one to fourth and Kansas City three to fifth, and the two are separated by 0.001** — a tie in everything but name, and the tightest pairing anywhere in the table.
+Chicago climbs one to third. **Denver climbs one to fourth and Kansas City three to fifth, and the two are separated by 0.001** — a tie in everything but name, and the tightest pairing anywhere in the table.
 
-**Jacksonville is the week's biggest fall, down four to seventh**, after losing 23–18 to the Giants. Detroit climbs three to sixth behind them.
+**Jacksonville is the week's biggest fall, down four to seventh**, after losing 23–18 to the Giants. Detroit climbs three to sixth, ahead of Jacksonville.
 
 Minnesota falls two to eighth and Cincinnati two to ninth. Philadelphia is the biggest climber at four.
 
@@ -1088,6 +1087,12 @@ Minnesota falls two to eighth and Cincinnati two to ninth. Philadelphia is the b
 
 ## This week's matchups, priced
 
+**Timing correction (December 17):** this edition's saved data was generated at
+02:05 UTC on November 26, after Green Bay–Los Angeles kicked off at 01:00 UTC.
+That game cannot be counted as a verified pre-kickoff forecast from this file.
+The archived numbers below are retained; subsequent model fits exclude games
+whose kickoff precedes the saved bundle timestamp.
+
 Sixteen games in Week 12, and every team plays. The week opens Wednesday night with Green Bay at the Rams, Thanksgiving brings three more (Chicago at Detroit, Philadelphia at Dallas and Kansas City at Buffalo), and Denver at Pittsburgh follows on Friday.
 
 The consensus makes Kansas City at Buffalo the marquee game: the Bills are 4.0-point favourites at home (62%), a point wider than the market's 3.0. The two disagree on the favourite in just two games. **Chicago at Detroit**: the consensus has the Lions by 1.2, while the market has the Bears by 1.5. **New York Jets at Miami**: the consensus calls it a coin flip with Miami by 0.2, while the market has the Jets by 4.5, the widest gap on the slate. Every game is priced below from the consensus alone, with a sandbox for building any matchup you like.
@@ -1268,7 +1273,7 @@ The consensus makes Kansas City at Buffalo the marquee game: the Bills are 4.0-p
   var records = {};
   (window.__POP_DATA__.teams || []).forEach(function (t) {
     scores[t.team] = t.score;
-    names[t.abbr] = t.team;
+    names[t.team] = t.team;
     abbrs[t.team] = t.abbr;
     records[t.team] = t.record || '';
   });
@@ -1412,6 +1417,11 @@ The consensus makes Kansas City at Buffalo the marquee game: the Bills are 4.0-p
 <a id="superbowl"></a>
 
 ## Path to the Super Bowl
+
+This is a simulation of the projected fourteen-team field entering Week 12. It
+holds team strength fixed and does not simulate the remaining regular season.
+The qualification and seeding use the model blend, with consensus as the
+tiebreaker, rather than the complete official NFL tiebreaker procedure.
 
 <div id="sb-root" class="sb-root">
   <div class="sb-kicker" id="sb-kicker">Simulated brackets</div>
@@ -1595,8 +1605,8 @@ The consensus makes Kansas City at Buffalo the marquee game: the Bills are 4.0-p
     'Each team is seeded on a <strong>blend of the power rankings and its record</strong> — ' +
     rankW + '% rankings, ' + recW + '% record — and the bracket is played out <strong>' +
     data.nSims.toLocaleString() + ' times</strong>. Every game is priced from the same blend plus ' +
-    'home-field advantage, with the Super Bowl treated as a neutral site. The weight is fitted, not ' +
-    'chosen: it is the mix that best predicted <strong>' + nEval + ' games</strong> already played ' +
+    'home-field advantage, with the Super Bowl treated as a neutral site. The weight is fitted with ' +
+    'a prior favouring an even split, using <strong>' + nEval + ' games</strong> already played ' +
     'this season, all of them forecast before kickoff. <strong>' + esc(leader.team) + '</strong> reaches ' +
     'it in ' + pct(leader.pSuperBowl) + ' of runs and wins it in ' + pct(leader.pChampion) + '.';
 
@@ -1767,16 +1777,16 @@ and published with a range reflecting how much the outlets actually disagree.
 Records are the standings each team carried into the week, computed from the
 same results feed. The matchups are priced from the consensus score, and the
 Super Bowl bracket is seeded and priced on a blend of the rankings and those
-records. Both derivations are in `METHODOLOGY.md`.
+records. Both derivations are in the [methodology](https://github.com/leonpalafox/leonpalafox.github.io/blob/master/analysis/nfl-power-rankings/METHODOLOGY.md).
 
 The method and the week-by-week replication checklist live with the code rather
 than in every post:
 
-- `analysis/nfl-power-rankings/SOURCES.md` — one section per outlet: URL pattern,
+- [SOURCES.md](https://github.com/leonpalafox/leonpalafox.github.io/blob/master/analysis/nfl-power-rankings/SOURCES.md) — one section per outlet: URL pattern,
   cadence, markup and the specific traps. Follow this file to reproduce a week.
-- `analysis/nfl-power-rankings/METHODOLOGY.md` — the derivations, and what the
+- [METHODOLOGY.md](https://github.com/leonpalafox/leonpalafox.github.io/blob/master/analysis/nfl-power-rankings/METHODOLOGY.md) — the derivations, and what the
   method does *not* claim.
-- `analysis/nfl-power-rankings/README.md` — the pipeline and how to run it.
+- [README.md](https://github.com/leonpalafox/leonpalafox.github.io/blob/master/analysis/nfl-power-rankings/README.md) — the pipeline and how to run it.
 
 This week's panel — nine ballots, every one verified complete:
 
@@ -1817,9 +1827,9 @@ the hub as fallback.
 eight-week gap and has now missed another; the year-suffixed slug is a plain 404,
 verified against last week's edition which still resolves.
 
-**ESPN** remains absent permanently: every URL returns an empty `HTTP 202` to a
-plain request.
+**ESPN** was absent at build time: the tested URLs returned an empty `HTTP 202`
+to a plain request. That access failure does not establish permanent availability.
 
-Eight ballots passed the freshness gate against their own `datePublished` inside
-the November 24–30 window; USA Today's reprint carries no metadata and is logged as
-unverified in the payload, as always.
+Eight ballots carry publication dates from November 23–25. The freshness gate
+accepts a Monday publication before its November 24–30 Tuesday-to-Monday window;
+USA Today's reprint carries no publication metadata and remains unverified.

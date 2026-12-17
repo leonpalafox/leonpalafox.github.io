@@ -194,7 +194,7 @@ def write_matchups_csv(path: pathlib.Path, matchups: list[dict], model) -> None:
         "model_k", "model_home_field", "model_sigma",
     ]
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = _csv.writer(handle)
+        writer = _csv.writer(handle, lineterminator="\n")
         writer.writerow(columns)
         for record in matchups:
             writer.writerow([

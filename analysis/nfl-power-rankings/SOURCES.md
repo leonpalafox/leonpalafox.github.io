@@ -13,6 +13,29 @@ tell whether a source changed its format or its methodology.
 
 ---
 
+## Current panel: Week 15, December 17, 2026
+
+The registry now contains NFL.com (Nick Shook), CBS (Pete Prisco), FOX
+(Ralph Vacchiano), SI (Conor Orr), Sporting News (Vinnie Iyer), Sharp
+(Raymond Summerlin), theScore, Bleacher Report and USA Today (Nate Davis).
+The inventory below describes the original panel; Reynolds is not in the
+current registry and B/R is active. ESPN remains outside the current panel;
+old access failures are historical observations, not permanent guarantees.
+
+For Week 15, Sporting News and USA Today were retrieved through Yahoo's
+syndicated versions with publication metadata. Each counts once as its
+originating desk. CBS's rolling hub now serves the current edition. All nine
+ballots validated; dates were December 14/15. The freshness gate allows the
+Monday before its nominal Tuesday-to-Monday window and checks the newest
+available publication/modification date. The exact current URLs are in
+`sources.json` and the Week 15 bundle. Preserve saved historical bundles.
+
+New model fitting checks each saved bundle timestamp against each game's
+kickoff in US Eastern time. Games without evidence that the bundle existed
+before kickoff are excluded. See `AUDIT-2026-12-17.md`.
+
+---
+
 ## 1. Why these nine
 
 Three rules decided inclusion:

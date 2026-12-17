@@ -29,6 +29,8 @@ import csv
 import io
 import math
 import statistics
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 from . import games, headtohead
 
@@ -115,6 +117,8 @@ def _running_records(csv_text: str) -> list[dict]:
         out.append({
             "season": season,
             "week": int(row.get("week") or 0),
+            "gameday": row.get("gameday", ""),
+            "kickoff": row.get("gametime", ""),
             "home": _canonical(raw_home), "away": _canonical(raw_away),
             "homeScore": home_score, "awayScore": away_score,
             "margin": home_score - away_score,
@@ -178,6 +182,24 @@ def _bundle_probs(bundle: dict) -> dict[str, dict]:
 def _weekly_games(csv_text: str, season: int, week: int) -> list[dict]:
     obs = _running_records(csv_text)
     return [o for o in obs if o["season"] == str(season) and o["week"] == week]
+
+
+def _published_before_kickoff(bundle: dict, obs: dict) -> bool:
+    """Require timestamp evidence; nflverse kickoff times are US Eastern.
+
+    A regenerated archive may have a later timestamp than its first publication.
+    Excluding that game is conservative: we cannot prove it was an advance pick.
+    """
+    try:
+        generated = datetime.fromisoformat(bundle["generated"].replace("Z", "+00:00"))
+        if generated.tzinfo is None or not obs["kickoff"]:
+            return False
+        kickoff = datetime.fromisoformat(
+            obs["gameday"] + "T" + obs["kickoff"]
+        ).replace(tzinfo=ZoneInfo("America/New_York"))
+        return generated.astimezone(timezone.utc) < kickoff.astimezone(timezone.utc)
+    except (KeyError, TypeError, ValueError):
+        return False
 
 
 def _margins_for(obs, ranks, rec_model, rank_model):
@@ -248,6 +270,8 @@ def evaluate(
             continue
         ranks = _bundle_probs(bundle)
         for obs in _weekly_games(csv_text, season, week):
+            if not _published_before_kickoff(bundle, obs):
+                continue
             margins = _margins_for(obs, ranks, rec_model, rank_model)
             if margins is None:
                 continue
@@ -310,6 +334,8 @@ def fit_blend(
             continue
         ranks = _bundle_probs(bundle)
         for obs in _weekly_games(csv_text, season, week):
+            if not _published_before_kickoff(bundle, obs):
+                continue
             h, a = ranks.get(obs["home"]), ranks.get(obs["away"])
             if h is None or a is None:
                 continue
@@ -406,7 +432,7 @@ def fit_blend(
         "atFittedSigma": {
             "rankingsOnly": loss_at(1.0, best["sigma"]),
             "recordsOnly": loss_at(0.0, best["sigma"]),
-            "blend": best["logLoss"],
+            "blend": loss_at(best_map["weight"], best["sigma"]),
             "coinFlip": math.log(2),
         },
     }

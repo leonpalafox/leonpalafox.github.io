@@ -627,6 +627,31 @@ class TestWeightedBlend(unittest.TestCase):
         self.assertAlmostEqual(weighted.win_pct("3-1-1"), 0.7)   # (3 + 0.5) / 5
         self.assertAlmostEqual(weighted.win_pct("0-0"), 0.5)     # no games yet
 
+    def test_advance_forecast_requires_publication_before_eastern_kickoff(self):
+        game = {"gameday": "2026-11-25", "kickoff": "20:00"}
+        self.assertTrue(weighted._published_before_kickoff(
+            {"generated": "2026-11-26T00:59:59Z"}, game))
+        self.assertFalse(weighted._published_before_kickoff(
+            {"generated": "2026-11-26T01:00:00Z"}, game))
+        self.assertFalse(weighted._published_before_kickoff(
+            {"generated": "2026-11-26T02:05:26Z"}, game))
+
+    def test_advance_forecast_handles_daylight_saving_and_missing_evidence(self):
+        game = {"gameday": "2026-10-08", "kickoff": "20:15"}
+        self.assertFalse(weighted._published_before_kickoff(
+            {"generated": "2026-10-09T00:30:00Z"}, game))
+        for bundle in ({}, {"generated": "invalid"}, {"generated": "2026-10-08T12:00:00"}):
+            self.assertFalse(weighted._published_before_kickoff(bundle, game))
+
+    def test_late_bundle_cannot_enter_blend_fit_or_evaluation(self):
+        csv_text = self._csv()
+        path = self.REPO / "src/data/nfl-power-rankings-2026-wk12.json"
+        bundle = json.loads(path.read_text(encoding="utf-8"))
+        bundle["generated"] = "2027-01-01T00:00:00Z"
+        args = dict(csv_text=csv_text, season=2026, bundles={12: bundle}, weeks=(12,))
+        self.assertEqual(weighted.fit_blend(**args)["nEval"], 0)
+        self.assertEqual(weighted.evaluate(**args)["nEval"], 0)
+
     def test_running_records_do_not_leak_across_seasons(self):
         csv_text = (
             "season,week,game_type,gameday,home_team,away_team,home_score,away_score\n"
