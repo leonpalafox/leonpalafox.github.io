@@ -1,311 +1,486 @@
 ---
-// The home page's live graphic: a Gaussian process forecasting a daily closing price.
-// Prices are a saved snapshot in src/data/stock-*.json; nothing is fetched in the browser.
+import nvidiaLogo from '../assets/logos/publications/nvidia.svg?url';
 import nvda from '../data/stock-nvda.json';
-import { fullDate } from '../lib/format';
-
-const through = fullDate(new Date(nvda.asOf));
+import msft from '../data/stock-msft.json';
 ---
 
-<figure id="hero-stock" class="border-t border-hairline" data-hero-stock>
-  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-hairline px-6 py-3 text-sm sm:px-10 lg:px-14">
-    <div class="flex gap-1" role="group" aria-label="Stock">
-      <button type="button" class="stock-tab" data-ticker="NVDA" aria-pressed="true">NVIDIA</button>
-      <button type="button" class="stock-tab" data-ticker="MSFT" aria-pressed="false">Microsoft</button>
+<figure class="market" data-hero-stock>
+  <div class="toolbar flex flex-wrap items-center justify-between gap-x-6">
+    <div class="flex" role="group" aria-label="Stock">
+      {[nvda, msft].map(({ symbol, name }) => (
+        <button type="button" class="stock-tab" data-ticker={symbol} aria-pressed={symbol === nvda.symbol}>
+          {symbol === nvda.symbol ? (
+            <svg width="33" height="22" viewBox="0 0 272 180" aria-hidden="true" overflow="hidden">
+              <image href={nvidiaLogo} width="974.7" height="179.7" />
+            </svg>
+          ) : (
+            <svg width="23" height="23" viewBox="0 0 23 23" aria-hidden="true">
+              <path fill="#f25022" d="M0 0h11v11H0z" />
+              <path fill="#7fba00" d="M12 0h11v11H12z" />
+              <path fill="#00a4ef" d="M0 12h11v11H0z" />
+              <path fill="#ffb900" d="M12 12h11v11H12z" />
+            </svg>
+          )}
+          <span class="text-left">
+            <strong class="block font-mono text-sm font-medium">{symbol}</strong>
+            <span class="dim block text-xs">{name}</span>
+          </span>
+        </button>
+      ))}
     </div>
-    <span class="flex flex-wrap items-center gap-3">
-      <button type="button" class="stock-button stock-button--main" data-next>Add next close</button>
-      <button type="button" class="stock-button" data-all>Add all</button>
-      <button type="button" class="stock-button" data-reset>Reset</button>
-    </span>
+    <div class="controls flex items-center gap-2">
+      <button type="button" data-play>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+          <path class="play" d="M2 1v10l9-5z" />
+          <path class="pause" d="M2 1h3v10H2zM7 1h3v10H7z" />
+        </svg>
+        <span>Play year</span>
+      </button>
+      <button type="button" data-next>Next day</button>
+      <button type="button" data-all>Reveal all</button>
+      <button type="button" data-reset aria-label="Reset simulation" title="Reset simulation">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4v6h6M3.5 10a9 9 0 1 1 .8 6" />
+        </svg>
+      </button>
+    </div>
   </div>
 
-  <div class="relative h-[300px] bg-paper sm:h-[320px] lg:h-[clamp(300px,40vh,420px)]">
-    <canvas
-      class="block size-full cursor-crosshair touch-manipulation"
-      role="img"
-      aria-label="Daily closing prices followed by many possible price paths drawn from a Gaussian process. The paths gather at each real close you add."
-    ></canvas>
+  <div class="quote-row flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
+    <div>
+      <div class="dim font-mono text-xs" data-as-of></div>
+      <div class="mt-1 flex flex-wrap items-baseline gap-x-3 font-mono">
+        <strong class="text-3xl font-medium tracking-tight" data-price></strong>
+        <span class="text-sm" data-change></span>
+      </div>
+    </div>
+    <div class="legend flex gap-4 text-xs sm:gap-6">
+      <span>Closing price</span><span>Simulated paths</span><span>95% range</span>
+    </div>
   </div>
 
-  <figcaption class="border-t border-hairline px-6 py-3 text-sm sm:px-10 lg:px-14">
-    <p aria-live="polite" data-summary></p>
-    <p class="mt-1 min-h-[1.5em] font-medium text-signal-deep" aria-live="polite" data-verdict></p>
-    <div class="mt-1 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 text-xs leading-relaxed text-muted">
-      <p>
-        Click any day right of the dashed line to add its real close; click it again to remove it. A teaching demo of a
-        Gaussian process, not investment advice. Daily closes from Yahoo Finance through {through}.
-      </p>
-      <a href="/teaching/regression-rope/" class="text-signal-deep underline underline-offset-4">How Gaussian processes work</a>
+  <div class="plot">
+    <canvas class="block size-full cursor-crosshair touch-manipulation" role="img"></canvas>
+    <div class="tooltip pointer-events-none absolute font-mono text-xs" hidden data-tip aria-hidden="true"></div>
+  </div>
+
+  <figcaption>
+    <div class="stats flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-sm">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <strong class="font-medium">1Y forecast</strong>
+        <span class="dim font-mono text-xs" data-range></span>
+      </div>
+      <span class="font-mono text-xs" title="Average forecast standard deviation in log prices, relative to the starting forecast" data-summary></span>
+    </div>
+    <p class="feedback text-sm" role="status" data-verdict></p>
+    <div class="dim flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs leading-relaxed">
+      <p>Daily closes from {nvda.source} · Log scale · Educational simulation only</p>
+      <a href="/teaching/regression-rope/" class="underline underline-offset-4">How Gaussian processes work</a>
     </div>
   </figcaption>
 </figure>
-<noscript><style>#hero-stock { display: none; }</style></noscript>
+<noscript><style>[data-hero-stock] { display: none; }</style></noscript>
 
 <style>
-  .stock-tab,
-  .stock-button {
+  .market {
+    --surface: #0e1928;
+    --rule: #29394c;
+    --muted: #a3b4c9;
+    --price: #50dfbc;
+    --forecast: #85afff;
+    --gutter: clamp(1rem, 4vw, 3.5rem);
+    color: #f4f7fc;
+    background: var(--surface);
+    font-variant-numeric: tabular-nums;
+  }
+  .dim { color: var(--muted); }
+  .toolbar {
+    padding-inline: var(--gutter);
+    border-bottom: 1px solid var(--rule);
+  }
+  button {
     cursor: pointer;
-    border: 1px solid var(--color-hairline);
-    padding: 0.4rem 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  .stock-tab:hover,
-  .stock-button:hover {
-    border-color: var(--color-ink);
+  button:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+  .stock-tab {
+    padding: 0.85rem 1.4rem;
+    gap: 0.8rem;
+    border-bottom: 2px solid transparent;
   }
-  .stock-tab[aria-pressed='true'],
-  .stock-button--main {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: var(--color-sheet);
+  .stock-tab[aria-pressed='true'] {
+    background: #192a3b;
+    border-color: var(--price);
   }
-  .stock-button:disabled {
-    cursor: default;
-    opacity: 0.4;
+  .controls { padding-block: 0.75rem; }
+  .controls button {
+    border: 1px solid #3a4a5e;
+    border-radius: 5px;
+    padding-inline: 0.9rem;
+    height: 2.25rem;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .controls [data-play] {
+    min-width: 6.6rem;
+    background: var(--price);
+    border-color: transparent;
+    color: var(--surface);
+  }
+  .controls [data-reset] { padding-inline: 0.65rem; }
+  [data-play]:not(.playing) .pause, .playing .play { display: none; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button:enabled:hover { background-color: var(--rule); }
+  .controls [data-play]:hover { background-color: #86f1d6; }
+  .quote-row { padding: 1.25rem var(--gutter) 0.6rem; }
+  [data-change] { color: var(--price); }
+  [data-change].loss { color: #ff8990; }
+  .legend { padding-bottom: 0.4rem; color: #ccdaec; }
+  .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .legend span::before {
+    content: '';
+    width: 1rem;
+    height: 2px;
+    background: var(--price);
+  }
+  .legend span:nth-child(2)::before { background: var(--forecast); }
+  .legend span:last-child::before { height: 0.6rem; background: #294572; }
+  .plot {
+    position: relative;
+    height: clamp(295px, 36vh, 390px);
+    margin-inline: var(--gutter);
+  }
+  .tooltip {
+    top: 0.5rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #41546c;
+    border-radius: 4px;
+    color: white;
+    background: #142339f5;
+    white-space: pre-line;
+    line-height: 1.65;
+  }
+  figcaption { padding: 0 var(--gutter) 1.25rem; }
+  .stats { margin-top: 0.5rem; padding-block: 0.85rem; border-block: 1px solid var(--rule); }
+  .feedback { margin-block: 0.85rem 0.25rem; }
+  a:hover { color: white; }
+  @media (max-width: 760px) {
+    .toolbar > div { width: 100%; }
+    .stock-tab { flex: 1; padding-inline: 0; }
+    .controls { gap: 0.35rem; }
+    .controls button { flex: 1; height: 2.5rem; padding-inline: 0; font-size: 0.75rem; }
+    .controls [data-reset] { flex: none; }
+    .controls [data-play] { min-width: 5.4rem; gap: 0.3rem; }
+    .quote-row { padding-top: 0.9rem; }
+    .legend { width: 100%; justify-content: space-between; gap: 0.25rem; font-size: 0.6875rem; }
+    .legend span { gap: 0.3rem; }
+    .legend span::before { width: 0.7rem; }
+    .plot { height: 255px; }
   }
 </style>
 
 <script>
   import nvda from '../data/stock-nvda.json';
   import msft from '../data/stock-msft.json';
-  import { condition, fit, predict, samples, type Fit } from '../lib/price-gp';
-
-  const HOLDOUT = 35; // real closes held back for the visitor to add, in any order
-  const BEYOND = 5; // trading days shown after the last real close
-  const HISTORY = HOLDOUT + BEYOND; // closes shown before the start, so it sits mid-chart
-  const CURVES = 40; // functions drawn from the posterior
-  const stocks = { NVDA: nvda, MSFT: msft };
-  type Ticker = keyof typeof stocks;
+  import { condition, fit, predict, samples, type Observation, type Settings } from '../lib/price-gp';
 
   const root = document.querySelector<HTMLElement>('[data-hero-stock]');
   if (root) {
     const canvas = root.querySelector('canvas')!;
-    const context = canvas.getContext('2d')!;
+    const ctx = canvas.getContext('2d')!;
+    const asOf = root.querySelector<HTMLElement>('[data-as-of]')!;
+    const quote = root.querySelector<HTMLElement>('[data-price]')!;
+    const change = root.querySelector<HTMLElement>('[data-change]')!;
+    const range = root.querySelector<HTMLElement>('[data-range]')!;
+    const tip = root.querySelector<HTMLElement>('[data-tip]')!;
     const summary = root.querySelector<HTMLElement>('[data-summary]')!;
     const verdict = root.querySelector<HTMLElement>('[data-verdict]')!;
-    const nextButton = root.querySelector<HTMLButtonElement>('[data-next]')!;
-    const allButton = root.querySelector<HTMLButtonElement>('[data-all]')!;
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-ticker]')];
-    const styles = getComputedStyle(document.documentElement);
+    const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const all = root.querySelector<HTMLButtonElement>('[data-all]')!;
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-ticker]');
+    const styles = getComputedStyle(root);
     const colour = (name: string) => styles.getPropertyValue(name).trim();
-    const ink = colour('--color-ink');
-    const muted = colour('--color-muted');
-    const signal = colour('--color-signal');
-    const hairline = colour('--color-hairline');
+    const teal = colour('--price');
+    const blue = colour('--forecast');
+    const muted = colour('--muted');
     const mono = colour('--font-mono');
+    const money = (value: number) => `$${value.toFixed(2)}`;
+    const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+    const date = (day: number) => dateFormat.format(new Date(stock.dates[day]));
+    const instruction = 'Play the year or select a forecast date to reveal its close. Select it again to hide it.';
 
-    let ticker: Ticker = 'NVDA';
-    const pinned = new Set<number>(); // days after the start whose real close has been added
+    let stock = nvda;
+    let start = 0;
+    let last = 0;
+    let latest = 0;
+    let history: Observation[];
+    let days: number[];
+    let settings: Settings;
+    let initialSpread = 0;
+    const pinned = new Set<number>();
+    let scene: ReturnType<typeof predict>;
+    let curves: number[][];
+    let timer: number | undefined;
     let hover: number | null = null;
     let width = 0;
     let height = 0;
-    let base: Fit; // settings chosen once, from the closes before the start
-    let startStd = 0;
-    let scene: ReturnType<typeof predict>;
-    let curves: number[][] = [];
-    let axis = { low: 0, high: 1 };
-
-    const money = (value: number) => `$${value.toFixed(value < 1000 ? 2 : 0)}`;
-    const shortDate = (iso: string) =>
-      new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-
-    const data = () => stocks[ticker];
-    const final = () => data().close.length - 1;
-    const start = () => final() - HOLDOUT;
-    const firstDay = () => start() - HISTORY;
-    const lastDay = () => final() + BEYOND;
-    const forecastDays = () => Array.from({ length: lastDay() - start() + 1 }, (_, i) => start() + i);
-    const history = () => data().close.slice(0, start() + 1).map((price, day) => ({ day, price }));
-    const model = () =>
-      condition([...history(), ...[...pinned].sort((a, b) => a - b).map((day) => ({ day, price: data().close[day] }))], base);
-    // Average spread over the forecast window, the headline measure of uncertainty.
-    const spread = (std: number[]) => std.reduce((a, b) => a + b, 0) / std.length;
-
-    const inset = { left: 8, right: 62, top: 14, bottom: 26 };
-    const px = (day: number) => inset.left + ((day - firstDay()) / (lastDay() - firstDay())) * (width - inset.left - inset.right);
-    const py = (price: number) => inset.top + (1 - (price - axis.low) / (axis.high - axis.low)) * (height - inset.top - inset.bottom);
-
-    function line(points: [number, number][]) {
-      context.beginPath();
-      for (const [day, price] of points) context.lineTo(px(day), py(price));
-      context.stroke();
-    }
-
-    function dot(day: number, price: number, radius: number) {
-      context.beginPath();
-      context.arc(px(day), py(price), radius, 0, Math.PI * 2);
-      context.fillStyle = ink;
-      context.fill();
-    }
+    let low = 0;
+    let high = 1;
+    const right = 60;
+    const top = 24;
+    const bottom = 30;
+    const x = (day: number) => 4 + day / last * (width - right - 4);
+    const y = (price: number) => top + (high - Math.log(price)) / (high - low) * (height - top - bottom);
+    const band = (i: number, z: number) => Math.exp(scene.mean[i] + z * scene.std[i]);
 
     function draw() {
-      if (!width || !scene) return;
-      const days = forecastDays();
-      const { low, high } = axis;
-      context.clearRect(0, 0, width, height);
-      context.font = `11px ${mono}`;
-      context.textBaseline = 'middle';
-
-      // Price gridlines at round numbers.
-      const rough = (high - low) / 4;
-      const unit = 10 ** Math.floor(Math.log10(rough));
-      const step = [1, 2, 2.5, 5, 10].map((m) => m * unit).find((s) => s >= rough)!;
-      context.lineWidth = 1;
-      context.textAlign = 'left';
-      for (let price = Math.ceil(low / step) * step; price < high; price += step) {
-        const y = Math.round(py(price)) + 0.5;
-        context.strokeStyle = hairline;
-        context.beginPath();
-        context.moveTo(0, y);
-        context.lineTo(width - inset.right + 6, y);
-        context.stroke();
-        context.fillStyle = muted;
-        context.fillText(`$${price.toFixed(0)}`, width - inset.right + 12, y);
+      if (!width) return;
+      const { close, dates } = stock;
+      const end = x(last);
+      const floor = height - bottom;
+      const split = x(start);
+      const priceY = y(close[latest]);
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = `11px ${mono}`;
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = colour('--rule');
+      ctx.fillStyle = muted;
+      ctx.textAlign = 'right';
+      // Space round dollar ticks on the logarithmic price scale.
+      const spacing = (Math.exp(high) - Math.exp(low)) / 7;
+      const unit = 10 ** Math.floor(Math.log10(spacing));
+      const tick = [5, 2.5, 2, 1].map(n => unit * n).find(n => n <= spacing) ?? unit;
+      let previousY = floor + 36;
+      for (let price = Math.ceil(Math.exp(low) / tick) * tick; price < Math.exp(high); price += tick) {
+        const row = Math.round(y(price)) + 0.5;
+        if (previousY - row < 36) continue;
+        previousY = row;
+        ctx.beginPath();
+        ctx.moveTo(0, row);
+        ctx.lineTo(end, row);
+        ctx.stroke();
+        if (Math.abs(row - priceY) > 16) ctx.fillText(`$${price}`, width - 4, row);
       }
 
-      // Date labels: the history, then the end of the closes that can be added.
-      context.textAlign = 'center';
-      context.fillStyle = muted;
-      const every = width < 600 ? 25 : 12;
-      for (let day = start(); day >= firstDay() + 4; day -= every) {
-        context.fillText(shortDate(data().dates[day]), px(day), height - 11);
-      }
-      // The same spacing after the start, or just the day under the pointer.
-      if (hover === null) {
-        for (let day = start() + every; day <= final(); day += every) {
-          context.fillText(shortDate(data().dates[day]), px(day), height - 11);
-        }
-      } else {
-        context.fillStyle = ink;
-        context.fillText(shortDate(data().dates[hover]), px(hover), height - 11);
+      // Quarter boundaries use actual trading dates, including market holidays.
+      ctx.textAlign = 'center';
+      for (let i = 1; i <= last; i++) {
+        const month = dates[i].slice(5, 7);
+        if (month === dates[i - 1].slice(5, 7)) continue;
+        const label = { '01': dates[i].slice(0, 4), '04': 'Apr', '07': 'Jul', '10': 'Oct' }[month];
+        if (!label || (width < 600 && (label === 'Apr' || label === 'Oct'))) continue;
+        ctx.beginPath();
+        ctx.moveTo(x(i), top);
+        ctx.lineTo(x(i), floor);
+        ctx.stroke();
+        ctx.fillText(label, Math.max(15, x(i)), height - 12);
       }
 
-      context.save();
-      context.beginPath();
-      context.rect(0, 0, width - inset.right + 6, height - inset.bottom);
-      context.clip();
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, top, end, floor - top);
+      ctx.clip();
+      ctx.lineJoin = 'round';
 
-      if (hover !== null) {
-        context.fillStyle = ink;
-        context.globalAlpha = 0.07;
-        const column = px(start() + 1) - px(start());
-        context.fillRect(px(hover) - column / 2, 0, column, height);
-        context.globalAlpha = 1;
+      // Pointwise 95% interval and sample paths of the conditional process.
+      ctx.beginPath();
+      days.forEach((day, i) => ctx.lineTo(x(day), y(band(i, 1.96))));
+      for (let i = days.length - 1; i >= 0; i--) ctx.lineTo(x(days[i]), y(band(i, -1.96)));
+      ctx.closePath();
+      ctx.fillStyle = '#29457280';
+      ctx.fill();
+      ctx.strokeStyle = blue;
+      ctx.globalAlpha = 0.4;
+      for (const curve of curves) {
+        ctx.beginPath();
+        for (let i = 0; i < curve.length; i++) ctx.lineTo(x(start + i), y(curve[i]));
+        ctx.stroke();
       }
+      ctx.globalAlpha = 1;
 
-      // A faint 95% range, which tightens as closes are added.
-      context.beginPath();
-      days.forEach((day, i) => context.lineTo(px(day), py(Math.exp(scene.mean[i] + 1.96 * scene.std[i]))));
-      for (let i = days.length - 1; i >= 0; i--) context.lineTo(px(days[i]), py(Math.exp(scene.mean[i] - 1.96 * scene.std[i])));
-      context.closePath();
-      context.fillStyle = signal;
-      context.globalAlpha = 0.08;
-      context.fill();
+      // Fill under contiguous closes only. Isolated reveals stay separate.
+      let through = start;
+      while (pinned.has(through + 1)) through++;
+      const fill = ctx.createLinearGradient(0, top, 0, floor);
+      fill.addColorStop(0, '#50dfbc60');
+      fill.addColorStop(1, '#50dfbc00');
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.moveTo(x(0), floor);
+      for (let i = 0; i <= through; i++) ctx.lineTo(x(i), y(close[i]));
+      ctx.lineTo(x(through), floor);
+      ctx.fill();
+      ctx.strokeStyle = teal;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= latest; i++) {
+        if (i > start && !pinned.has(i)) continue;
+        if (i > start + 1 && !pinned.has(i - 1)) ctx.moveTo(x(i), y(close[i]));
+        else ctx.lineTo(x(i), y(close[i]));
+      }
+      ctx.stroke();
+      ctx.restore();
 
-      // The family of functions consistent with the known closes.
-      context.strokeStyle = signal;
-      context.lineWidth = 1;
-      context.globalAlpha = 0.4;
-      for (const curve of curves) line(days.map((day, i) => [day, curve[i]]));
-      context.globalAlpha = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#8094ad';
+      ctx.beginPath();
+      ctx.moveTo(split, top);
+      ctx.lineTo(split, floor);
+      ctx.stroke();
+      ctx.textAlign = 'right';
+      ctx.fillStyle = muted;
+      ctx.fillText('HISTORY', split - 9, 10);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = blue;
+      ctx.fillText('1Y FORECAST', split + 9, 10);
 
-      // Known closes join the price line wherever two neighbouring days are both known.
-      context.strokeStyle = ink;
-      context.lineWidth = 2;
-      line(history().slice(firstDay()).map((p) => [p.day, p.price]));
+      ctx.strokeStyle = '#50dfbc88';
+      ctx.beginPath();
+      ctx.moveTo(x(latest), priceY);
+      ctx.lineTo(end, priceY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = teal;
+      function dot(day: number, radius: number) {
+        ctx.beginPath();
+        ctx.arc(x(day), y(close[day]), radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
       for (const day of pinned) {
-        const previous = day - 1;
-        if (previous === start() || pinned.has(previous)) {
-          line([
-            [previous, data().close[previous]],
-            [day, data().close[day]],
-          ]);
-        }
+        if (day > through && (!pinned.has(day - 1) || !pinned.has(day + 1))) dot(day, 2.5);
       }
-      context.restore();
+      dot(latest, 4);
+      ctx.fillRect(end + 4, priceY - 10, right - 4, 20);
+      ctx.fillStyle = colour('--surface');
+      ctx.textAlign = 'center';
+      ctx.fillText(money(close[latest]), end + 32, priceY);
 
-      // Where the starting data ends.
-      context.strokeStyle = muted;
-      context.lineWidth = 1;
-      context.setLineDash([4, 4]);
-      context.beginPath();
-      context.moveTo(px(start()), 0);
-      context.lineTo(px(start()), height - inset.bottom);
-      context.stroke();
-      context.setLineDash([]);
+      tip.hidden = hover === null;
+      if (hover !== null) {
+        const day = hover;
+        const known = day <= start || pinned.has(day);
+        const i = day - start;
+        ctx.strokeStyle = '#ffffff90';
+        ctx.beginPath();
+        ctx.moveTo(x(day), top);
+        ctx.lineTo(x(day), floor);
+        ctx.stroke();
+        tip.textContent = date(day) + '\n' + (known ? `Close  ${money(close[day])}` :
+          `95% range\n${money(band(i, -1.96))} – ${money(band(i, 1.96))}`);
+        const offset = x(day) + 12 + tip.offsetWidth > width ? x(day) - tip.offsetWidth - 12 : x(day) + 12;
+        tip.style.left = `${Math.max(0, offset)}px`;
+      }
+    }
 
-      dot(start(), data().close[start()], 4);
-      for (const day of pinned) dot(day, data().close[day], 3);
+    function setPlaying(playing: boolean) {
+      window.clearInterval(timer);
+      timer = playing ? window.setInterval(advance, 100) : undefined;
+      play.classList.toggle('playing', playing);
+      play.querySelector('span')!.textContent = playing ? 'Pause' : 'Play year';
+      if (playing) verdict.textContent = 'Revealing one trading day at a time.';
     }
 
     function update() {
-      const posterior = model();
-      scene = predict(posterior, forecastDays());
-      curves = samples(posterior, start(), lastDay(), CURVES);
-      const left = Math.round((100 * spread(scene.std)) / startStd);
-      summary.textContent =
-        `${pinned.size} of ${HOLDOUT} real closes added after ${shortDate(data().dates[start()])}. ` +
-        `Average uncertainty is ${left}% of where it started.`;
-      const done = pinned.size >= HOLDOUT;
-      nextButton.disabled = done;
-      allButton.disabled = done;
-      nextButton.textContent = done ? 'All closes added' : 'Add next close';
-      for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.ticker === ticker));
+      const model = condition([...history, ...Array.from(pinned, day => ({ day, price: stock.close[day] }))], settings);
+      scene = predict(model, days);
+      const done = pinned.size === last - start;
+      curves = done ? [] : samples(model, start, last, 24);
+      const spread = scene.std.reduce((sum, value) => sum + value, 0);
+      if (!pinned.size) initialSpread = spread;
+      const remaining = done ? 0 : Math.ceil(100 * spread / initialSpread);
+      summary.textContent = `${pinned.size}/${last - start} closes · ${remaining}% uncertainty left`;
+      next.disabled = all.disabled = play.disabled = done;
+      if (done) {
+        setPlaying(false);
+        verdict.textContent = 'All closing prices revealed. Reset to replay the forecast or select a day to hide its close.';
+      }
+
+      const previous = model.observations[model.observations.length - 2];
+      latest = model.observations[model.observations.length - 1].day;
+      const price = stock.close[latest];
+      const delta = price - previous.price;
+      const sign = delta < 0 ? '−' : '+';
+      asOf.textContent = `${stock.symbol} · USD · ${date(latest)}`;
+      quote.textContent = money(price);
+      change.textContent = `${sign}${Math.abs(delta).toFixed(2)} (${sign}${Math.abs(100 * delta / previous.price).toFixed(2)}%)`;
+      change.classList.toggle('loss', delta < 0);
+      change.setAttribute('title', `Change from the previous revealed close on ${date(previous.day)}`);
+      canvas.setAttribute('aria-label', `${stock.name} daily closing prices and one-year Gaussian process forecast. Latest revealed close ${money(price)} on ${date(latest)}. ${summary.textContent}`);
+
+      // Keep a stable scale during playback, expanding if a new interval exceeds it.
+      const lows = scene.mean.map((m, i) => m - 1.96 * scene.std[i]);
+      const highs = scene.mean.map((m, i) => m + 1.96 * scene.std[i]);
+      const margin = 0.15 * Math.sqrt(settings.variance * (last - start));
+      low = Math.min(low, Math.min(...lows) - margin);
+      high = Math.max(high, Math.max(...highs) + margin);
       draw();
     }
 
     function reset() {
+      setPlaying(false);
       pinned.clear();
       hover = null;
-      verdict.textContent = '';
-      base = fit(history());
-      scene = predict(condition(history(), base), forecastDays());
-      startStd = spread(scene.std);
-      // A fixed price axis per stock, so adding a close never rescales the chart.
-      const shown = data().close.slice(firstDay());
-      const edges = forecastDays().flatMap((_, i) => [-1.96, 1.96].map((z) => Math.exp(scene.mean[i] + z * scene.std[i])));
-      axis = { low: Math.min(...shown, ...edges) * 0.94, high: Math.max(...shown, ...edges) * 1.06 };
+      last = stock.dates.length - 1;
+      // Use the last session on or before the anniversary, not a fixed session count.
+      const anniversary = new Date(stock.asOf);
+      anniversary.setUTCFullYear(anniversary.getUTCFullYear() - 1);
+      const cutoff = anniversary.toISOString().slice(0, 10);
+      start = stock.dates.findIndex(day => day > cutoff) - 1;
+      const trainingPrices = stock.close.slice(0, start + 1);
+      history = trainingPrices.map((price, day) => ({ day, price }));
+      days = Array.from({ length: last - start + 1 }, (_, i) => start + i);
+      settings = fit(history);
+      low = Math.log(Math.min(...trainingPrices)) - 0.05;
+      high = Math.log(Math.max(...trainingPrices)) + 0.05;
+      for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.ticker === stock.symbol));
+      range.textContent = `${date(start)} – ${date(last)}`;
+      verdict.textContent = instruction;
       update();
     }
 
-    function add(day: number) {
-      // Compare the close with what the model expected for that day just before seeing it.
-      const before = predict(model(), [day]);
-      const actual = data().close[day];
-      const low = Math.exp(before.mean[0] - 1.96 * before.std[0]);
-      const high = Math.exp(before.mean[0] + 1.96 * before.std[0]);
-      verdict.textContent =
-        `${shortDate(data().dates[day])} closed at ${money(actual)}, ` +
-        `${actual >= low && actual <= high ? 'inside' : 'outside'} the 95% range of ${money(low)} to ${money(high)}.`;
+    function reveal(day: number) {
+      if (timer === undefined) {
+        const actual = stock.close[day];
+        const from = band(day - start, -1.96);
+        const to = band(day - start, 1.96);
+        verdict.textContent = `${date(day)} closed at ${money(actual)}, ${actual >= from && actual <= to ? 'inside' : 'outside'} the 95% range of ${money(from)} to ${money(to)}.`;
+      }
       pinned.add(day);
       update();
     }
 
+    function advance() {
+      for (let day = start + 1; day <= last; day++) {
+        if (!pinned.has(day)) return reveal(day);
+      }
+    }
+
     const dayAt = (event: MouseEvent) => {
-      const box = canvas.getBoundingClientRect();
-      const span = width - inset.left - inset.right;
-      return Math.round(firstDay() + ((event.clientX - box.left - inset.left) / span) * (lastDay() - firstDay()));
+      const pos = event.clientX - canvas.getBoundingClientRect().left;
+      if (pos < 0 || pos > x(last) + 4) return null;
+      return Math.max(0, Math.min(last, Math.round((pos - 4) * last / (width - right - 4))));
     };
 
     canvas.addEventListener('click', (event) => {
       const day = dayAt(event);
-      if (day <= start()) return;
-      if (day > final()) {
-        verdict.textContent = `No real close after ${shortDate(data().dates[final()])} yet.`;
-        return;
-      }
+      if (day === null || day <= start) return;
+      setPlaying(false);
       if (pinned.delete(day)) {
-        verdict.textContent = `Removed ${shortDate(data().dates[day])}.`;
+        verdict.textContent = `Hid the close for ${date(day)}.`;
         update();
       } else {
-        add(day);
+        reveal(day);
       }
     });
     canvas.addEventListener('pointermove', (event) => {
       const day = dayAt(event);
-      const next = day > start() && day <= final() ? day : null;
-      if (next !== hover) {
-        hover = next;
+      if (day !== hover) {
+        hover = day;
         draw();
       }
     });
@@ -314,20 +489,27 @@ const through = fullDate(new Date(nvda.asOf));
       draw();
     });
 
-    nextButton.addEventListener('click', () => {
-      for (let day = start() + 1; day <= final(); day++) {
-        if (!pinned.has(day)) return add(day);
+    play.addEventListener('click', () => {
+      if (timer === undefined) setPlaying(true);
+      else {
+        setPlaying(false);
+        verdict.textContent = instruction;
       }
     });
-    allButton.addEventListener('click', () => {
-      for (let day = start() + 1; day <= final(); day++) pinned.add(day);
-      verdict.textContent = '';
+    next.addEventListener('click', () => {
+      setPlaying(false);
+      advance();
+    });
+    all.addEventListener('click', () => {
+      for (let day = start + 1; day <= last; day++) pinned.add(day);
       update();
     });
     root.querySelector('[data-reset]')!.addEventListener('click', reset);
     for (const tab of tabs) {
       tab.addEventListener('click', () => {
-        ticker = tab.dataset.ticker as Ticker;
+        const selected = tab.dataset.ticker === nvda.symbol ? nvda : msft;
+        if (stock === selected) return;
+        stock = selected;
         reset();
       });
     }
@@ -339,7 +521,7 @@ const through = fullDate(new Date(nvda.asOf));
       height = canvas.clientHeight;
       canvas.width = width * ratio;
       canvas.height = height * ratio;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       draw();
     }).observe(canvas);
   }
