@@ -4,6 +4,9 @@ description: "Los agentes de programación están redefiniendo el desarrollo de 
 pubDate: 2026-02-02
 lang: es
 tags: ["mexico", "financiero", "ia"]
+translation:
+  lang: en
+  url: "https://medium.com/@leonpalafox/the-end-of-software-development-as-we-know-it-a7aed46f3ff4"
 ---
 Saludos, estimados lectores.
 

@@ -4,6 +4,9 @@ description: "Por qué OpenAI apagó Sora: la generación de video con IA es imp
 pubDate: 2026-03-30
 lang: es
 tags: ["mexico", "financiero", "ia"]
+translation:
+  lang: en
+  url: "https://medium.com/@leonpalafox/ai-video-generation-isnt-ready-not-even-close-bd9fe2b30c6d"
 ---
 OpenAI apagó Sora el martes. El producto de inteligencia artificial más publicitado de 2024 quemaba aproximadamente 15 millones de dólares al día en costos de cómputo y generó 2.1 millones de dólares en toda su existencia. Las descargas cayeron 66 por ciento en tres meses. Disney se salió de una inversión de mil millones de dólares esa misma tarde, sin que un solo dólar hubiera cambiado de manos.
 

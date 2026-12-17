@@ -4,6 +4,9 @@ description: "Yann LeCun apuesta por los world models más allá de los LLMs, y 
 pubDate: 2026-03-16
 lang: es
 tags: ["mexico", "financiero", "ia"]
+translation:
+  lang: en
+  url: "https://medium.com/@leonpalafox/lecun-is-betting-on-an-ai-beyond-llms-mexico-should-pay-attention-aae72468e0d3"
 ---
 Llevamos años escuchando a Yann LeCun, uno de los padres de las redes neuronales, advertir que los modelos de lenguaje tienen un techo mucho más bajo del que imaginamos. Derivado de su salida como jefe de IA de Meta, ha convencido a varios inversionistas de que la respuesta debería ser otra.
 

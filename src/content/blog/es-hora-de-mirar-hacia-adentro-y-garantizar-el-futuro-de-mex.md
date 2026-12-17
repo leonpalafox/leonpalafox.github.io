@@ -4,6 +4,9 @@ description: "Más allá del nearshoring: la productividad estancada de México 
 pubDate: 2026-01-19
 lang: es
 tags: ["mexico", "financiero", "ia"]
+translation:
+  lang: en
+  url: "https://medium.com/@leonpalafox/mexicos-invisible-ai-economy-558fabffb008"
 ---
 México se ha entusiasmado con el *nearshoring*. Contamos contenedores, anunciamos parques industriales y celebramos los flujos de inversión extranjera como si esas cifras, por sí solas, explicaran el momento económico del país. Desde la frontera norte, el panorama parece alentador.
 

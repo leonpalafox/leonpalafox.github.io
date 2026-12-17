@@ -4,6 +4,9 @@ description: "Citi Sky y la nueva generación de asesores con IA: el banquero hu
 pubDate: 2026-04-27
 lang: es
 tags: ["mexico", "financiero", "ia"]
+translation:
+  lang: en
+  url: "https://medium.com/@leonpalafox/the-advisor-who-never-sleeps-6aa5842df421"
 ---
 En Estados Unidos, Citi acaba de lanzar Citi Sky, un asistente de patrimonio construido en conjunto con DeepMind de Google. El sistema busca darle al cliente una interacción más natural con su información financiera, y al mismo tiempo permite que el asesor humano llegue a la primera reunión con un contexto que antes tomaba semanas en construir. La idea no es reemplazar al banquero. Es moverlo al lugar donde realmente agrega valor, después de que el cliente ya resolvió las preguntas básicas con la máquina.
 

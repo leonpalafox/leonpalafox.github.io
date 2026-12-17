@@ -4,10 +4,12 @@ description: "La inteligencia artificial ya resuelve problemas matemáticos que 
 pubDate: 2026-10-13
 lang: es
 tags: ["ia", "financiero", "matematicas"]
-featured: true
 cover: cuando-la-respuesta-llega-antes-que-la-explicacion
 source: "https://www.elfinanciero.com.mx/opinion/leon-palafox1/2026/10/13/cuando-la-respuesta-llega-antes-que-la-explicacion/"
 sourceName: "El Financiero"
+translation:
+  lang: en
+  url: "https://medium.com/@leonpalafox/when-the-answer-comes-before-the-explanation-a6a9b3dafb7a"
 ---
 
 Hace un par de semanas me dolía la cabeza y, como hago en esas situaciones, fui a la farmacia y compré paracetamol, de la misma manera que lo he hecho durante los últimos 30 años y que los padres lo han comprado para sus hijos desde hace décadas. Es uno de los medicamentos más utilizados del mundo y se puede encontrar en prácticamente cualquier país. Sin embargo, pese a todos sus beneficios y resultados comprobados, la comunidad científica todavía no comprende por completo cómo funciona ni por qué tiene esos efectos.

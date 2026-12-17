@@ -128,6 +128,18 @@ const registry: Record<string, AssetEntry> = {
     alt: "Ilustración de una serpiente mecánica en blanco y negro formando un arco.",
     caption: "Medium · January 5, 2026",
   },
+  'the-king-is-dead-long-live-the-king-nvidia-and-anthropic': {
+    alt: "An overhead view of a round black table ringed by empty charcoal chairs; one empty chair is lit by a shaft of light.",
+    caption: "Medium · November 23, 2026",
+  },
+  'what-ai-can-and-cant-fix-in-mexicos-cash-economy': {
+    alt: "A worker’s photo ID badge and a blue bank card on a red lanyard lie beside a translucent digital card on a dark background. Overlaid text: “Much of Mexico’s economy is informal, and nearly half of those who have ever held an account got it through their employer.”",
+    caption: "Medium · December 7, 2026",
+  },
+  'la-personalizacion-como-decision-del-cliente': {
+    alt: "Un hombre sentado frente a un enorme teléfono móvil cuyas cortinas azules se abren hacia un pasillo de puertas; una de ellas, entreabierta.",
+    caption: "GBM Tech · 17 de diciembre de 2026",
+  },
 };
 
 export interface BlogAsset extends AssetEntry {

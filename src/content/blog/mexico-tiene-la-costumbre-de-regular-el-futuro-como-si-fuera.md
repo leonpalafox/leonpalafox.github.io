@@ -4,6 +4,9 @@ description: "De la nube a la inteligencia artificial: por qué México insiste 
 pubDate: 2026-05-10
 lang: es
 tags: ["mexico", "financiero", "ia"]
+translation:
+  lang: en
+  url: "https://medium.com/@leonpalafox/mexico-has-a-habit-of-regulating-the-future-as-if-it-were-the-past-a0b62a9928bf"
 ---
 Basta ver cómo se manejó el cómputo en la nube. Los bancos sabían que era inevitable, pero la Circular Única de Bancos trató a la tecnología como un caso atípico bajo sospecha. Los pesados requisitos de autorización y las estrictas reglas de residencia de datos frenaron la adopción casi por completo. Con la excusa de proteger al sistema financiero, los bancos tradicionales tuvieron que cargar con peso muerto solo para poder modernizarse.
 

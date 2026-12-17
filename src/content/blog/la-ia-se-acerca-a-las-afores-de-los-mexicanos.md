@@ -4,6 +4,9 @@ description: "Cómo el ahorro para el retiro de los mexicanos ya está financian
 pubDate: 2026-04-13
 lang: es
 tags: ["mexico", "financiero", "ia"]
+translation:
+  lang: en
+  url: "https://medium.com/@leonpalafox/ai-is-coming-for-the-mexican-pension-system-32223c86306d"
 ---
 México discute si el ahorro para el retiro debería usarse para financiar carreteras, puertos y otras obras de infraestructura nacional. Pero hay un proyecto de infraestructura mucho más grande que ya se está financiando, sin demasiada atención, y parte del dinero es mexicano.
 
