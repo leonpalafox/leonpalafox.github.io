@@ -4,7 +4,6 @@ description: "La IA saca la relación con el cliente de la app del banco: la per
 pubDate: 2026-12-17
 lang: es
 tags: ["ia", "financiero", "personalizacion"]
-featured: true
 cover: la-personalizacion-como-decision-del-cliente
 source: "https://medium.com/gbm-tech/la-personalizaci%C3%B3n-como-decisi%C3%B3n-del-cliente-4587cedaabcd"
 sourceName: "GBM Tech"
