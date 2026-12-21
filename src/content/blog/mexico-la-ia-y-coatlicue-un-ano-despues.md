@@ -5,6 +5,7 @@ pubDate: 2026-12-22
 lang: es
 tags: ["ia", "mexico", "ciencia"]
 featured: true
+cover: coatlicue-supercomputadora-desierto
 source: "https://www.elfinanciero.com.mx/opinion/leon-palafox1/2026/12/22/mexico-la-ia-y-coatlicue-un-ano-despues/"
 sourceName: "El Financiero"
 ---
@@ -316,5 +317,7 @@ La realidad es que la fecha de 2028 para terminar la obra parece cada vez más i
 Hace un año escribí en este mismo espacio que el éxito de Coatlicue dependería menos del número de GPUs que de resolver la infraestructura, el talento y una gobernanza técnica transparente. Ninguna de esas condiciones se ha cumplido públicamente.
 
 Muchas veces he dicho que, para que exista una verdadera adopción y aprovechamiento de esta tecnología, gobierno, industria y academia tienen que coordinarse para que México pueda convertirse en un líder en la región. Lamentablemente, no veo que eso esté ocurriendo. Los planes de estudio de licenciatura de las grandes universidades públicas no parecen estarse actualizando, y métricas como el SNI siguen sin darle peso a las conferencias científicas, que son la moneda de cambio en el área.
+
+![Una grúa desciende el tramo faltante de un puente con circuitos electrónicos sobre un cañón rojo; a la izquierda hay una fábrica y a la derecha una universidad.](../../assets/blog/coatlicue-conexion-faltante.webp)
 
 El 2026 está por terminar y, salvo varios casos de uso en la industria, para el gobierno y la academia parece un año perdido para el avance de la inteligencia artificial en México. Hoy más que nunca, las universidades deben crear nuevos planes de estudio y preparar a los jóvenes para el mundo que se está creando.

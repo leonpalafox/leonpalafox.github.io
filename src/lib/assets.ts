@@ -140,6 +140,12 @@ const registry: Record<string, AssetEntry> = {
     alt: "Un hombre sentado frente a un enorme teléfono móvil cuyas cortinas azules se abren hacia un pasillo de puertas; una de ellas, entreabierta.",
     caption: "GBM Tech · 17 de diciembre de 2026",
   },
+  'coatlicue-supercomputadora-desierto': {
+    alt: "Una valla publicitaria oxidada en un terreno árido muestra un pasillo de servidores con luces rojas; al fondo se ven una ciudad y dos montañas nevadas bajo un cielo turquesa.",
+  },
+  'coatlicue-conexion-faltante': {
+    alt: "Una grúa desciende el tramo faltante de un puente con circuitos electrónicos sobre un cañón rojo; a la izquierda hay una fábrica y a la derecha una universidad.",
+  },
 };
 
 export interface BlogAsset extends AssetEntry {
