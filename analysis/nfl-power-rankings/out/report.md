@@ -1,127 +1,129 @@
-# NFL Poll of Polls — 2026 season, Week 15
+# NFL Poll of Polls — 2026 season, Week 16
 
-Generated 2026-12-17 22:18 UTC from 9 source ballots.
+Generated 2026-12-23 22:04 UTC from 10 source ballots.
 
 ## Consensus table
 
 | # | Team | Score (z) | 95% CI | Mean rank | Rank range | 95% rank CI | P(#1) |
 |---|------|-----------|--------|-----------|------------|-------------|-------|
-| 1 | San Francisco 49ers | +1.670 | [+1.509, +1.832] | 1.00 | 1–1 | 1–1 | 100% |
-| 2 | Chicago Bears | +1.537 | [+1.371, +1.703] | 2.22 | 2–3 | 2–3 | 0% |
-| 3 | Buffalo Bills | +1.481 | [+1.315, +1.647] | 2.78 | 2–3 | 2–3 | 0% |
-| 4 | Detroit Lions | +1.236 | [+1.027, +1.445] | 5.00 | 4–9 | 4–5 | 0% |
-| 5 | Minnesota Vikings | +1.138 | [+0.943, +1.334] | 6.00 | 4–9 | 4–7 | 0% |
-| 6 | Denver Broncos | +1.063 | [+0.835, +1.292] | 6.67 | 4–10 | 5–9 | 0% |
-| 7 | Jacksonville Jaguars | +0.959 | [+0.735, +1.183] | 7.56 | 4–10 | 5–10 | 0% |
-| 8 | Seattle Seahawks | +0.950 | [+0.691, +1.209] | 7.67 | 4–10 | 5–10 | 0% |
-| 9 | Cincinnati Bengals | +0.917 | [+0.699, +1.136] | 8.00 | 5–10 | 7–10 | 0% |
-| 10 | Kansas City Chiefs | +0.875 | [+0.663, +1.087] | 8.33 | 6–11 | 8–10 | 0% |
-| 11 | Cleveland Browns | +0.561 | [+0.370, +0.751] | 11.33 | 9–13 | 11–11 | 0% |
-| 12 | Green Bay Packers | +0.324 | [+0.115, +0.533] | 13.44 | 11–16 | 12–14 | 0% |
-| 13 | Pittsburgh Steelers | +0.311 | [+0.081, +0.541] | 13.67 | 11–17 | 12–16 | 0% |
-| 14 | Los Angeles Rams | +0.283 | [-0.005, +0.572] | 13.78 | 11–19 | 12–16 | 0% |
-| 15 | Carolina Panthers | +0.194 | [-0.000, +0.389] | 14.67 | 13–17 | 13–16 | 0% |
-| 16 | New York Giants | +0.156 | [-0.086, +0.399] | 15.11 | 13–19 | 13–17 | 0% |
-| 17 | New England Patriots | +0.008 | [-0.171, +0.186] | 16.44 | 15–18 | 16–17 | 0% |
-| 18 | Washington Commanders | -0.125 | [-0.297, +0.047] | 17.67 | 16–18 | 18–18 | 0% |
-| 19 | Tampa Bay Buccaneers | -0.265 | [-0.449, -0.080] | 19.00 | 17–20 | 19–19 | 0% |
-| 20 | Houston Texans | -0.442 | [-0.649, -0.235] | 20.56 | 19–24 | 20–21 | 0% |
-| 21 | Las Vegas Raiders | -0.571 | [-0.757, -0.385] | 21.78 | 20–23 | 20–22 | 0% |
-| 22 | Dallas Cowboys | -0.611 | [-0.905, -0.317] | 22.11 | 19–27 | 20–23 | 0% |
-| 23 | New York Jets | -0.746 | [-0.978, -0.513] | 23.56 | 21–28 | 22–24 | 0% |
-| 24 | Baltimore Ravens | -0.949 | [-1.223, -0.676] | 25.22 | 22–29 | 23–27 | 0% |
-| 25 | Indianapolis Colts | -0.961 | [-1.193, -0.729] | 25.44 | 22–28 | 23–26 | 0% |
-| 26 | Arizona Cardinals | -1.116 | [-1.390, -0.842] | 26.78 | 22–29 | 24–29 | 0% |
-| 27 | New Orleans Saints | -1.154 | [-1.440, -0.869] | 27.22 | 23–31 | 25–30 | 0% |
-| 28 | Los Angeles Chargers | -1.222 | [-1.502, -0.942] | 27.89 | 24–31 | 26–30 | 0% |
-| 29 | Atlanta Falcons | -1.248 | [-1.527, -0.970] | 28.11 | 24–31 | 26–31 | 0% |
-| 30 | Philadelphia Eagles | -1.296 | [-1.555, -1.037] | 28.44 | 25–32 | 27–31 | 0% |
-| 31 | Tennessee Titans | -1.328 | [-1.597, -1.059] | 28.89 | 24–31 | 28–31 | 0% |
-| 32 | Miami Dolphins | -1.631 | [-1.805, -1.457] | 31.67 | 30–32 | 32–32 | 0% |
+| 1 | San Francisco 49ers | +1.672 | [+1.528, +1.816] | 1.00 | 1–1 | 1–1 | 100% |
+| 2 | Buffalo Bills | +1.564 | [+1.420, +1.708] | 2.00 | 2–2 | 2–2 | 0% |
+| 3 | Chicago Bears | +1.423 | [+1.274, +1.572] | 3.30 | 3–4 | 3–3 | 0% |
+| 4 | Detroit Lions | +1.357 | [+1.206, +1.508] | 3.90 | 3–5 | 4–4 | 0% |
+| 5 | Denver Broncos | +1.157 | [+0.968, +1.346] | 5.80 | 3–8 | 5–7 | 0% |
+| 6 | Jacksonville Jaguars | +1.120 | [+0.957, +1.282] | 6.10 | 5–8 | 5–7 | 0% |
+| 7 | Minnesota Vikings | +1.052 | [+0.891, +1.214] | 6.80 | 5–8 | 6–8 | 0% |
+| 8 | Seattle Seahawks | +0.998 | [+0.820, +1.176] | 7.20 | 5–9 | 6–8 | 0% |
+| 9 | Kansas City Chiefs | +0.631 | [+0.425, +0.837] | 10.60 | 9–15 | 9–11 | 0% |
+| 10 | Cincinnati Bengals | +0.628 | [+0.399, +0.857] | 10.60 | 8–14 | 9–12 | 0% |
+| 11 | Carolina Panthers | +0.597 | [+0.424, +0.769] | 11.00 | 9–13 | 9–12 | 0% |
+| 12 | Los Angeles Rams | +0.436 | [+0.196, +0.676] | 12.40 | 9–16 | 11–14 | 0% |
+| 13 | Green Bay Packers | +0.427 | [+0.246, +0.607] | 12.60 | 11–15 | 11–13 | 0% |
+| 14 | New York Giants | +0.321 | [+0.079, +0.563] | 13.60 | 9–16 | 12–15 | 0% |
+| 15 | New England Patriots | +0.262 | [+0.107, +0.418] | 14.10 | 13–15 | 14–15 | 0% |
+| 16 | Cleveland Browns | +0.109 | [-0.104, +0.322] | 15.50 | 12–18 | 15–16 | 0% |
+| 17 | Pittsburgh Steelers | -0.125 | [-0.311, +0.061] | 17.60 | 16–20 | 17–18 | 0% |
+| 18 | Washington Commanders | -0.142 | [-0.319, +0.035] | 17.80 | 15–20 | 17–18 | 0% |
+| 19 | Las Vegas Raiders | -0.337 | [-0.543, -0.131] | 19.70 | 17–22 | 19–20 | 0% |
+| 20 | New York Jets | -0.461 | [-0.700, -0.223] | 20.90 | 18–25 | 20–23 | 0% |
+| 21 | Houston Texans | -0.575 | [-0.787, -0.363] | 21.70 | 19–25 | 20–23 | 0% |
+| 22 | Tampa Bay Buccaneers | -0.615 | [-0.855, -0.376] | 22.20 | 19–27 | 20–23 | 0% |
+| 23 | Dallas Cowboys | -0.646 | [-0.920, -0.371] | 22.40 | 19–28 | 20–24 | 0% |
+| 24 | New Orleans Saints | -0.892 | [-1.120, -0.663] | 24.80 | 22–28 | 23–26 | 0% |
+| 25 | Atlanta Falcons | -0.903 | [-1.102, -0.704] | 24.90 | 22–28 | 24–27 | 0% |
+| 26 | Baltimore Ravens | -0.993 | [-1.217, -0.768] | 25.60 | 21–29 | 24–28 | 0% |
+| 27 | Tennessee Titans | -1.124 | [-1.410, -0.838] | 27.00 | 21–30 | 25–29 | 0% |
+| 28 | Indianapolis Colts | -1.183 | [-1.427, -0.939] | 27.60 | 23–30 | 27–30 | 0% |
+| 29 | Philadelphia Eagles | -1.282 | [-1.470, -1.095] | 28.40 | 26–31 | 27–31 | 0% |
+| 30 | Arizona Cardinals | -1.365 | [-1.587, -1.143] | 29.10 | 25–32 | 27–31 | 0% |
+| 31 | Los Angeles Chargers | -1.450 | [-1.660, -1.240] | 29.90 | 26–31 | 29–31 | 0% |
+| 32 | Miami Dolphins | -1.660 | [-1.806, -1.513] | 31.90 | 31–32 | 32–32 | 0% |
 
 ## Ballots
 
-| Team | nflcom-shook | cbs-prisco | fox-vacchiano | si-orr | sportingnews-iyer | sharp-summerlin | thescore-staff | br-experts | usatoday-davis |
-|---|---|---|---|---|---|---|---|---|---|
-| San Francisco 49ers | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| Chicago Bears | 3 | 2 | 2 | 3 | 2 | 2 | 2 | 2 | 2 |
-| Buffalo Bills | 2 | 3 | 3 | 2 | 3 | 3 | 3 | 3 | 3 |
-| Detroit Lions | 5 | 5 | 4 | 5 | 4 | 5 | 4 | 4 | 9 |
-| Minnesota Vikings | 4 | 6 | 6 | 6 | 5 | 9 | 5 | 6 | 7 |
-| Denver Broncos | 7 | 4 | 5 | 10 | 6 | 8 | 7 | 5 | 8 |
-| Jacksonville Jaguars | 6 | 8 | 8 | 9 | 7 | 4 | 6 | 10 | 10 |
-| Seattle Seahawks | 8 | 10 | 9 | 4 | 10 | 6 | 9 | 9 | 4 |
-| Cincinnati Bengals | 10 | 7 | 10 | 7 | 8 | 10 | 8 | 7 | 5 |
-| Kansas City Chiefs | 11 | 9 | 7 | 8 | 9 | 7 | 10 | 8 | 6 |
-| Cleveland Browns | 9 | 11 | 12 | 11 | 12 | 11 | 12 | 11 | 13 |
-| Green Bay Packers | 16 | 14 | 11 | 14 | 15 | 13 | 13 | 13 | 12 |
-| Pittsburgh Steelers | 12 | 12 | 15 | 15 | 11 | 14 | 17 | 12 | 15 |
-| Los Angeles Rams | 19 | 13 | 16 | 12 | 14 | 12 | 11 | 16 | 11 |
-| Carolina Panthers | 14 | 17 | 14 | 16 | 13 | 15 | 15 | 14 | 14 |
-| New York Giants | 13 | 15 | 13 | 13 | 17 | 17 | 14 | 15 | 19 |
-| New England Patriots | 15 | 16 | 17 | 18 | 16 | 16 | 16 | 17 | 17 |
-| Washington Commanders | 18 | 18 | 18 | 17 | 18 | 18 | 18 | 18 | 16 |
-| Tampa Bay Buccaneers | 17 | 20 | 19 | 19 | 19 | 20 | 19 | 20 | 18 |
-| Houston Texans | 20 | 21 | 20 | 24 | 22 | 19 | 20 | 19 | 20 |
-| Las Vegas Raiders | 23 | 23 | 22 | 20 | 21 | 23 | 21 | 22 | 21 |
-| Dallas Cowboys | 27 | 19 | 21 | 21 | 20 | 21 | 23 | 21 | 26 |
-| New York Jets | 21 | 22 | 24 | 23 | 23 | 25 | 28 | 24 | 22 |
-| Baltimore Ravens | 29 | 25 | 27 | 22 | 25 | 22 | 29 | 23 | 25 |
-| Indianapolis Colts | 22 | 27 | 25 | 26 | 24 | 26 | 24 | 27 | 28 |
-| Arizona Cardinals | 28 | 29 | 29 | 29 | 26 | 29 | 22 | 26 | 23 |
-| New Orleans Saints | 26 | 26 | 23 | 31 | 29 | 24 | 26 | 31 | 29 |
-| Los Angeles Chargers | 25 | 30 | 30 | 25 | 31 | 27 | 30 | 29 | 24 |
-| Atlanta Falcons | 31 | 24 | 26 | 30 | 28 | 31 | 25 | 28 | 30 |
-| Philadelphia Eagles | 32 | 28 | 28 | 27 | 27 | 30 | 27 | 25 | 32 |
-| Tennessee Titans | 24 | 31 | 31 | 28 | 30 | 28 | 31 | 30 | 27 |
-| Miami Dolphins | 30 | 32 | 32 | 32 | 32 | 32 | 32 | 32 | 31 |
+| Team | nflcom-shook | cbs-prisco | fox-vacchiano | si-orr | sportingnews-iyer | sharp-summerlin | thescore-staff | br-experts | usatoday-davis | nflcom-reynolds |
+|---|---|---|---|---|---|---|---|---|---|---|
+| San Francisco 49ers | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Buffalo Bills | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Chicago Bears | 3 | 4 | 3 | 4 | 3 | 3 | 3 | 4 | 3 | 3 |
+| Detroit Lions | 4 | 5 | 4 | 3 | 4 | 4 | 4 | 3 | 4 | 4 |
+| Denver Broncos | 7 | 3 | 5 | 8 | 5 | 7 | 6 | 5 | 7 | 5 |
+| Jacksonville Jaguars | 6 | 6 | 7 | 5 | 6 | 5 | 5 | 7 | 8 | 6 |
+| Minnesota Vikings | 5 | 7 | 6 | 7 | 7 | 8 | 7 | 8 | 6 | 7 |
+| Seattle Seahawks | 8 | 9 | 8 | 6 | 8 | 6 | 8 | 6 | 5 | 8 |
+| Kansas City Chiefs | 15 | 10 | 10 | 10 | 10 | 10 | 12 | 10 | 9 | 10 |
+| Cincinnati Bengals | 14 | 8 | 13 | 12 | 9 | 9 | 10 | 9 | 13 | 9 |
+| Carolina Panthers | 9 | 11 | 12 | 11 | 11 | 13 | 9 | 11 | 12 | 11 |
+| Los Angeles Rams | 16 | 12 | 16 | 9 | 12 | 11 | 11 | 14 | 10 | 13 |
+| Green Bay Packers | 11 | 13 | 11 | 14 | 14 | 15 | 13 | 12 | 11 | 12 |
+| New York Giants | 10 | 15 | 9 | 15 | 13 | 16 | 15 | 13 | 16 | 14 |
+| New England Patriots | 13 | 14 | 14 | 13 | 15 | 14 | 14 | 15 | 14 | 15 |
+| Cleveland Browns | 12 | 16 | 15 | 16 | 17 | 12 | 16 | 17 | 18 | 16 |
+| Pittsburgh Steelers | 19 | 17 | 17 | 20 | 16 | 17 | 17 | 16 | 20 | 17 |
+| Washington Commanders | 20 | 18 | 18 | 17 | 18 | 18 | 18 | 18 | 15 | 18 |
+| Las Vegas Raiders | 17 | 22 | 19 | 19 | 20 | 22 | 21 | 21 | 17 | 19 |
+| New York Jets | 18 | 21 | 24 | 18 | 19 | 25 | 23 | 22 | 19 | 20 |
+| Houston Texans | 25 | 24 | 21 | 21 | 23 | 20 | 20 | 19 | 21 | 23 |
+| Tampa Bay Buccaneers | 24 | 20 | 20 | 27 | 21 | 24 | 19 | 23 | 23 | 21 |
+| Dallas Cowboys | 26 | 19 | 22 | 22 | 22 | 19 | 22 | 20 | 28 | 24 |
+| New Orleans Saints | 22 | 26 | 23 | 28 | 26 | 23 | 25 | 28 | 22 | 25 |
+| Atlanta Falcons | 27 | 23 | 25 | 26 | 25 | 28 | 24 | 25 | 24 | 22 |
+| Baltimore Ravens | 29 | 25 | 26 | 25 | 24 | 21 | 28 | 24 | 27 | 27 |
+| Tennessee Titans | 21 | 29 | 29 | 23 | 30 | 27 | 29 | 27 | 29 | 26 |
+| Indianapolis Colts | 23 | 27 | 28 | 24 | 27 | 29 | 30 | 29 | 30 | 29 |
+| Philadelphia Eagles | 28 | 28 | 27 | 29 | 29 | 31 | 27 | 26 | 31 | 28 |
+| Arizona Cardinals | 32 | 30 | 30 | 30 | 28 | 30 | 26 | 30 | 25 | 30 |
+| Los Angeles Chargers | 30 | 31 | 31 | 31 | 31 | 26 | 31 | 31 | 26 | 31 |
+| Miami Dolphins | 31 | 32 | 32 | 32 | 32 | 32 | 32 | 32 | 32 | 32 |
 
 ## Pairwise Spearman agreement
 
-| | nflcom-shook | cbs-prisco | fox-vacchiano | si-orr | sportingnews-iyer | sharp-summerlin | thescore-staff | br-experts | usatoday-davis |
-|---|---|---|---|---|---|---|---|---|---|
-| nflcom-shook | 1.00 | 0.94 | 0.95 | 0.94 | 0.95 | 0.95 | 0.93 | 0.94 | 0.93 |
-| cbs-prisco | 0.94 | 1.00 | 0.98 | 0.96 | 0.98 | 0.97 | 0.97 | 0.98 | 0.94 |
-| fox-vacchiano | 0.95 | 0.98 | 1.00 | 0.95 | 0.98 | 0.97 | 0.97 | 0.97 | 0.93 |
-| si-orr | 0.94 | 0.96 | 0.95 | 1.00 | 0.97 | 0.97 | 0.95 | 0.97 | 0.96 |
-| sportingnews-iyer | 0.95 | 0.98 | 0.98 | 0.97 | 1.00 | 0.97 | 0.97 | 0.99 | 0.95 |
-| sharp-summerlin | 0.95 | 0.97 | 0.97 | 0.97 | 0.97 | 1.00 | 0.95 | 0.96 | 0.96 |
-| thescore-staff | 0.93 | 0.97 | 0.97 | 0.95 | 0.97 | 0.95 | 1.00 | 0.96 | 0.94 |
-| br-experts | 0.94 | 0.98 | 0.97 | 0.97 | 0.99 | 0.96 | 0.96 | 1.00 | 0.95 |
-| usatoday-davis | 0.93 | 0.94 | 0.93 | 0.96 | 0.95 | 0.96 | 0.94 | 0.95 | 1.00 |
+| | nflcom-shook | cbs-prisco | fox-vacchiano | si-orr | sportingnews-iyer | sharp-summerlin | thescore-staff | br-experts | usatoday-davis | nflcom-reynolds |
+|---|---|---|---|---|---|---|---|---|---|---|
+| nflcom-shook | 1.00 | 0.93 | 0.95 | 0.95 | 0.94 | 0.91 | 0.93 | 0.93 | 0.92 | 0.95 |
+| cbs-prisco | 0.93 | 1.00 | 0.97 | 0.96 | 0.99 | 0.96 | 0.98 | 0.98 | 0.94 | 0.99 |
+| fox-vacchiano | 0.95 | 0.97 | 1.00 | 0.95 | 0.98 | 0.95 | 0.98 | 0.98 | 0.95 | 0.98 |
+| si-orr | 0.95 | 0.96 | 0.95 | 1.00 | 0.97 | 0.96 | 0.95 | 0.97 | 0.95 | 0.97 |
+| sportingnews-iyer | 0.94 | 0.99 | 0.98 | 0.97 | 1.00 | 0.96 | 0.98 | 0.99 | 0.96 | 0.99 |
+| sharp-summerlin | 0.91 | 0.96 | 0.95 | 0.96 | 0.96 | 1.00 | 0.96 | 0.97 | 0.94 | 0.96 |
+| thescore-staff | 0.93 | 0.98 | 0.98 | 0.95 | 0.98 | 0.96 | 1.00 | 0.98 | 0.96 | 0.99 |
+| br-experts | 0.93 | 0.98 | 0.98 | 0.97 | 0.99 | 0.97 | 0.98 | 1.00 | 0.94 | 0.98 |
+| usatoday-davis | 0.92 | 0.94 | 0.95 | 0.95 | 0.96 | 0.94 | 0.96 | 0.94 | 1.00 | 0.97 |
+| nflcom-reynolds | 0.95 | 0.99 | 0.98 | 0.97 | 0.99 | 0.96 | 0.99 | 0.98 | 0.97 | 1.00 |
 
 ## Source diagnostics
 
 | Source | Analyst | Mean deviation (positions) | Max deviation | ρ vs peers |
 |--------|---------|----------------------------|---------------|------------|
-| Sporting News | Vinnie Iyer | 0.94 | 3 | 0.97 |
-| Bleacher Report | B/R NFL staff | 1.12 | 5 | 0.97 |
-| FOX Sports | Ralph Vacchiano | 1.19 | 4 | 0.96 |
-| CBS Sports | Pete Prisco | 1.31 | 5 | 0.96 |
-| theScore | theScore NFL desk | 1.31 | 5 | 0.96 |
-| Sharp Football Analysis | Raymond Summerlin | 1.38 | 4 | 0.96 |
-| Sports Illustrated | Conor Orr | 1.75 | 4 | 0.96 |
-| NFL.com | Nick Shook | 2.00 | 7 | 0.94 |
-| USA Today | Nate Davis | 2.00 | 5 | 0.95 |
+| NFL.com UK | Neil Reynolds | 0.50 | 3 | 0.97 |
+| Sporting News | Vinnie Iyer | 0.69 | 3 | 0.97 |
+| CBS Sports | Pete Prisco | 1.00 | 4 | 0.97 |
+| FOX Sports | Ralph Vacchiano | 1.00 | 5 | 0.97 |
+| theScore | theScore NFL desk | 1.06 | 4 | 0.97 |
+| Bleacher Report | B/R NFL staff | 1.06 | 4 | 0.97 |
+| Sports Illustrated | Conor Orr | 1.38 | 5 | 0.96 |
+| Sharp Football Analysis | Raymond Summerlin | 1.62 | 5 | 0.95 |
+| USA Today | Nate Davis | 1.75 | 5 | 0.95 |
+| NFL.com | Nick Shook | 2.25 | 6 | 0.94 |
 
 ## Variance components
 
-- Sources in panel: **9**
+- Sources in panel: **10**
 - Teams: **32**
-- Within-team variance (σ_w²): **0.0049**
-- Between-team variance (σ_b²): **0.9881**
-- Shrinkage reliability λ: **0.995**
-- Effective independent sources (from split-half ρ): **9.00**
-- Mean pairwise Spearman: **0.958**
-- Split-half ρ → Spearman-Brown reliability: **0.992**
+- Within-team variance (σ_w²): **0.0041**
+- Between-team variance (σ_b²): **0.9917**
+- Shrinkage reliability λ: **0.996**
+- Effective independent sources (from split-half ρ): **10.00**
+- Mean pairwise Spearman: **0.961**
+- Split-half ρ → Spearman-Brown reliability: **0.995**
 
 ## Most contested teams (rank range across sources)
 
-- Dallas Cowboys: 8 positions
-- Los Angeles Rams: 8 positions
-- New Orleans Saints: 8 positions
+- Dallas Cowboys: 9 positions
+- Tennessee Titans: 9 positions
+- Baltimore Ravens: 8 positions
+- Tampa Bay Buccaneers: 8 positions
 - Arizona Cardinals: 7 positions
-- Atlanta Falcons: 7 positions
 
 ## Head to head
 
@@ -131,50 +133,53 @@ Schedule: nflverse
 
 | Away | Home | Projected margin | P(home) | Pick | Market | Model − market |
 |------|------|------------------|---------|------|--------|----------------|
-| SF | LAC | -10.7 | 20.8% | SF by 10.7 | -10.0 | -0.7 |
-| SEA | PHI | -7.7 | 27.8% | SEA by 7.7 | -11.5 | +3.8 |
-| CHI | BUF | +2.3 | 56.9% | BUF by 2.3 | +3.0 | -0.7 |
-| ATL | WAS | +7.7 | 72.1% | WAS by 7.7 | +5.5 | +2.2 |
-| BAL | PIT | +8.3 | 73.7% | PIT by 8.3 | +2.5 | +5.8 |
-| CIN | CAR | -0.8 | 47.7% | CIN by 0.8 | -3.5 | +2.7 |
-| CLE | NYG | +0.7 | 52.1% | NYG by 0.7 | +3.0 | -2.3 |
-| IND | TEN | +0.9 | 52.7% | TEN by 0.9 | -1.5 | +2.4 |
-| JAX | HOU | -3.9 | 38.4% | JAX by 3.9 | +3.0 | -6.9 |
-| MIA | GB | +11.5 | 81.0% | GB by 11.5 | +13.5 | -2.0 |
-| NO | TB | +6.6 | 69.3% | TB by 6.6 | +6.5 | +0.1 |
-| NYJ | ARI | +0.9 | 52.6% | ARI by 0.9 | -5.5 | +6.4 |
-| DAL | LAR | +6.7 | 69.4% | LAR by 6.7 | +3.5 | +3.2 |
-| DEN | LV | -4.9 | 35.4% | DEN by 4.9 | -7.0 | +2.1 |
-| DET | MIN | +2.1 | 56.4% | MIN by 2.1 | +4.5 | -2.4 |
-| NE | KC | +6.5 | 69.0% | KC by 6.5 | +10.5 | -4.0 |
+| HOU | PHI | -0.7 | 47.9% | HOU by 0.7 | -7.0 | +6.3 |
+| GB | CHI | +7.1 | 70.6% | CHI by 7.1 | +3.5 | +3.6 |
+| BUF | DEN | +0.7 | 52.1% | DEN by 0.7 | -3.0 | +3.7 |
+| LAR | SEA | +5.1 | 65.2% | SEA by 5.1 | +3.5 | +1.6 |
+| CIN | IND | -5.8 | 33.1% | CIN by 5.8 | -7.0 | +1.2 |
+| WAS | MIN | +8.0 | 72.9% | MIN by 8.0 | +7.0 | +1.0 |
+| ARI | NO | +4.7 | 64.0% | NO by 4.7 | +6.0 | -1.3 |
+| CAR | PIT | -0.8 | 47.7% | CAR by 0.8 | -3.0 | +2.2 |
+| CLE | BAL | -2.5 | 42.5% | CLE by 2.5 | +3.0 | -5.5 |
+| LAC | MIA | +1.6 | 54.8% | MIA by 1.6 | -4.5 | +6.1 |
+| NE | NYJ | -0.8 | 47.7% | NE by 0.8 | +2.5 | -3.3 |
+| TB | ATL | +1.2 | 53.7% | ATL by 1.2 | -3.0 | +4.2 |
+| TEN | LV | +6.2 | 68.0% | LV by 6.2 | +3.0 | +3.2 |
+| SF | KC | -2.2 | 43.3% | SF by 2.2 | -3.0 | +0.8 |
+| JAX | DAL | -5.5 | 33.7% | JAX by 5.5 | -3.5 | -2.0 |
+| NYG | DET | +7.3 | 71.1% | DET by 7.3 | +5.5 | +1.8 |
 
 ## Source notes
 
 - **NFL.com** (Nick Shook) — League site column.
-  - URL: https://www.nfl.com/news/nfl-power-rankings-week-15-2026-nfl-season
+  - URL: https://www.nfl.com/news/nfl-power-rankings-week-16-2026-nfl-season
   - Parser: `nflcom_rank_marker`
-- **CBS Sports** (Pete Prisco) — Analyst column. The hub at /nfl/powerrankings/ is the usual route but it can lag its own article: in week 12 the hub still served the week-11 table while the per-week article /nfl/news/priscos-nfl-week-N-power-rankings-<slug>/ had already published. When the gate rejects the hub as stale, search for the article slug and put it first.
+- **CBS Sports** (Pete Prisco) — Analyst column; the hub is the usual route and served week 16 in place this time.
   - URL: https://www.cbssports.com/nfl/powerrankings/
   - Parser: `cbs_table`
 - **FOX Sports** (Ralph Vacchiano) — Analyst column; 'N. Team Name' inside h2 anchors.
-  - URL: https://www.foxsports.com/stories/nfl/2026-nfl-power-rankings-week-15
+  - URL: https://www.foxsports.com/stories/nfl/2026-nfl-power-rankings-week-16
   - Parser: `si_numbered`
 - **Sports Illustrated** (Conor Orr) — Analyst column, found via si.com's q4 article sitemap.
-  - URL: https://www.si.com/nfl/conor-orr-week-15-nfl-power-rankings-seahawks-continue-playoff-push
+  - URL: https://www.si.com/nfl/conor-orr-week-16-nfl-power-rankings-lions-peaking
   - Parser: `si_numbered`
-- **Sporting News** (Vinnie Iyer) — Vinnie Iyer column, syndicated by Yahoo Sports; one ballot from the Sporting News desk.
-  - URL: https://sports.yahoo.com/nfl/articles/nfl-power-rankings-chiefs-patriots-130349691.html
+- **Sporting News** (Vinnie Iyer) — Analyst column; the hash is not derivable. Yahoo also syndicates this column.
+  - URL: https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-broncos-giants-vikings-steelers-browns-week-16/3c8a9eb4058999cbdd4bd054
   - Parser: `sportingnews_numbered`
-- **Sharp Football Analysis** (Raymond Summerlin) — Fixed hub page updated in place; embeds a JSON rank table. Rolling page.
+- **Sharp Football Analysis** (Raymond Summerlin) — Fixed hub page updated in place; embeds a JSON rank table.
   - URL: https://www.sharpfootballanalysis.com/analysis/nfl-power-rankings/
   - Parser: `sharp_embedded_table`
 - **theScore** (theScore NFL desk) — Editorial panel; 'N. Team (record)' plus 'Previous rank' blocks.
-  - URL: https://www.thescore.com/nfl/news/3683688
+  - URL: https://www.thescore.com/nfl/news/3689672/nfl-power-rankings-week-16-gifting-teams-for-the-holidays
   - Parser: `thescore_numbered`
 - **Bleacher Report** (B/R NFL staff) — Staff panel; numbered slide headings.
-  - URL: https://bleacherreport.com/articles/25545211-br-experts-week-15-nfl-power-rankings
+  - URL: https://bleacherreport.com/articles/25547827-br-experts-week-16-nfl-power-rankings
   - Parser: `si_numbered`
-- **USA Today** (Nate Davis) — Nate Davis column, syndicated by Yahoo Sports; one ballot from the USA Today desk.
-  - URL: https://sports.yahoo.com/nfl/articles/nfl-power-rankings-week-15-113217684.html
+- **USA Today** (Nate Davis) — Nate Davis's national column, read from an independent TownNews reprint (galvnews.com). usatoday.com and every Gannett domain return HTTP 402 to all user agents; the Buffalo News reprint carried no ranking text. Reprints have no publication metadata, so the freshness gate logs this as unverified.
+  - URL: https://www.galvnews.com/news_reuters/nation/nfl-power-rankings-week-16-bills-close-on-no-1-49ers-panthers-a-rising-threat/article_e2607775-adc6-524f-a250-e241a106b372.html
   - Parser: `usatoday_numbered`
+- **NFL.com UK** (Neil Reynolds) — UK desk column. Only the year-suffixed slug works. Published this week after a one-off return in week 11 and long absences before that.
+  - URL: https://www.nfl.com/news/neil-reynolds-week-16-power-rankings-2026
+  - Parser: `nflcom_reynolds`
 

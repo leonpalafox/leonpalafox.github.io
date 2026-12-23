@@ -1,32 +1,32 @@
 {
-  "week": 15,
+  "week": 16,
   "season": 2026,
-  "generated": "2026-12-17T22:18:56Z",
+  "generated": "2026-12-23T22:04:19Z",
   "method": "Each source's 1-32 ballot is standardised to rank-standard-deviation units, pooled in a one-way random-effects model, and shrunk toward the panel mean (empirical Bayes), with uncertainty from both the residual disagreement and a bootstrap over sources. Full derivation in the post.",
   "movement": {
-    "previousWeek": 12,
+    "previousWeek": 15,
     "biggestRiser": {
-      "team": "Indianapolis Colts",
-      "abbr": "IND",
-      "conference": "AFC",
+      "team": "Carolina Panthers",
+      "abbr": "CAR",
+      "conference": "NFC",
       "division": "South",
-      "rank": 25,
-      "previousRank": 30,
-      "delta": 5,
-      "record": "4-9"
+      "rank": 11,
+      "previousRank": 15,
+      "delta": 4,
+      "record": "8-6"
     },
     "biggestFaller": {
-      "team": "Kansas City Chiefs",
-      "abbr": "KC",
+      "team": "Cleveland Browns",
+      "abbr": "CLE",
       "conference": "AFC",
-      "division": "West",
-      "rank": 10,
-      "previousRank": 5,
+      "division": "North",
+      "rank": 16,
+      "previousRank": 11,
       "delta": -5,
-      "record": "9-4"
+      "record": "8-6"
     },
-    "unchanged": 6,
-    "moved": 26,
+    "unchanged": 5,
+    "moved": 27,
     "entries": [
       {
         "team": "San Francisco 49ers",
@@ -36,27 +36,27 @@
         "rank": 1,
         "previousRank": 1,
         "delta": 0,
-        "record": "12-1"
-      },
-      {
-        "team": "Chicago Bears",
-        "abbr": "CHI",
-        "conference": "NFC",
-        "division": "North",
-        "rank": 2,
-        "previousRank": 3,
-        "delta": 1,
-        "record": "11-2"
+        "record": "13-1"
       },
       {
         "team": "Buffalo Bills",
         "abbr": "BUF",
         "conference": "AFC",
         "division": "East",
+        "rank": 2,
+        "previousRank": 3,
+        "delta": 1,
+        "record": "12-2"
+      },
+      {
+        "team": "Chicago Bears",
+        "abbr": "CHI",
+        "conference": "NFC",
+        "division": "North",
         "rank": 3,
         "previousRank": 2,
         "delta": -1,
-        "record": "11-2"
+        "record": "11-3"
       },
       {
         "team": "Detroit Lions",
@@ -64,39 +64,39 @@
         "conference": "NFC",
         "division": "North",
         "rank": 4,
-        "previousRank": 6,
-        "delta": 2,
-        "record": "10-3"
-      },
-      {
-        "team": "Minnesota Vikings",
-        "abbr": "MIN",
-        "conference": "NFC",
-        "division": "North",
-        "rank": 5,
-        "previousRank": 8,
-        "delta": 3,
-        "record": "10-3"
+        "previousRank": 4,
+        "delta": 0,
+        "record": "11-3"
       },
       {
         "team": "Denver Broncos",
         "abbr": "DEN",
         "conference": "AFC",
         "division": "West",
-        "rank": 6,
-        "previousRank": 4,
-        "delta": -2,
-        "record": "10-3"
+        "rank": 5,
+        "previousRank": 6,
+        "delta": 1,
+        "record": "11-3"
       },
       {
         "team": "Jacksonville Jaguars",
         "abbr": "JAX",
         "conference": "AFC",
         "division": "South",
-        "rank": 7,
+        "rank": 6,
         "previousRank": 7,
-        "delta": 0,
-        "record": "9-4"
+        "delta": 1,
+        "record": "10-4"
+      },
+      {
+        "team": "Minnesota Vikings",
+        "abbr": "MIN",
+        "conference": "NFC",
+        "division": "North",
+        "rank": 7,
+        "previousRank": 5,
+        "delta": -2,
+        "record": "10-4"
       },
       {
         "team": "Seattle Seahawks",
@@ -104,99 +104,99 @@
         "conference": "NFC",
         "division": "West",
         "rank": 8,
-        "previousRank": 10,
-        "delta": 2,
-        "record": "8-5"
-      },
-      {
-        "team": "Cincinnati Bengals",
-        "abbr": "CIN",
-        "conference": "AFC",
-        "division": "North",
-        "rank": 9,
-        "previousRank": 9,
+        "previousRank": 8,
         "delta": 0,
-        "record": "9-4"
+        "record": "9-5"
       },
       {
         "team": "Kansas City Chiefs",
         "abbr": "KC",
         "conference": "AFC",
         "division": "West",
+        "rank": 9,
+        "previousRank": 10,
+        "delta": 1,
+        "record": "9-5"
+      },
+      {
+        "team": "Cincinnati Bengals",
+        "abbr": "CIN",
+        "conference": "AFC",
+        "division": "North",
         "rank": 10,
-        "previousRank": 5,
-        "delta": -5,
-        "record": "9-4"
-      },
-      {
-        "team": "Cleveland Browns",
-        "abbr": "CLE",
-        "conference": "AFC",
-        "division": "North",
-        "rank": 11,
-        "previousRank": 14,
-        "delta": 3,
-        "record": "8-5"
-      },
-      {
-        "team": "Green Bay Packers",
-        "abbr": "GB",
-        "conference": "NFC",
-        "division": "North",
-        "rank": 12,
-        "previousRank": 12,
-        "delta": 0,
-        "record": "7-6"
-      },
-      {
-        "team": "Pittsburgh Steelers",
-        "abbr": "PIT",
-        "conference": "AFC",
-        "division": "North",
-        "rank": 13,
-        "previousRank": 16,
-        "delta": 3,
-        "record": "8-5"
-      },
-      {
-        "team": "Los Angeles Rams",
-        "abbr": "LAR",
-        "conference": "NFC",
-        "division": "West",
-        "rank": 14,
-        "previousRank": 11,
-        "delta": -3,
-        "record": "7-6"
+        "previousRank": 9,
+        "delta": -1,
+        "record": "9-5"
       },
       {
         "team": "Carolina Panthers",
         "abbr": "CAR",
         "conference": "NFC",
         "division": "South",
-        "rank": 15,
+        "rank": 11,
         "previousRank": 15,
-        "delta": 0,
-        "record": "7-6"
+        "delta": 4,
+        "record": "8-6"
+      },
+      {
+        "team": "Los Angeles Rams",
+        "abbr": "LAR",
+        "conference": "NFC",
+        "division": "West",
+        "rank": 12,
+        "previousRank": 14,
+        "delta": 2,
+        "record": "8-6"
+      },
+      {
+        "team": "Green Bay Packers",
+        "abbr": "GB",
+        "conference": "NFC",
+        "division": "North",
+        "rank": 13,
+        "previousRank": 12,
+        "delta": -1,
+        "record": "8-6"
       },
       {
         "team": "New York Giants",
         "abbr": "NYG",
         "conference": "NFC",
         "division": "East",
-        "rank": 16,
-        "previousRank": 13,
-        "delta": -3,
-        "record": "7-5-1"
+        "rank": 14,
+        "previousRank": 16,
+        "delta": 2,
+        "record": "8-5-1"
       },
       {
         "team": "New England Patriots",
         "abbr": "NE",
         "conference": "AFC",
         "division": "East",
+        "rank": 15,
+        "previousRank": 17,
+        "delta": 2,
+        "record": "8-6"
+      },
+      {
+        "team": "Cleveland Browns",
+        "abbr": "CLE",
+        "conference": "AFC",
+        "division": "North",
+        "rank": 16,
+        "previousRank": 11,
+        "delta": -5,
+        "record": "8-6"
+      },
+      {
+        "team": "Pittsburgh Steelers",
+        "abbr": "PIT",
+        "conference": "AFC",
+        "division": "North",
         "rank": 17,
-        "previousRank": 21,
-        "delta": 4,
-        "record": "7-6"
+        "previousRank": 13,
+        "delta": -4,
+        "record": "8-5-1"
       },
       {
         "team": "Washington Commanders",
@@ -204,139 +204,139 @@
         "conference": "NFC",
         "division": "East",
         "rank": 18,
-        "previousRank": 19,
-        "delta": 1,
-        "record": "6-6-1"
-      },
-      {
-        "team": "Tampa Bay Buccaneers",
-        "abbr": "TB",
-        "conference": "NFC",
-        "division": "South",
-        "rank": 19,
-        "previousRank": 20,
-        "delta": 1,
-        "record": "5-8"
-      },
-      {
-        "team": "Houston Texans",
-        "abbr": "HOU",
-        "conference": "AFC",
-        "division": "South",
-        "rank": 20,
         "previousRank": 18,
-        "delta": -2,
-        "record": "5-8"
+        "delta": 0,
+        "record": "6-7-1"
       },
       {
         "team": "Las Vegas Raiders",
         "abbr": "LV",
         "conference": "AFC",
         "division": "West",
-        "rank": 21,
-        "previousRank": 22,
-        "delta": 1,
-        "record": "5-8"
-      },
-      {
-        "team": "Dallas Cowboys",
-        "abbr": "DAL",
-        "conference": "NFC",
-        "division": "East",
-        "rank": 22,
-        "previousRank": 17,
-        "delta": -5,
-        "record": "5-8"
+        "rank": 19,
+        "previousRank": 21,
+        "delta": 2,
+        "record": "5-9"
       },
       {
         "team": "New York Jets",
         "abbr": "NYJ",
         "conference": "AFC",
         "division": "East",
-        "rank": 23,
-        "previousRank": 27,
-        "delta": 4,
-        "record": "4-9"
-      },
-      {
-        "team": "Baltimore Ravens",
-        "abbr": "BAL",
-        "conference": "AFC",
-        "division": "North",
-        "rank": 24,
+        "rank": 20,
         "previousRank": 23,
-        "delta": -1,
-        "record": "4-9"
+        "delta": 3,
+        "record": "5-9"
       },
       {
-        "team": "Indianapolis Colts",
-        "abbr": "IND",
+        "team": "Houston Texans",
+        "abbr": "HOU",
         "conference": "AFC",
         "division": "South",
-        "rank": 25,
-        "previousRank": 30,
-        "delta": 5,
-        "record": "4-9"
+        "rank": 21,
+        "previousRank": 20,
+        "delta": -1,
+        "record": "5-9"
       },
       {
-        "team": "Arizona Cardinals",
-        "abbr": "ARI",
+        "team": "Tampa Bay Buccaneers",
+        "abbr": "TB",
         "conference": "NFC",
-        "division": "West",
-        "rank": 26,
-        "previousRank": 29,
-        "delta": 3,
-        "record": "4-9"
+        "division": "South",
+        "rank": 22,
+        "previousRank": 19,
+        "delta": -3,
+        "record": "5-9"
+      },
+      {
+        "team": "Dallas Cowboys",
+        "abbr": "DAL",
+        "conference": "NFC",
+        "division": "East",
+        "rank": 23,
+        "previousRank": 22,
+        "delta": -1,
+        "record": "5-9"
       },
       {
         "team": "New Orleans Saints",
         "abbr": "NO",
         "conference": "NFC",
         "division": "South",
-        "rank": 27,
-        "previousRank": 25,
-        "delta": -2,
-        "record": "3-10"
-      },
-      {
-        "team": "Los Angeles Chargers",
-        "abbr": "LAC",
-        "conference": "AFC",
-        "division": "West",
-        "rank": 28,
-        "previousRank": 31,
+        "rank": 24,
+        "previousRank": 27,
         "delta": 3,
-        "record": "2-11"
+        "record": "4-10"
       },
       {
         "team": "Atlanta Falcons",
         "abbr": "ATL",
         "conference": "NFC",
         "division": "South",
-        "rank": 29,
-        "previousRank": 24,
-        "delta": -5,
-        "record": "3-10"
+        "rank": 25,
+        "previousRank": 29,
+        "delta": 4,
+        "record": "4-10"
       },
       {
-        "team": "Philadelphia Eagles",
-        "abbr": "PHI",
-        "conference": "NFC",
-        "division": "East",
-        "rank": 30,
-        "previousRank": 26,
-        "delta": -4,
-        "record": "4-9"
+        "team": "Baltimore Ravens",
+        "abbr": "BAL",
+        "conference": "AFC",
+        "division": "North",
+        "rank": 26,
+        "previousRank": 24,
+        "delta": -2,
+        "record": "4-9-1"
       },
       {
         "team": "Tennessee Titans",
         "abbr": "TEN",
         "conference": "AFC",
         "division": "South",
+        "rank": 27,
+        "previousRank": 31,
+        "delta": 4,
+        "record": "3-11"
+      },
+      {
+        "team": "Indianapolis Colts",
+        "abbr": "IND",
+        "conference": "AFC",
+        "division": "South",
+        "rank": 28,
+        "previousRank": 25,
+        "delta": -3,
+        "record": "4-10"
+      },
+      {
+        "team": "Philadelphia Eagles",
+        "abbr": "PHI",
+        "conference": "NFC",
+        "division": "East",
+        "rank": 29,
+        "previousRank": 30,
+        "delta": 1,
+        "record": "4-10"
+      },
+      {
+        "team": "Arizona Cardinals",
+        "abbr": "ARI",
+        "conference": "NFC",
+        "division": "West",
+        "rank": 30,
+        "previousRank": 26,
+        "delta": -4,
+        "record": "4-10"
+      },
+      {
+        "team": "Los Angeles Chargers",
+        "abbr": "LAC",
+        "conference": "AFC",
+        "division": "West",
         "rank": 31,
         "previousRank": 28,
         "delta": -3,
-        "record": "2-11"
+        "record": "2-12"
       },
       {
         "team": "Miami Dolphins",
@@ -346,20 +346,20 @@
         "rank": 32,
         "previousRank": 32,
         "delta": 0,
-        "record": "1-12"
+        "record": "1-13"
       }
     ]
   },
-  "recordsThroughWeek": 14,
+  "recordsThroughWeek": 15,
   "playoffs": {
     "nSims": 50000,
-    "seed": 20260015,
-    "weight": 0.58,
-    "weightOnRankings": 0.58,
-    "weightOnRecords": 0.42000000000000004,
+    "seed": 20260016,
+    "weight": 0.54,
+    "weightOnRankings": 0.54,
+    "weightOnRecords": 0.45999999999999996,
     "rankK": 4.59,
     "recordK": 11.010833331498233,
-    "homeField": 2.4758120808335398,
+    "homeField": 2.467794183770067,
     "sigma": 13.16,
     "seedingRule": "blended strength (power rankings + win-loss record)",
     "conferences": {
@@ -368,63 +368,63 @@
           "seed": 1,
           "team": "Buffalo Bills",
           "abbr": "BUF",
-          "record": "11-2",
-          "score": 1.4808,
-          "strength": 11.063,
+          "record": "12-2",
+          "score": 1.564,
+          "strength": 11.97,
           "divisionWinner": true
         },
         {
           "seed": 2,
           "team": "Denver Broncos",
           "abbr": "DEN",
-          "record": "10-3",
-          "score": 1.0634,
-          "strength": 9.277,
+          "record": "11-3",
+          "score": 1.1566,
+          "strength": 10.256,
           "divisionWinner": true
         },
         {
           "seed": 3,
           "team": "Jacksonville Jaguars",
           "abbr": "JAX",
-          "record": "9-4",
-          "score": 0.959,
-          "strength": 8.355,
+          "record": "10-4",
+          "score": 1.1196,
+          "strength": 9.5,
           "divisionWinner": true
         },
         {
           "seed": 4,
           "team": "Cincinnati Bengals",
           "abbr": "CIN",
-          "record": "9-4",
-          "score": 0.9174,
-          "strength": 8.24,
+          "record": "9-5",
+          "score": 0.6278,
+          "strength": 7.568,
           "divisionWinner": true
         },
         {
           "seed": 5,
           "team": "Kansas City Chiefs",
           "abbr": "KC",
-          "record": "9-4",
-          "score": 0.8751,
-          "strength": 8.123,
+          "record": "9-5",
+          "score": 0.6309,
+          "strength": 7.576,
           "divisionWinner": false
         },
         {
           "seed": 6,
-          "team": "Cleveland Browns",
-          "abbr": "CLE",
-          "record": "8-5",
-          "score": 0.5607,
-          "strength": 6.622,
+          "team": "New England Patriots",
+          "abbr": "NE",
+          "record": "8-6",
+          "score": 0.2623,
+          "strength": 5.963,
           "divisionWinner": false
         },
         {
           "seed": 7,
-          "team": "Pittsburgh Steelers",
-          "abbr": "PIT",
-          "record": "8-5",
-          "score": 0.311,
-          "strength": 5.933,
+          "team": "Cleveland Browns",
+          "abbr": "CLE",
+          "record": "8-6",
+          "score": 0.1088,
+          "strength": 5.566,
           "divisionWinner": false
         }
       ],
@@ -433,63 +433,63 @@
           "seed": 1,
           "team": "San Francisco 49ers",
           "abbr": "SF",
-          "record": "12-1",
-          "score": 1.6704,
-          "strength": 13.068,
+          "record": "13-1",
+          "score": 1.6719,
+          "strength": 13.983,
           "divisionWinner": true
         },
         {
           "seed": 2,
           "team": "Chicago Bears",
           "abbr": "CHI",
-          "record": "11-2",
-          "score": 1.5368,
-          "strength": 11.994,
+          "record": "11-3",
+          "score": 1.4229,
+          "strength": 11.853,
           "divisionWinner": true
         },
         {
           "seed": 3,
-          "team": "New York Giants",
-          "abbr": "NYG",
-          "record": "7-5-1",
-          "score": 0.1562,
-          "strength": 5.745,
+          "team": "Carolina Panthers",
+          "abbr": "CAR",
+          "record": "8-6",
+          "score": 0.597,
+          "strength": 7.505,
           "divisionWinner": true
         },
         {
           "seed": 4,
-          "team": "Carolina Panthers",
-          "abbr": "CAR",
-          "record": "7-6",
-          "score": 0.1944,
-          "strength": 5.494,
+          "team": "New York Giants",
+          "abbr": "NYG",
+          "record": "8-5-1",
+          "score": 0.3208,
+          "strength": 7.176,
           "divisionWinner": true
         },
         {
           "seed": 5,
           "team": "Detroit Lions",
           "abbr": "DET",
-          "record": "10-3",
-          "score": 1.236,
-          "strength": 10.464,
+          "record": "11-3",
+          "score": 1.3569,
+          "strength": 11.685,
           "divisionWinner": false
         },
         {
           "seed": 6,
           "team": "Minnesota Vikings",
           "abbr": "MIN",
-          "record": "10-3",
-          "score": 1.1384,
-          "strength": 10.198,
+          "record": "10-4",
+          "score": 1.0524,
+          "strength": 10.161,
           "divisionWinner": false
         },
         {
           "seed": 7,
           "team": "Seattle Seahawks",
           "abbr": "SEA",
-          "record": "8-5",
-          "score": 0.9502,
-          "strength": 8.266,
+          "record": "9-5",
+          "score": 0.9982,
+          "strength": 9.275,
           "divisionWinner": false
         }
       ]
@@ -500,37 +500,37 @@
           "home": "Denver Broncos",
           "homeAbbr": "DEN",
           "homeSeed": 2,
-          "homeRecord": "10-3",
-          "away": "Pittsburgh Steelers",
-          "awayAbbr": "PIT",
+          "homeRecord": "11-3",
+          "away": "Cleveland Browns",
+          "awayAbbr": "CLE",
           "awaySeed": 7,
-          "awayRecord": "8-5",
-          "pHome": 0.6708394797762844,
-          "pAway": 0.32916052022371556
+          "awayRecord": "8-6",
+          "pHome": 0.7067439595030498,
+          "pAway": 0.2932560404969502
         },
         {
           "home": "Jacksonville Jaguars",
           "homeAbbr": "JAX",
           "homeSeed": 3,
-          "homeRecord": "9-4",
-          "away": "Cleveland Browns",
-          "awayAbbr": "CLE",
+          "homeRecord": "10-4",
+          "away": "New England Patriots",
+          "awayAbbr": "NE",
           "awaySeed": 6,
-          "awayRecord": "8-5",
-          "pHome": 0.6254507598667304,
-          "pAway": 0.3745492401332696
+          "awayRecord": "8-6",
+          "pHome": 0.675911076429565,
+          "pAway": 0.32408892357043495
         },
         {
           "home": "Cincinnati Bengals",
           "homeAbbr": "CIN",
           "homeSeed": 4,
-          "homeRecord": "9-4",
+          "homeRecord": "9-5",
           "away": "Kansas City Chiefs",
           "awayAbbr": "KC",
           "awaySeed": 5,
-          "awayRecord": "9-4",
-          "pHome": 0.5780844082361861,
-          "pAway": 0.4219155917638139
+          "awayRecord": "9-5",
+          "pHome": 0.5741371954103822,
+          "pAway": 0.4258628045896178
         }
       ],
       "NFC": [
@@ -538,317 +538,338 @@
           "home": "Chicago Bears",
           "homeAbbr": "CHI",
           "homeSeed": 2,
-          "homeRecord": "11-2",
+          "homeRecord": "11-3",
           "away": "Seattle Seahawks",
           "awayAbbr": "SEA",
           "awaySeed": 7,
-          "awayRecord": "8-5",
-          "pHome": 0.6813357197294343,
-          "pAway": 0.3186642802705657
-        },
-        {
-          "home": "New York Giants",
-          "homeAbbr": "NYG",
-          "homeSeed": 3,
-          "homeRecord": "7-5-1",
-          "away": "Minnesota Vikings",
-          "awayAbbr": "MIN",
-          "awaySeed": 6,
-          "awayRecord": "10-3",
-          "pHome": 0.440273584163704,
-          "pAway": 0.559726415836296
+          "awayRecord": "9-5",
+          "pHome": 0.649286054624262,
+          "pAway": 0.35071394537573797
         },
         {
           "home": "Carolina Panthers",
           "homeAbbr": "CAR",
+          "homeSeed": 3,
+          "homeRecord": "8-6",
+          "away": "Minnesota Vikings",
+          "awayAbbr": "MIN",
+          "awaySeed": 6,
+          "awayRecord": "10-4",
+          "pHome": 0.4942904774905315,
+          "pAway": 0.5057095225094685
+        },
+        {
+          "home": "New York Giants",
+          "homeAbbr": "NYG",
           "homeSeed": 4,
-          "homeRecord": "7-6",
+          "homeRecord": "8-5-1",
           "away": "Detroit Lions",
           "awayAbbr": "DET",
           "awaySeed": 5,
-          "awayRecord": "10-3",
-          "pHome": 0.42484084920368526,
-          "pAway": 0.5751591507963147
+          "awayRecord": "11-3",
+          "pHome": 0.438377948335251,
+          "pAway": 0.561622051664749
         }
       ]
     },
     "teams": [
       {
-        "team": "San Francisco 49ers",
-        "abbr": "SF",
-        "conference": "NFC",
-        "seed": 1,
-        "record": "12-1",
-        "score": 1.6704,
-        "strength": 13.068,
-        "divisionWinner": true,
-        "pDivisional": 1.0,
-        "pConference": 0.69122,
-        "pSuperBowl": 0.45568,
-        "pChampion": 0.27368
-      },
-      {
         "team": "Buffalo Bills",
         "abbr": "BUF",
         "conference": "AFC",
         "seed": 1,
-        "record": "11-2",
-        "score": 1.4808,
-        "strength": 11.063,
+        "record": "12-2",
+        "score": 1.564,
+        "strength": 11.97,
         "divisionWinner": true,
         "pDivisional": 1.0,
-        "pConference": 0.68884,
-        "pSuperBowl": 0.44446,
-        "pChampion": 0.21548
+        "pConference": 0.72138,
+        "pSuperBowl": 0.46906,
+        "pChampion": 0.2313
       },
       {
-        "team": "Chicago Bears",
-        "abbr": "CHI",
+        "team": "San Francisco 49ers",
+        "abbr": "SF",
         "conference": "NFC",
-        "seed": 2,
-        "record": "11-2",
-        "score": 1.5368,
-        "strength": 11.994,
+        "seed": 1,
+        "record": "13-1",
+        "score": 1.6719,
+        "strength": 13.983,
         "divisionWinner": true,
-        "pDivisional": 0.67788,
-        "pConference": 0.47794,
-        "pSuperBowl": 0.22564,
-        "pChampion": 0.13126
+        "pDivisional": 1.0,
+        "pConference": 0.69354,
+        "pSuperBowl": 0.46772,
+        "pChampion": 0.28392
       },
       {
         "team": "Denver Broncos",
         "abbr": "DEN",
         "conference": "AFC",
         "seed": 2,
-        "record": "10-3",
-        "score": 1.0634,
-        "strength": 9.277,
+        "record": "11-3",
+        "score": 1.1566,
+        "strength": 10.256,
         "divisionWinner": true,
-        "pDivisional": 0.6708,
-        "pConference": 0.4058,
-        "pSuperBowl": 0.18464,
-        "pChampion": 0.08088
+        "pDivisional": 0.70552,
+        "pConference": 0.43464,
+        "pSuperBowl": 0.19996,
+        "pChampion": 0.0904
+      },
+      {
+        "team": "Chicago Bears",
+        "abbr": "CHI",
+        "conference": "NFC",
+        "seed": 2,
+        "record": "11-3",
+        "score": 1.4229,
+        "strength": 11.853,
+        "divisionWinner": true,
+        "pDivisional": 0.65166,
+        "pConference": 0.43436,
+        "pSuperBowl": 0.19308,
+        "pChampion": 0.10368
       },
       {
         "team": "Jacksonville Jaguars",
         "abbr": "JAX",
         "conference": "AFC",
         "seed": 3,
-        "record": "9-4",
-        "score": 0.959,
-        "strength": 8.355,
+        "record": "10-4",
+        "score": 1.1196,
+        "strength": 9.5,
         "divisionWinner": true,
-        "pDivisional": 0.62858,
-        "pConference": 0.28578,
-        "pSuperBowl": 0.12358,
-        "pChampion": 0.0503
+        "pDivisional": 0.67662,
+        "pConference": 0.31578,
+        "pSuperBowl": 0.13738,
+        "pChampion": 0.05814
       },
       {
         "team": "Detroit Lions",
         "abbr": "DET",
         "conference": "NFC",
         "seed": 5,
-        "record": "10-3",
-        "score": 1.236,
-        "strength": 10.464,
+        "record": "11-3",
+        "score": 1.3569,
+        "strength": 11.685,
         "divisionWinner": false,
-        "pDivisional": 0.57876,
-        "pConference": 0.25004,
-        "pSuperBowl": 0.10824,
-        "pChampion": 0.0563
+        "pDivisional": 0.56174,
+        "pConference": 0.25848,
+        "pSuperBowl": 0.11508,
+        "pChampion": 0.06272
       },
       {
         "team": "Cincinnati Bengals",
         "abbr": "CIN",
         "conference": "AFC",
         "seed": 4,
-        "record": "9-4",
-        "score": 0.9174,
-        "strength": 8.24,
+        "record": "9-5",
+        "score": 0.6278,
+        "strength": 7.568,
         "divisionWinner": true,
-        "pDivisional": 0.57676,
-        "pConference": 0.23652,
-        "pSuperBowl": 0.09846,
-        "pChampion": 0.04008
+        "pDivisional": 0.57692,
+        "pConference": 0.20384,
+        "pSuperBowl": 0.07798,
+        "pChampion": 0.02902
       },
       {
         "team": "Minnesota Vikings",
         "abbr": "MIN",
         "conference": "NFC",
         "seed": 6,
-        "record": "10-3",
-        "score": 1.1384,
-        "strength": 10.198,
+        "record": "10-4",
+        "score": 1.0524,
+        "strength": 10.161,
         "divisionWinner": false,
-        "pDivisional": 0.55796,
-        "pConference": 0.21356,
-        "pSuperBowl": 0.08948,
-        "pChampion": 0.04618
+        "pDivisional": 0.50856,
+        "pConference": 0.18342,
+        "pSuperBowl": 0.07436,
+        "pChampion": 0.03678
+      },
+      {
+        "team": "Carolina Panthers",
+        "abbr": "CAR",
+        "conference": "NFC",
+        "seed": 3,
+        "record": "8-6",
+        "score": 0.597,
+        "strength": 7.505,
+        "divisionWinner": true,
+        "pDivisional": 0.49144,
+        "pConference": 0.18184,
+        "pSuperBowl": 0.0594,
+        "pChampion": 0.025
       },
       {
         "team": "Kansas City Chiefs",
         "abbr": "KC",
         "conference": "AFC",
         "seed": 5,
-        "record": "9-4",
-        "score": 0.8751,
-        "strength": 8.123,
+        "record": "9-5",
+        "score": 0.6309,
+        "strength": 7.576,
         "divisionWinner": false,
-        "pDivisional": 0.42324,
-        "pConference": 0.16994,
-        "pSuperBowl": 0.07066,
-        "pChampion": 0.0283
-      },
-      {
-        "team": "Cleveland Browns",
-        "abbr": "CLE",
-        "conference": "AFC",
-        "seed": 6,
-        "record": "8-5",
-        "score": 0.5607,
-        "strength": 6.622,
-        "divisionWinner": false,
-        "pDivisional": 0.37142,
-        "pConference": 0.12158,
-        "pSuperBowl": 0.0456,
-        "pChampion": 0.01694
+        "pDivisional": 0.42308,
+        "pConference": 0.15434,
+        "pSuperBowl": 0.05638,
+        "pChampion": 0.02072
       },
       {
         "team": "New York Giants",
         "abbr": "NYG",
         "conference": "NFC",
-        "seed": 3,
-        "record": "7-5-1",
-        "score": 0.1562,
-        "strength": 5.745,
+        "seed": 4,
+        "record": "8-5-1",
+        "score": 0.3208,
+        "strength": 7.176,
         "divisionWinner": true,
-        "pDivisional": 0.44204,
-        "pConference": 0.14814,
-        "pSuperBowl": 0.04464,
-        "pChampion": 0.0176
+        "pDivisional": 0.43826,
+        "pConference": 0.14544,
+        "pSuperBowl": 0.04642,
+        "pChampion": 0.01834
       },
       {
         "team": "Seattle Seahawks",
         "abbr": "SEA",
         "conference": "NFC",
         "seed": 7,
-        "record": "8-5",
-        "score": 0.9502,
-        "strength": 8.266,
+        "record": "9-5",
+        "score": 0.9982,
+        "strength": 9.275,
         "divisionWinner": false,
-        "pDivisional": 0.32212,
-        "pConference": 0.09478,
-        "pSuperBowl": 0.03944,
-        "pChampion": 0.01794
+        "pDivisional": 0.34834,
+        "pConference": 0.10292,
+        "pSuperBowl": 0.04394,
+        "pChampion": 0.02144
       },
       {
-        "team": "Carolina Panthers",
-        "abbr": "CAR",
-        "conference": "NFC",
-        "seed": 4,
-        "record": "7-6",
-        "score": 0.1944,
-        "strength": 5.494,
-        "divisionWinner": true,
-        "pDivisional": 0.42124,
-        "pConference": 0.12432,
-        "pSuperBowl": 0.03688,
-        "pChampion": 0.01458
+        "team": "New England Patriots",
+        "abbr": "NE",
+        "conference": "AFC",
+        "seed": 6,
+        "record": "8-6",
+        "score": 0.2623,
+        "strength": 5.963,
+        "divisionWinner": false,
+        "pDivisional": 0.32338,
+        "pConference": 0.09672,
+        "pSuperBowl": 0.03218,
+        "pChampion": 0.01014
       },
       {
-        "team": "Pittsburgh Steelers",
-        "abbr": "PIT",
+        "team": "Cleveland Browns",
+        "abbr": "CLE",
         "conference": "AFC",
         "seed": 7,
-        "record": "8-5",
-        "score": 0.311,
-        "strength": 5.933,
+        "record": "8-6",
+        "score": 0.1088,
+        "strength": 5.566,
         "divisionWinner": false,
-        "pDivisional": 0.3292,
-        "pConference": 0.09154,
-        "pSuperBowl": 0.0326,
-        "pChampion": 0.01048
+        "pDivisional": 0.29448,
+        "pConference": 0.0733,
+        "pSuperBowl": 0.02706,
+        "pChampion": 0.0084
       }
     ],
     "superBowlMatchups": [
       {
         "a": "Buffalo Bills",
         "b": "San Francisco 49ers",
-        "probability": 0.20366
-      },
-      {
-        "a": "Buffalo Bills",
-        "b": "Chicago Bears",
-        "probability": 0.10016
+        "probability": 0.218
       },
       {
         "a": "Denver Broncos",
         "b": "San Francisco 49ers",
-        "probability": 0.08408
+        "probability": 0.09284
+      },
+      {
+        "a": "Buffalo Bills",
+        "b": "Chicago Bears",
+        "probability": 0.09108
       },
       {
         "a": "Jacksonville Jaguars",
         "b": "San Francisco 49ers",
-        "probability": 0.05624
+        "probability": 0.06632
       },
       {
         "a": "Buffalo Bills",
         "b": "Detroit Lions",
-        "probability": 0.04908
+        "probability": 0.05394
       },
       {
-        "a": "Cincinnati Bengals",
-        "b": "San Francisco 49ers",
-        "probability": 0.04428
+        "a": "Chicago Bears",
+        "b": "Denver Broncos",
+        "probability": 0.03954
       }
     ],
     "byConference": {
       "AFC": {
         "pSuperBowl": 1.0,
-        "pChampion": 0.44245999999999996
+        "pChampion": 0.44812
       },
       "NFC": {
         "pSuperBowl": 1.0,
-        "pChampion": 0.5575399999999999
+        "pChampion": 0.55188
       }
     },
     "bracketShift": {
-      "vsRecords": [],
-      "vsRankings": [
+      "vsRecords": [
         {
-          "team": "New York Giants",
-          "abbr": "NYG",
+          "team": "Carolina Panthers",
+          "abbr": "CAR",
           "blendSeed": 3,
           "otherSeed": 4,
           "delta": 1
         },
         {
-          "team": "Carolina Panthers",
-          "abbr": "CAR",
+          "team": "New York Giants",
+          "abbr": "NYG",
           "blendSeed": 4,
           "otherSeed": 3,
           "delta": -1
+        },
+        {
+          "team": "New England Patriots",
+          "abbr": "NE",
+          "blendSeed": 6,
+          "otherSeed": 7,
+          "delta": 1
+        },
+        {
+          "team": "Cleveland Browns",
+          "abbr": "CLE",
+          "blendSeed": 7,
+          "otherSeed": null,
+          "delta": null
+        },
+        {
+          "team": "Pittsburgh Steelers",
+          "abbr": "PIT",
+          "blendSeed": null,
+          "otherSeed": 6,
+          "delta": null
         }
       ],
-      "fieldChangedVsRecords": false,
+      "vsRankings": [],
+      "fieldChangedVsRecords": true,
       "fieldChangedVsRankings": false,
-      "nChangedVsRecords": 0,
-      "nChangedVsRankings": 2
+      "nChangedVsRecords": 5,
+      "nChangedVsRankings": 0
     }
   },
   "weighted": {
-    "weight": 0.58,
-    "weightUnregularised": 1.0,
+    "weight": 0.54,
+    "weightUnregularised": 0.91,
     "precisionWeight": 0.5336161548294748,
-    "sigma": 9.0,
-    "logLoss": 0.574042990068043,
-    "logLossUnregularised": 0.5694407460978386,
+    "sigma": 9.25,
+    "logLoss": 0.6042674960087949,
+    "logLossUnregularised": 0.6029818154847549,
     "prior": "Beta(2,2) on the weight, centred at an even split",
-    "nEval": 42,
+    "nEval": 44,
     "weeks": [
-      10,
       11,
-      12
+      12,
+      15
     ],
     "recordModel": {
       "k": 11.010833331498233,
@@ -867,407 +888,407 @@
     "curve": [
       {
         "weight": 0.0,
-        "logLoss": 0.5976538991380006
+        "logLoss": 0.6127281978520998
       },
       {
         "weight": 0.01,
-        "logLoss": 0.5975220693829664
+        "logLoss": 0.6126693910793812
       },
       {
         "weight": 0.02,
-        "logLoss": 0.5973914234861183
+        "logLoss": 0.6126115846648603
       },
       {
         "weight": 0.03,
-        "logLoss": 0.5972619616511972
+        "logLoss": 0.6125547787609379
       },
       {
         "weight": 0.04,
-        "logLoss": 0.5971336840810701
+        "logLoss": 0.612498973519187
       },
       {
         "weight": 0.05,
-        "logLoss": 0.5970065909777278
+        "logLoss": 0.6124441690903532
       },
       {
         "weight": 0.06,
-        "logLoss": 0.5968806825422835
+        "logLoss": 0.6123903656243511
       },
       {
         "weight": 0.07,
-        "logLoss": 0.5967559589749714
+        "logLoss": 0.6123375632702655
       },
       {
         "weight": 0.08,
-        "logLoss": 0.5966324204751449
+        "logLoss": 0.6122857621763486
       },
       {
         "weight": 0.09,
-        "logLoss": 0.5965100672412769
+        "logLoss": 0.6122349624900192
       },
       {
         "weight": 0.1,
-        "logLoss": 0.5963888994709565
+        "logLoss": 0.612185164357862
       },
       {
         "weight": 0.11,
-        "logLoss": 0.5962689173608877
+        "logLoss": 0.6121363679256269
       },
       {
         "weight": 0.12,
-        "logLoss": 0.5961501211068901
+        "logLoss": 0.6120885733382255
       },
       {
         "weight": 0.13,
-        "logLoss": 0.5960325109038952
+        "logLoss": 0.612041780739733
       },
       {
         "weight": 0.14,
-        "logLoss": 0.5959160869459458
+        "logLoss": 0.6119959902733861
       },
       {
         "weight": 0.15,
-        "logLoss": 0.5958008494261959
+        "logLoss": 0.6119512020815803
       },
       {
         "weight": 0.16,
-        "logLoss": 0.5956867985369072
+        "logLoss": 0.6119074163058709
       },
       {
         "weight": 0.17,
-        "logLoss": 0.5955739344694501
+        "logLoss": 0.6118646330869718
       },
       {
         "weight": 0.18,
-        "logLoss": 0.5954622574142997
+        "logLoss": 0.611822852564753
       },
       {
         "weight": 0.19,
-        "logLoss": 0.5953517675610376
+        "logLoss": 0.6117820748782403
       },
       {
         "weight": 0.2,
-        "logLoss": 0.5952424650983479
+        "logLoss": 0.611742300165616
       },
       {
         "weight": 0.21,
-        "logLoss": 0.5951343502140182
+        "logLoss": 0.6117035285642151
       },
       {
         "weight": 0.22,
-        "logLoss": 0.5950274230949361
+        "logLoss": 0.6116657602105257
       },
       {
         "weight": 0.23,
-        "logLoss": 0.5949216839270894
+        "logLoss": 0.6116289952401884
       },
       {
         "weight": 0.24,
-        "logLoss": 0.594817132895565
+        "logLoss": 0.6115932337879948
       },
       {
         "weight": 0.25,
-        "logLoss": 0.5947137701845464
+        "logLoss": 0.6115584759878868
       },
       {
         "weight": 0.26,
-        "logLoss": 0.5946115959773138
+        "logLoss": 0.6115247219729553
       },
       {
         "weight": 0.27,
-        "logLoss": 0.5945106104562422
+        "logLoss": 0.61149197187544
       },
       {
         "weight": 0.28,
-        "logLoss": 0.5944108138027997
+        "logLoss": 0.6114602258267279
       },
       {
         "weight": 0.29,
-        "logLoss": 0.5943122061975478
+        "logLoss": 0.6114294839573526
       },
       {
         "weight": 0.3,
-        "logLoss": 0.5942147878201387
+        "logLoss": 0.611399746396994
       },
       {
         "weight": 0.31,
-        "logLoss": 0.5941185588493151
+        "logLoss": 0.6113710132744763
       },
       {
         "weight": 0.32,
-        "logLoss": 0.5940235194629084
+        "logLoss": 0.611343284717768
       },
       {
         "weight": 0.33,
-        "logLoss": 0.5939296698378372
+        "logLoss": 0.6113165608539813
       },
       {
         "weight": 0.34,
-        "logLoss": 0.5938370101501084
+        "logLoss": 0.6112908418093708
       },
       {
         "weight": 0.35,
-        "logLoss": 0.5937455405748125
+        "logLoss": 0.6112661277093322
       },
       {
         "weight": 0.36,
-        "logLoss": 0.593655261286125
+        "logLoss": 0.6112424186784037
       },
       {
         "weight": 0.37,
-        "logLoss": 0.5935661724573053
+        "logLoss": 0.6112197148402622
       },
       {
         "weight": 0.38,
-        "logLoss": 0.5934782742606938
+        "logLoss": 0.611198016317725
       },
       {
         "weight": 0.39,
-        "logLoss": 0.5933915668677127
+        "logLoss": 0.6111773232327481
       },
       {
         "weight": 0.4,
-        "logLoss": 0.5933060504488633
+        "logLoss": 0.6111576357064252
       },
       {
         "weight": 0.41,
-        "logLoss": 0.5932217251737265
+        "logLoss": 0.6111389538589881
       },
       {
         "weight": 0.42,
-        "logLoss": 0.5931385912109601
+        "logLoss": 0.611121277809805
       },
       {
         "weight": 0.43,
-        "logLoss": 0.593056648728299
+        "logLoss": 0.6111046076773796
       },
       {
         "weight": 0.44,
-        "logLoss": 0.5929758978925536
+        "logLoss": 0.611088943579352
       },
       {
         "weight": 0.45,
-        "logLoss": 0.5928963388696082
+        "logLoss": 0.6110742856324968
       },
       {
         "weight": 0.46,
-        "logLoss": 0.5928179718244222
+        "logLoss": 0.6110606339527226
       },
       {
         "weight": 0.47,
-        "logLoss": 0.592740796921025
+        "logLoss": 0.6110479886550716
       },
       {
         "weight": 0.48,
-        "logLoss": 0.5926648143225192
+        "logLoss": 0.6110363498537196
       },
       {
         "weight": 0.49,
-        "logLoss": 0.5925900241910772
+        "logLoss": 0.6110257176619738
       },
       {
         "weight": 0.5,
-        "logLoss": 0.5925164266879406
+        "logLoss": 0.6110160921922749
       },
       {
         "weight": 0.51,
-        "logLoss": 0.5924440219734196
+        "logLoss": 0.6110074735561931
       },
       {
         "weight": 0.52,
-        "logLoss": 0.5923728102068913
+        "logLoss": 0.6109998618644308
       },
       {
         "weight": 0.53,
-        "logLoss": 0.5923027915468
+        "logLoss": 0.6109932572268207
       },
       {
         "weight": 0.54,
-        "logLoss": 0.5922339661506546
+        "logLoss": 0.6109876597523244
       },
       {
         "weight": 0.55,
-        "logLoss": 0.5921663341750287
+        "logLoss": 0.610983069549034
       },
       {
         "weight": 0.56,
-        "logLoss": 0.5920998957755593
+        "logLoss": 0.6109794867241696
       },
       {
         "weight": 0.57,
-        "logLoss": 0.5920346511069465
+        "logLoss": 0.6109769113840806
       },
       {
         "weight": 0.58,
-        "logLoss": 0.591970600322951
+        "logLoss": 0.610975343634244
       },
       {
         "weight": 0.59,
-        "logLoss": 0.5919077435763951
+        "logLoss": 0.6109747835792647
       },
       {
         "weight": 0.6,
-        "logLoss": 0.5918460810191598
+        "logLoss": 0.6109752313228746
       },
       {
         "weight": 0.61,
-        "logLoss": 0.5917856128021868
+        "logLoss": 0.6109766869679325
       },
       {
         "weight": 0.62,
-        "logLoss": 0.5917263390754731
+        "logLoss": 0.6109791506164238
       },
       {
         "weight": 0.63,
-        "logLoss": 0.5916682599880753
+        "logLoss": 0.6109826223694602
       },
       {
         "weight": 0.64,
-        "logLoss": 0.5916113756881042
+        "logLoss": 0.6109871023272788
       },
       {
         "weight": 0.65,
-        "logLoss": 0.5915556863227273
+        "logLoss": 0.6109925905892433
       },
       {
         "weight": 0.66,
-        "logLoss": 0.5915011920381656
+        "logLoss": 0.6109990872538406
       },
       {
         "weight": 0.67,
-        "logLoss": 0.5914478929796947
+        "logLoss": 0.6110065924186845
       },
       {
         "weight": 0.68,
-        "logLoss": 0.5913957892916416
+        "logLoss": 0.6110151061805124
       },
       {
         "weight": 0.69,
-        "logLoss": 0.5913448811173859
+        "logLoss": 0.6110246286351861
       },
       {
         "weight": 0.7,
-        "logLoss": 0.5912951685993589
+        "logLoss": 0.6110351598776925
       },
       {
         "weight": 0.71,
-        "logLoss": 0.5912466518790408
+        "logLoss": 0.6110467000021408
       },
       {
         "weight": 0.72,
-        "logLoss": 0.5911993310969627
+        "logLoss": 0.6110592491017651
       },
       {
         "weight": 0.73,
-        "logLoss": 0.5911532063927025
+        "logLoss": 0.6110728072689231
       },
       {
         "weight": 0.74,
-        "logLoss": 0.591108277904888
+        "logLoss": 0.6110873745950951
       },
       {
         "weight": 0.75,
-        "logLoss": 0.591064545771193
+        "logLoss": 0.6111029511708849
       },
       {
         "weight": 0.76,
-        "logLoss": 0.5910220101283372
+        "logLoss": 0.6111195370860195
       },
       {
         "weight": 0.77,
-        "logLoss": 0.5909806711120873
+        "logLoss": 0.6111371324293485
       },
       {
         "weight": 0.78,
-        "logLoss": 0.590940528857253
+        "logLoss": 0.6111557372888444
       },
       {
         "weight": 0.79,
-        "logLoss": 0.5909015834976892
+        "logLoss": 0.6111753517516022
       },
       {
         "weight": 0.8,
-        "logLoss": 0.5908638351662941
+        "logLoss": 0.6111959759038403
       },
       {
         "weight": 0.81,
-        "logLoss": 0.5908272839950077
+        "logLoss": 0.6112176098308987
       },
       {
         "weight": 0.82,
-        "logLoss": 0.5907919301148132
+        "logLoss": 0.6112402536172401
       },
       {
         "weight": 0.83,
-        "logLoss": 0.5907577736557331
+        "logLoss": 0.61126390734645
       },
       {
         "weight": 0.84,
-        "logLoss": 0.5907248147468325
+        "logLoss": 0.6112885711012358
       },
       {
         "weight": 0.85,
-        "logLoss": 0.5906930535162144
+        "logLoss": 0.6113142449634271
       },
       {
         "weight": 0.86,
-        "logLoss": 0.590662490091022
+        "logLoss": 0.6113409290139775
       },
       {
         "weight": 0.87,
-        "logLoss": 0.5906331245974362
+        "logLoss": 0.6113686233329613
       },
       {
         "weight": 0.88,
-        "logLoss": 0.5906049571606771
+        "logLoss": 0.6113973279995757
       },
       {
         "weight": 0.89,
-        "logLoss": 0.5905779879049995
+        "logLoss": 0.6114270430921409
       },
       {
         "weight": 0.9,
-        "logLoss": 0.5905522169536971
+        "logLoss": 0.6114577686880998
       },
       {
         "weight": 0.91,
-        "logLoss": 0.590527644429098
+        "logLoss": 0.6114895048640172
       },
       {
         "weight": 0.92,
-        "logLoss": 0.5905042704525657
+        "logLoss": 0.6115222516955814
       },
       {
         "weight": 0.93,
-        "logLoss": 0.5904820951444988
+        "logLoss": 0.6115560092576036
       },
       {
         "weight": 0.94,
-        "logLoss": 0.5904611186243294
+        "logLoss": 0.6115907776240177
       },
       {
         "weight": 0.95,
-        "logLoss": 0.5904413410105233
+        "logLoss": 0.6116265568678814
       },
       {
         "weight": 0.96,
-        "logLoss": 0.5904227624205786
+        "logLoss": 0.6116633470613749
       },
       {
         "weight": 0.97,
-        "logLoss": 0.5904053829710261
+        "logLoss": 0.6117011482758028
       },
       {
         "weight": 0.98,
-        "logLoss": 0.5903892027774282
+        "logLoss": 0.6117399605815933
       },
       {
         "weight": 0.99,
-        "logLoss": 0.5903742219543786
+        "logLoss": 0.6117797840482985
       },
       {
         "weight": 1.0,
-        "logLoss": 0.5903604406155005
+        "logLoss": 0.6118206187445947
       }
     ],
     "weightInterval": [
@@ -1276,9 +1297,9 @@
     ],
     "weightUndetermined": true,
     "atFittedSigma": {
-      "rankingsOnly": 0.5694407460978386,
-      "recordsOnly": 0.5875554653967638,
-      "blend": 0.574042990068043,
+      "rankingsOnly": 0.603066470753557,
+      "recordsOnly": 0.6114428114947108,
+      "blend": 0.6043813781748058,
       "coinFlip": 0.6931471805599453
     }
   },
@@ -1294,272 +1315,272 @@
     },
     "games": [
       {
-        "away": "San Francisco 49ers",
-        "home": "Los Angeles Chargers",
-        "awayAbbr": "SF",
-        "homeAbbr": "LAC",
-        "awayScore": 1.6704,
-        "homeScore": -1.2216,
-        "expectedMargin": -10.71,
-        "homeWinProbability": 0.2078,
-        "awayWinProbability": 0.7922,
-        "pick": "SF by 10.7",
-        "gameday": "2026-12-17",
+        "away": "Houston Texans",
+        "home": "Philadelphia Eagles",
+        "awayAbbr": "HOU",
+        "homeAbbr": "PHI",
+        "awayScore": -0.5748,
+        "homeScore": -1.2823,
+        "expectedMargin": -0.69,
+        "homeWinProbability": 0.4792,
+        "awayWinProbability": 0.5208,
+        "pick": "HOU by 0.7",
+        "gameday": "2026-12-24",
         "kickoff": "20:15",
         "neutral": false,
-        "marketSpread": -10.0
+        "marketSpread": -7.0
       },
       {
-        "away": "Seattle Seahawks",
-        "home": "Philadelphia Eagles",
-        "awayAbbr": "SEA",
-        "homeAbbr": "PHI",
-        "awayScore": 0.9502,
-        "homeScore": -1.296,
-        "expectedMargin": -7.75,
-        "homeWinProbability": 0.278,
-        "awayWinProbability": 0.722,
-        "pick": "SEA by 7.7",
-        "gameday": "2026-12-19",
-        "kickoff": "17:00",
+        "away": "Green Bay Packers",
+        "home": "Chicago Bears",
+        "awayAbbr": "GB",
+        "homeAbbr": "CHI",
+        "awayScore": 0.4268,
+        "homeScore": 1.4229,
+        "expectedMargin": 7.13,
+        "homeWinProbability": 0.7061,
+        "awayWinProbability": 0.2939,
+        "pick": "CHI by 7.1",
+        "gameday": "2026-12-25",
+        "kickoff": "13:00",
         "neutral": false,
-        "marketSpread": -11.5
+        "marketSpread": 3.5
       },
       {
-        "away": "Chicago Bears",
-        "home": "Buffalo Bills",
-        "awayAbbr": "CHI",
-        "homeAbbr": "BUF",
-        "awayScore": 1.5368,
-        "homeScore": 1.4808,
-        "expectedMargin": 2.3,
-        "homeWinProbability": 0.5695,
-        "awayWinProbability": 0.4305,
-        "pick": "BUF by 2.3",
-        "gameday": "2026-12-19",
-        "kickoff": "20:20",
+        "away": "Buffalo Bills",
+        "home": "Denver Broncos",
+        "awayAbbr": "BUF",
+        "homeAbbr": "DEN",
+        "awayScore": 1.564,
+        "homeScore": 1.1566,
+        "expectedMargin": 0.69,
+        "homeWinProbability": 0.5209,
+        "awayWinProbability": 0.4791,
+        "pick": "DEN by 0.7",
+        "gameday": "2026-12-25",
+        "kickoff": "16:30",
+        "neutral": false,
+        "marketSpread": -3.0
+      },
+      {
+        "away": "Los Angeles Rams",
+        "home": "Seattle Seahawks",
+        "awayAbbr": "LAR",
+        "homeAbbr": "SEA",
+        "awayScore": 0.4361,
+        "homeScore": 0.9982,
+        "expectedMargin": 5.14,
+        "homeWinProbability": 0.6519,
+        "awayWinProbability": 0.3481,
+        "pick": "SEA by 5.1",
+        "gameday": "2026-12-25",
+        "kickoff": "20:15",
+        "neutral": false,
+        "marketSpread": 3.5
+      },
+      {
+        "away": "Cincinnati Bengals",
+        "home": "Indianapolis Colts",
+        "awayAbbr": "CIN",
+        "homeAbbr": "IND",
+        "awayScore": 0.6278,
+        "homeScore": -1.1831,
+        "expectedMargin": -5.75,
+        "homeWinProbability": 0.331,
+        "awayWinProbability": 0.669,
+        "pick": "CIN by 5.8",
+        "gameday": "2026-12-26",
+        "kickoff": "16:30",
+        "neutral": false,
+        "marketSpread": -7.0
+      },
+      {
+        "away": "Washington Commanders",
+        "home": "Minnesota Vikings",
+        "awayAbbr": "WAS",
+        "homeAbbr": "MIN",
+        "awayScore": -0.1421,
+        "homeScore": 1.0524,
+        "expectedMargin": 8.04,
+        "homeWinProbability": 0.7295,
+        "awayWinProbability": 0.2705,
+        "pick": "MIN by 8.0",
+        "gameday": "2026-12-26",
+        "kickoff": "20:00",
+        "neutral": false,
+        "marketSpread": 7.0
+      },
+      {
+        "away": "Arizona Cardinals",
+        "home": "New Orleans Saints",
+        "awayAbbr": "ARI",
+        "homeAbbr": "NO",
+        "awayScore": -1.3649,
+        "homeScore": -0.8916,
+        "expectedMargin": 4.73,
+        "homeWinProbability": 0.6404,
+        "awayWinProbability": 0.3596,
+        "pick": "NO by 4.7",
+        "gameday": "2026-12-27",
+        "kickoff": "13:00",
+        "neutral": false,
+        "marketSpread": 6.0
+      },
+      {
+        "away": "Carolina Panthers",
+        "home": "Pittsburgh Steelers",
+        "awayAbbr": "CAR",
+        "homeAbbr": "PIT",
+        "awayScore": 0.597,
+        "homeScore": -0.1248,
+        "expectedMargin": -0.75,
+        "homeWinProbability": 0.4772,
+        "awayWinProbability": 0.5228,
+        "pick": "CAR by 0.8",
+        "gameday": "2026-12-27",
+        "kickoff": "13:00",
+        "neutral": false,
+        "marketSpread": -3.0
+      },
+      {
+        "away": "Cleveland Browns",
+        "home": "Baltimore Ravens",
+        "awayAbbr": "CLE",
+        "homeAbbr": "BAL",
+        "awayScore": 0.1088,
+        "homeScore": -0.9927,
+        "expectedMargin": -2.5,
+        "homeWinProbability": 0.4248,
+        "awayWinProbability": 0.5752,
+        "pick": "CLE by 2.5",
+        "gameday": "2026-12-27",
+        "kickoff": "13:00",
         "neutral": false,
         "marketSpread": 3.0
       },
       {
-        "away": "Atlanta Falcons",
-        "home": "Washington Commanders",
-        "awayAbbr": "ATL",
-        "homeAbbr": "WAS",
-        "awayScore": -1.2482,
-        "homeScore": -0.1248,
-        "expectedMargin": 7.72,
-        "homeWinProbability": 0.7212,
-        "awayWinProbability": 0.2788,
-        "pick": "WAS by 7.7",
-        "gameday": "2026-12-20",
+        "away": "Los Angeles Chargers",
+        "home": "Miami Dolphins",
+        "awayAbbr": "LAC",
+        "homeAbbr": "MIA",
+        "awayScore": -1.45,
+        "homeScore": -1.6596,
+        "expectedMargin": 1.6,
+        "homeWinProbability": 0.5483,
+        "awayWinProbability": 0.4517,
+        "pick": "MIA by 1.6",
+        "gameday": "2026-12-27",
         "kickoff": "13:00",
         "neutral": false,
-        "marketSpread": 5.5
+        "marketSpread": -4.5
       },
       {
-        "away": "Baltimore Ravens",
-        "home": "Pittsburgh Steelers",
-        "awayAbbr": "BAL",
-        "homeAbbr": "PIT",
-        "awayScore": -0.9495,
-        "homeScore": 0.311,
-        "expectedMargin": 8.35,
-        "homeWinProbability": 0.737,
-        "awayWinProbability": 0.263,
-        "pick": "PIT by 8.3",
-        "gameday": "2026-12-20",
+        "away": "New England Patriots",
+        "home": "New York Jets",
+        "awayAbbr": "NE",
+        "homeAbbr": "NYJ",
+        "awayScore": 0.2623,
+        "homeScore": -0.4614,
+        "expectedMargin": -0.76,
+        "homeWinProbability": 0.4769,
+        "awayWinProbability": 0.5231,
+        "pick": "NE by 0.8",
+        "gameday": "2026-12-27",
         "kickoff": "13:00",
         "neutral": false,
         "marketSpread": 2.5
       },
       {
-        "away": "Cincinnati Bengals",
-        "home": "Carolina Panthers",
-        "awayAbbr": "CIN",
-        "homeAbbr": "CAR",
-        "awayScore": 0.9174,
-        "homeScore": 0.1944,
-        "expectedMargin": -0.76,
-        "homeWinProbability": 0.477,
-        "awayWinProbability": 0.523,
-        "pick": "CIN by 0.8",
-        "gameday": "2026-12-20",
+        "away": "Tampa Bay Buccaneers",
+        "home": "Atlanta Falcons",
+        "awayAbbr": "TB",
+        "homeAbbr": "ATL",
+        "awayScore": -0.6154,
+        "homeScore": -0.9033,
+        "expectedMargin": 1.24,
+        "homeWinProbability": 0.5375,
+        "awayWinProbability": 0.4625,
+        "pick": "ATL by 1.2",
+        "gameday": "2026-12-27",
         "kickoff": "13:00",
+        "neutral": false,
+        "marketSpread": -3.0
+      },
+      {
+        "away": "Tennessee Titans",
+        "home": "Las Vegas Raiders",
+        "awayAbbr": "TEN",
+        "homeAbbr": "LV",
+        "awayScore": -1.1239,
+        "homeScore": -0.3375,
+        "expectedMargin": 6.17,
+        "homeWinProbability": 0.6804,
+        "awayWinProbability": 0.3196,
+        "pick": "LV by 6.2",
+        "gameday": "2026-12-27",
+        "kickoff": "16:05",
+        "neutral": false,
+        "marketSpread": 3.0
+      },
+      {
+        "away": "San Francisco 49ers",
+        "home": "Kansas City Chiefs",
+        "awayAbbr": "SF",
+        "homeAbbr": "KC",
+        "awayScore": 1.6719,
+        "homeScore": 0.6309,
+        "expectedMargin": -2.22,
+        "homeWinProbability": 0.4331,
+        "awayWinProbability": 0.5669,
+        "pick": "SF by 2.2",
+        "gameday": "2026-12-27",
+        "kickoff": "16:25",
+        "neutral": false,
+        "marketSpread": -3.0
+      },
+      {
+        "away": "Jacksonville Jaguars",
+        "home": "Dallas Cowboys",
+        "awayAbbr": "JAX",
+        "homeAbbr": "DAL",
+        "awayScore": 1.1196,
+        "homeScore": -0.6456,
+        "expectedMargin": -5.54,
+        "homeWinProbability": 0.3368,
+        "awayWinProbability": 0.6632,
+        "pick": "JAX by 5.5",
+        "gameday": "2026-12-27",
+        "kickoff": "20:20",
         "neutral": false,
         "marketSpread": -3.5
       },
       {
-        "away": "Cleveland Browns",
-        "home": "New York Giants",
-        "awayAbbr": "CLE",
-        "homeAbbr": "NYG",
-        "awayScore": 0.5607,
-        "homeScore": 0.1562,
-        "expectedMargin": 0.7,
-        "homeWinProbability": 0.5213,
-        "awayWinProbability": 0.4787,
-        "pick": "NYG by 0.7",
-        "gameday": "2026-12-20",
-        "kickoff": "13:00",
-        "neutral": false,
-        "marketSpread": 3.0
-      },
-      {
-        "away": "Indianapolis Colts",
-        "home": "Tennessee Titans",
-        "awayAbbr": "IND",
-        "homeAbbr": "TEN",
-        "awayScore": -0.9611,
-        "homeScore": -1.328,
-        "expectedMargin": 0.88,
-        "homeWinProbability": 0.5265,
-        "awayWinProbability": 0.4735,
-        "pick": "TEN by 0.9",
-        "gameday": "2026-12-20",
-        "kickoff": "13:00",
-        "neutral": false,
-        "marketSpread": -1.5
-      },
-      {
-        "away": "Jacksonville Jaguars",
-        "home": "Houston Texans",
-        "awayAbbr": "JAX",
-        "homeAbbr": "HOU",
-        "awayScore": 0.959,
-        "homeScore": -0.442,
-        "expectedMargin": -3.87,
-        "homeWinProbability": 0.3843,
-        "awayWinProbability": 0.6157,
-        "pick": "JAX by 3.9",
-        "gameday": "2026-12-20",
-        "kickoff": "13:00",
-        "neutral": false,
-        "marketSpread": 3.0
-      },
-      {
-        "away": "Miami Dolphins",
-        "home": "Green Bay Packers",
-        "awayAbbr": "MIA",
-        "homeAbbr": "GB",
-        "awayScore": -1.6309,
-        "homeScore": 0.324,
-        "expectedMargin": 11.53,
-        "homeWinProbability": 0.8096,
-        "awayWinProbability": 0.1904,
-        "pick": "GB by 11.5",
-        "gameday": "2026-12-20",
-        "kickoff": "13:00",
-        "neutral": false,
-        "marketSpread": 13.5
-      },
-      {
-        "away": "New Orleans Saints",
-        "home": "Tampa Bay Buccaneers",
-        "awayAbbr": "NO",
-        "homeAbbr": "TB",
-        "awayScore": -1.1541,
-        "homeScore": -0.2647,
-        "expectedMargin": 6.64,
-        "homeWinProbability": 0.6931,
-        "awayWinProbability": 0.3069,
-        "pick": "TB by 6.6",
-        "gameday": "2026-12-20",
-        "kickoff": "13:00",
-        "neutral": false,
-        "marketSpread": 6.5
-      },
-      {
-        "away": "New York Jets",
-        "home": "Arizona Cardinals",
-        "awayAbbr": "NYJ",
-        "homeAbbr": "ARI",
-        "awayScore": -0.7455,
-        "homeScore": -1.1159,
-        "expectedMargin": 0.86,
-        "homeWinProbability": 0.5261,
-        "awayWinProbability": 0.4739,
-        "pick": "ARI by 0.9",
-        "gameday": "2026-12-20",
-        "kickoff": "16:05",
-        "neutral": false,
-        "marketSpread": -5.5
-      },
-      {
-        "away": "Dallas Cowboys",
-        "home": "Los Angeles Rams",
-        "awayAbbr": "DAL",
-        "homeAbbr": "LAR",
-        "awayScore": -0.6112,
-        "homeScore": 0.2831,
-        "expectedMargin": 6.66,
-        "homeWinProbability": 0.6937,
-        "awayWinProbability": 0.3063,
-        "pick": "LAR by 6.7",
-        "gameday": "2026-12-20",
-        "kickoff": "16:25",
-        "neutral": false,
-        "marketSpread": 3.5
-      },
-      {
-        "away": "Denver Broncos",
-        "home": "Las Vegas Raiders",
-        "awayAbbr": "DEN",
-        "homeAbbr": "LV",
-        "awayScore": 1.0634,
-        "homeScore": -0.5709,
-        "expectedMargin": -4.94,
-        "homeWinProbability": 0.3536,
-        "awayWinProbability": 0.6464,
-        "pick": "DEN by 4.9",
-        "gameday": "2026-12-20",
-        "kickoff": "16:25",
-        "neutral": false,
-        "marketSpread": -7.0
-      },
-      {
-        "away": "Detroit Lions",
-        "home": "Minnesota Vikings",
-        "awayAbbr": "DET",
-        "homeAbbr": "MIN",
-        "awayScore": 1.236,
-        "homeScore": 1.1384,
-        "expectedMargin": 2.11,
-        "homeWinProbability": 0.5638,
-        "awayWinProbability": 0.4362,
-        "pick": "MIN by 2.1",
-        "gameday": "2026-12-20",
-        "kickoff": "20:20",
-        "neutral": false,
-        "marketSpread": 4.5
-      },
-      {
-        "away": "New England Patriots",
-        "home": "Kansas City Chiefs",
-        "awayAbbr": "NE",
-        "homeAbbr": "KC",
-        "awayScore": 0.0075,
-        "homeScore": 0.8751,
-        "expectedMargin": 6.54,
-        "homeWinProbability": 0.6905,
-        "awayWinProbability": 0.3095,
-        "pick": "KC by 6.5",
-        "gameday": "2026-12-21",
+        "away": "New York Giants",
+        "home": "Detroit Lions",
+        "awayAbbr": "NYG",
+        "homeAbbr": "DET",
+        "awayScore": 0.3208,
+        "homeScore": 1.3569,
+        "expectedMargin": 7.32,
+        "homeWinProbability": 0.7109,
+        "awayWinProbability": 0.2891,
+        "pick": "DET by 7.3",
+        "gameday": "2026-12-28",
         "kickoff": "20:15",
         "neutral": false,
-        "marketSpread": 10.5
+        "marketSpread": 5.5
       }
     ]
   },
   "diagnostics": {
-    "sources": 9,
+    "sources": 10,
     "teams": 32,
-    "withinVariance": 0.0049,
-    "betweenVariance": 0.9881,
-    "reliability": 0.9951,
-    "meanPairwiseSpearman": 0.9579,
-    "splitHalfReliability": 0.9916,
-    "effectiveSources": 9.0
+    "withinVariance": 0.0041,
+    "betweenVariance": 0.9917,
+    "reliability": 0.9959,
+    "meanPairwiseSpearman": 0.9615,
+    "splitHalfReliability": 0.9954,
+    "effectiveSources": 10.0
   },
   "sources": [
     {
@@ -1568,25 +1589,25 @@
       "analyst": "Nick Shook",
       "kind": "analyst",
       "tier": "League site column.",
-      "url": "https://www.nfl.com/news/nfl-power-rankings-week-15-2026-nfl-season",
+      "url": "https://www.nfl.com/news/nfl-power-rankings-week-16-2026-nfl-season",
       "prior_weight": 1.0,
-      "mean_abs_dev": 2.0,
-      "rho_consensus": 0.961,
-      "mean_rho_peers": 0.94,
-      "published": "2026-12-15"
+      "mean_abs_dev": 2.25,
+      "rho_consensus": 0.954,
+      "mean_rho_peers": 0.935,
+      "published": "2026-12-22"
     },
     {
       "id": "cbs-prisco",
       "outlet": "CBS Sports",
       "analyst": "Pete Prisco",
       "kind": "analyst",
-      "tier": "Analyst column. The hub at /nfl/powerrankings/ is the usual route but it can lag its own article: in week 12 the hub still served the week-11 table while the per-week article /nfl/news/priscos-nfl-week-N-power-rankings-<slug>/ had already published. When the gate rejects the hub as stale, search for the article slug and put it first.",
+      "tier": "Analyst column; the hub is the usual route and served week 16 in place this time.",
       "url": "https://www.cbssports.com/nfl/powerrankings/",
       "prior_weight": 1.0,
-      "mean_abs_dev": 1.31,
-      "rho_consensus": 0.983,
-      "mean_rho_peers": 0.964,
-      "published": "2026-12-15"
+      "mean_abs_dev": 1.0,
+      "rho_consensus": 0.988,
+      "mean_rho_peers": 0.968,
+      "published": "2026-12-22"
     },
     {
       "id": "fox-vacchiano",
@@ -1594,12 +1615,12 @@
       "analyst": "Ralph Vacchiano",
       "kind": "analyst",
       "tier": "Analyst column; 'N. Team Name' inside h2 anchors.",
-      "url": "https://www.foxsports.com/stories/nfl/2026-nfl-power-rankings-week-15",
+      "url": "https://www.foxsports.com/stories/nfl/2026-nfl-power-rankings-week-16",
       "prior_weight": 0.9,
-      "mean_abs_dev": 1.19,
+      "mean_abs_dev": 1.0,
       "rho_consensus": 0.984,
-      "mean_rho_peers": 0.964,
-      "published": "2026-12-14"
+      "mean_rho_peers": 0.966,
+      "published": "2026-12-21"
     },
     {
       "id": "si-orr",
@@ -1607,38 +1628,38 @@
       "analyst": "Conor Orr",
       "kind": "analyst",
       "tier": "Analyst column, found via si.com's q4 article sitemap.",
-      "url": "https://www.si.com/nfl/conor-orr-week-15-nfl-power-rankings-seahawks-continue-playoff-push",
+      "url": "https://www.si.com/nfl/conor-orr-week-16-nfl-power-rankings-lions-peaking",
       "prior_weight": 0.9,
-      "mean_abs_dev": 1.75,
-      "rho_consensus": 0.973,
-      "mean_rho_peers": 0.957,
-      "published": "2026-12-15"
+      "mean_abs_dev": 1.38,
+      "rho_consensus": 0.977,
+      "mean_rho_peers": 0.958,
+      "published": "2026-12-22"
     },
     {
       "id": "sportingnews-iyer",
       "outlet": "Sporting News",
       "analyst": "Vinnie Iyer",
       "kind": "analyst",
-      "tier": "Vinnie Iyer column, syndicated by Yahoo Sports; one ballot from the Sporting News desk.",
-      "url": "https://sports.yahoo.com/nfl/articles/nfl-power-rankings-chiefs-patriots-130349691.html",
+      "tier": "Analyst column; the hash is not derivable. Yahoo also syndicates this column.",
+      "url": "https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-broncos-giants-vikings-steelers-browns-week-16/3c8a9eb4058999cbdd4bd054",
       "prior_weight": 0.85,
-      "mean_abs_dev": 0.94,
-      "rho_consensus": 0.989,
-      "mean_rho_peers": 0.968,
-      "published": "2026-12-15"
+      "mean_abs_dev": 0.69,
+      "rho_consensus": 0.993,
+      "mean_rho_peers": 0.973,
+      "published": "2026-12-22"
     },
     {
       "id": "sharp-summerlin",
       "outlet": "Sharp Football Analysis",
       "analyst": "Raymond Summerlin",
       "kind": "analyst",
-      "tier": "Fixed hub page updated in place; embeds a JSON rank table. Rolling page.",
+      "tier": "Fixed hub page updated in place; embeds a JSON rank table.",
       "url": "https://www.sharpfootballanalysis.com/analysis/nfl-power-rankings/",
       "prior_weight": 0.75,
-      "mean_abs_dev": 1.38,
-      "rho_consensus": 0.982,
-      "mean_rho_peers": 0.961,
-      "published": "2026-12-15"
+      "mean_abs_dev": 1.62,
+      "rho_consensus": 0.97,
+      "mean_rho_peers": 0.953,
+      "published": "2026-12-22"
     },
     {
       "id": "thescore-staff",
@@ -1646,12 +1667,12 @@
       "analyst": "theScore NFL desk",
       "kind": "panel",
       "tier": "Editorial panel; 'N. Team (record)' plus 'Previous rank' blocks.",
-      "url": "https://www.thescore.com/nfl/news/3683688",
+      "url": "https://www.thescore.com/nfl/news/3689672/nfl-power-rankings-week-16-gifting-teams-for-the-holidays",
       "prior_weight": 0.8,
-      "mean_abs_dev": 1.31,
-      "rho_consensus": 0.975,
-      "mean_rho_peers": 0.956,
-      "published": "2026-12-15"
+      "mean_abs_dev": 1.06,
+      "rho_consensus": 0.986,
+      "mean_rho_peers": 0.968,
+      "published": "2026-12-22"
     },
     {
       "id": "br-experts",
@@ -1659,25 +1680,38 @@
       "analyst": "B/R NFL staff",
       "kind": "panel",
       "tier": "Staff panel; numbered slide headings.",
-      "url": "https://bleacherreport.com/articles/25545211-br-experts-week-15-nfl-power-rankings",
+      "url": "https://bleacherreport.com/articles/25547827-br-experts-week-16-nfl-power-rankings",
       "prior_weight": 0.8,
-      "mean_abs_dev": 1.12,
-      "rho_consensus": 0.985,
-      "mean_rho_peers": 0.966,
-      "published": "2026-12-14"
+      "mean_abs_dev": 1.06,
+      "rho_consensus": 0.987,
+      "mean_rho_peers": 0.969,
+      "published": "2026-12-21"
     },
     {
       "id": "usatoday-davis",
       "outlet": "USA Today",
       "analyst": "Nate Davis",
       "kind": "analyst",
-      "tier": "Nate Davis column, syndicated by Yahoo Sports; one ballot from the USA Today desk.",
-      "url": "https://sports.yahoo.com/nfl/articles/nfl-power-rankings-week-15-113217684.html",
+      "tier": "Nate Davis's national column, read from an independent TownNews reprint (galvnews.com). usatoday.com and every Gannett domain return HTTP 402 to all user agents; the Buffalo News reprint carried no ranking text. Reprints have no publication metadata, so the freshness gate logs this as unverified.",
+      "url": "https://www.galvnews.com/news_reuters/nation/nfl-power-rankings-week-16-bills-close-on-no-1-49ers-panthers-a-rising-threat/article_e2607775-adc6-524f-a250-e241a106b372.html",
       "prior_weight": 0.9,
-      "mean_abs_dev": 2.0,
-      "rho_consensus": 0.963,
-      "mean_rho_peers": 0.945,
-      "published": "2026-12-15"
+      "mean_abs_dev": 1.75,
+      "rho_consensus": 0.97,
+      "mean_rho_peers": 0.949,
+      "published": null
+    },
+    {
+      "id": "nflcom-reynolds",
+      "outlet": "NFL.com UK",
+      "analyst": "Neil Reynolds",
+      "kind": "analyst",
+      "tier": "UK desk column. Only the year-suffixed slug works. Published this week after a one-off return in week 11 and long absences before that.",
+      "url": "https://www.nfl.com/news/neil-reynolds-week-16-power-rankings-2026",
+      "prior_weight": 0.85,
+      "mean_abs_dev": 0.5,
+      "rho_consensus": 0.996,
+      "mean_rho_peers": 0.975,
+      "published": "2026-12-22"
     }
   ],
   "teams": [
@@ -1687,14 +1721,14 @@
       "conference": "NFC",
       "division": "West",
       "rank": 1,
-      "record": "12-1",
-      "score": 1.6704,
+      "record": "13-1",
+      "score": 1.6719,
       "scoreRaw": 1.6787,
-      "se": 0.0699,
-      "ciLow": 1.5093,
-      "ciHigh": 1.8316,
+      "se": 0.0636,
+      "ciLow": 1.528,
+      "ciHigh": 1.8158,
       "meanRank": 1.0,
-      "medianRank": 1,
+      "medianRank": 1.0,
       "rankSd": 0.0,
       "rankMin": 1,
       "rankMax": 1,
@@ -1712,41 +1746,8 @@
         "sharp-summerlin": 1,
         "thescore-staff": 1,
         "br-experts": 1,
-        "usatoday-davis": 1
-      }
-    },
-    {
-      "team": "Chicago Bears",
-      "abbr": "CHI",
-      "conference": "NFC",
-      "division": "North",
-      "rank": 2,
-      "record": "11-2",
-      "score": 1.5368,
-      "scoreRaw": 1.5444,
-      "se": 0.0719,
-      "ciLow": 1.3709,
-      "ciHigh": 1.7026,
-      "meanRank": 2.22,
-      "medianRank": 2,
-      "rankSd": 0.44,
-      "rankMin": 2,
-      "rankMax": 3,
-      "rankCiLow": 2,
-      "rankCiHigh": 3,
-      "pTop1": 0.0,
-      "pTop5": 1.0,
-      "spread": 1,
-      "bySource": {
-        "nflcom-shook": 3,
-        "cbs-prisco": 2,
-        "fox-vacchiano": 2,
-        "si-orr": 3,
-        "sportingnews-iyer": 2,
-        "sharp-summerlin": 2,
-        "thescore-staff": 2,
-        "br-experts": 2,
-        "usatoday-davis": 2
+        "usatoday-davis": 1,
+        "nflcom-reynolds": 1
       }
     },
     {
@@ -1754,33 +1755,69 @@
       "abbr": "BUF",
       "conference": "AFC",
       "division": "East",
-      "rank": 3,
-      "record": "11-2",
-      "score": 1.4808,
-      "scoreRaw": 1.4882,
-      "se": 0.0719,
-      "ciLow": 1.315,
-      "ciHigh": 1.6467,
-      "meanRank": 2.78,
-      "medianRank": 3,
-      "rankSd": 0.44,
+      "rank": 2,
+      "record": "12-2",
+      "score": 1.564,
+      "scoreRaw": 1.5704,
+      "se": 0.0636,
+      "ciLow": 1.4201,
+      "ciHigh": 1.7079,
+      "meanRank": 2.0,
+      "medianRank": 2.0,
+      "rankSd": 0.0,
       "rankMin": 2,
-      "rankMax": 3,
+      "rankMax": 2,
       "rankCiLow": 2,
+      "rankCiHigh": 2,
+      "pTop1": 0.0,
+      "pTop5": 1.0,
+      "spread": 0,
+      "bySource": {
+        "nflcom-shook": 2,
+        "cbs-prisco": 2,
+        "fox-vacchiano": 2,
+        "si-orr": 2,
+        "sportingnews-iyer": 2,
+        "sharp-summerlin": 2,
+        "thescore-staff": 2,
+        "br-experts": 2,
+        "usatoday-davis": 2,
+        "nflcom-reynolds": 2
+      }
+    },
+    {
+      "team": "Chicago Bears",
+      "abbr": "CHI",
+      "conference": "NFC",
+      "division": "North",
+      "rank": 3,
+      "record": "11-3",
+      "score": 1.4229,
+      "scoreRaw": 1.4287,
+      "se": 0.0658,
+      "ciLow": 1.274,
+      "ciHigh": 1.5718,
+      "meanRank": 3.3,
+      "medianRank": 3.0,
+      "rankSd": 0.48,
+      "rankMin": 3,
+      "rankMax": 4,
+      "rankCiLow": 3,
       "rankCiHigh": 3,
       "pTop1": 0.0,
       "pTop5": 1.0,
       "spread": 1,
       "bySource": {
-        "nflcom-shook": 2,
-        "cbs-prisco": 3,
+        "nflcom-shook": 3,
+        "cbs-prisco": 4,
         "fox-vacchiano": 3,
-        "si-orr": 2,
+        "si-orr": 4,
         "sportingnews-iyer": 3,
         "sharp-summerlin": 3,
         "thescore-staff": 3,
-        "br-experts": 3,
-        "usatoday-davis": 3
+        "br-experts": 4,
+        "usatoday-davis": 3,
+        "nflcom-reynolds": 3
       }
     },
     {
@@ -1789,66 +1826,33 @@
       "conference": "NFC",
       "division": "North",
       "rank": 4,
-      "record": "10-3",
-      "score": 1.236,
-      "scoreRaw": 1.2421,
-      "se": 0.0906,
-      "ciLow": 1.027,
-      "ciHigh": 1.4449,
-      "meanRank": 5.0,
-      "medianRank": 5,
-      "rankSd": 1.58,
-      "rankMin": 4,
-      "rankMax": 9,
+      "record": "11-3",
+      "score": 1.3569,
+      "scoreRaw": 1.3625,
+      "se": 0.0668,
+      "ciLow": 1.2058,
+      "ciHigh": 1.5081,
+      "meanRank": 3.9,
+      "medianRank": 4.0,
+      "rankSd": 0.57,
+      "rankMin": 3,
+      "rankMax": 5,
       "rankCiLow": 4,
-      "rankCiHigh": 5,
+      "rankCiHigh": 4,
       "pTop1": 0.0,
-      "pTop5": 0.994,
-      "spread": 5,
-      "bySource": {
-        "nflcom-shook": 5,
-        "cbs-prisco": 5,
-        "fox-vacchiano": 4,
-        "si-orr": 5,
-        "sportingnews-iyer": 4,
-        "sharp-summerlin": 5,
-        "thescore-staff": 4,
-        "br-experts": 4,
-        "usatoday-davis": 9
-      }
-    },
-    {
-      "team": "Minnesota Vikings",
-      "abbr": "MIN",
-      "conference": "NFC",
-      "division": "North",
-      "rank": 5,
-      "record": "10-3",
-      "score": 1.1384,
-      "scoreRaw": 1.1441,
-      "se": 0.085,
-      "ciLow": 0.9425,
-      "ciHigh": 1.3343,
-      "meanRank": 6.0,
-      "medianRank": 6,
-      "rankSd": 1.41,
-      "rankMin": 4,
-      "rankMax": 9,
-      "rankCiLow": 4,
-      "rankCiHigh": 7,
-      "pTop1": 0.0,
-      "pTop5": 0.7548,
-      "spread": 5,
+      "pTop5": 1.0,
+      "spread": 2,
       "bySource": {
         "nflcom-shook": 4,
-        "cbs-prisco": 6,
-        "fox-vacchiano": 6,
-        "si-orr": 6,
-        "sportingnews-iyer": 5,
-        "sharp-summerlin": 9,
-        "thescore-staff": 5,
-        "br-experts": 6,
-        "usatoday-davis": 7
+        "cbs-prisco": 5,
+        "fox-vacchiano": 4,
+        "si-orr": 3,
+        "sportingnews-iyer": 4,
+        "sharp-summerlin": 4,
+        "thescore-staff": 4,
+        "br-experts": 3,
+        "usatoday-davis": 4,
+        "nflcom-reynolds": 4
       }
     },
     {
@@ -1856,33 +1860,34 @@
       "abbr": "DEN",
       "conference": "AFC",
       "division": "West",
-      "rank": 6,
-      "record": "10-3",
-      "score": 1.0634,
-      "scoreRaw": 1.0687,
-      "se": 0.0989,
-      "ciLow": 0.8352,
-      "ciHigh": 1.2915,
-      "meanRank": 6.67,
-      "medianRank": 7,
-      "rankSd": 1.87,
-      "rankMin": 4,
-      "rankMax": 10,
+      "rank": 5,
+      "record": "11-3",
+      "score": 1.1566,
+      "scoreRaw": 1.1614,
+      "se": 0.0836,
+      "ciLow": 0.9675,
+      "ciHigh": 1.3457,
+      "meanRank": 5.8,
+      "medianRank": 5.5,
+      "rankSd": 1.48,
+      "rankMin": 3,
+      "rankMax": 8,
       "rankCiLow": 5,
-      "rankCiHigh": 9,
+      "rankCiHigh": 7,
       "pTop1": 0.0,
-      "pTop5": 0.1648,
-      "spread": 6,
+      "pTop5": 0.7075,
+      "spread": 5,
       "bySource": {
         "nflcom-shook": 7,
-        "cbs-prisco": 4,
+        "cbs-prisco": 3,
         "fox-vacchiano": 5,
-        "si-orr": 10,
-        "sportingnews-iyer": 6,
-        "sharp-summerlin": 8,
-        "thescore-staff": 7,
+        "si-orr": 8,
+        "sportingnews-iyer": 5,
+        "sharp-summerlin": 7,
+        "thescore-staff": 6,
         "br-experts": 5,
-        "usatoday-davis": 8
+        "usatoday-davis": 7,
+        "nflcom-reynolds": 5
       }
     },
     {
@@ -1890,33 +1895,69 @@
       "abbr": "JAX",
       "conference": "AFC",
       "division": "South",
-      "rank": 7,
-      "record": "9-4",
-      "score": 0.959,
-      "scoreRaw": 0.9638,
-      "se": 0.0973,
-      "ciLow": 0.7348,
-      "ciHigh": 1.1833,
-      "meanRank": 7.56,
-      "medianRank": 8,
-      "rankSd": 2.01,
-      "rankMin": 4,
-      "rankMax": 10,
+      "rank": 6,
+      "record": "10-4",
+      "score": 1.1196,
+      "scoreRaw": 1.1242,
+      "se": 0.0718,
+      "ciLow": 0.9572,
+      "ciHigh": 1.2821,
+      "meanRank": 6.1,
+      "medianRank": 6.0,
+      "rankSd": 0.99,
+      "rankMin": 5,
+      "rankMax": 8,
       "rankCiLow": 5,
-      "rankCiHigh": 10,
+      "rankCiHigh": 7,
       "pTop1": 0.0,
-      "pTop5": 0.0415,
-      "spread": 6,
+      "pTop5": 0.2755,
+      "spread": 3,
       "bySource": {
         "nflcom-shook": 6,
-        "cbs-prisco": 8,
-        "fox-vacchiano": 8,
-        "si-orr": 9,
+        "cbs-prisco": 6,
+        "fox-vacchiano": 7,
+        "si-orr": 5,
+        "sportingnews-iyer": 6,
+        "sharp-summerlin": 5,
+        "thescore-staff": 5,
+        "br-experts": 7,
+        "usatoday-davis": 8,
+        "nflcom-reynolds": 6
+      }
+    },
+    {
+      "team": "Minnesota Vikings",
+      "abbr": "MIN",
+      "conference": "NFC",
+      "division": "North",
+      "rank": 7,
+      "record": "10-4",
+      "score": 1.0524,
+      "scoreRaw": 1.0568,
+      "se": 0.0713,
+      "ciLow": 0.8911,
+      "ciHigh": 1.2138,
+      "meanRank": 6.8,
+      "medianRank": 7.0,
+      "rankSd": 0.92,
+      "rankMin": 5,
+      "rankMax": 8,
+      "rankCiLow": 6,
+      "rankCiHigh": 8,
+      "pTop1": 0.0,
+      "pTop5": 0.0092,
+      "spread": 3,
+      "bySource": {
+        "nflcom-shook": 5,
+        "cbs-prisco": 7,
+        "fox-vacchiano": 6,
+        "si-orr": 7,
         "sportingnews-iyer": 7,
-        "sharp-summerlin": 4,
-        "thescore-staff": 6,
-        "br-experts": 10,
-        "usatoday-davis": 10
+        "sharp-summerlin": 8,
+        "thescore-staff": 7,
+        "br-experts": 8,
+        "usatoday-davis": 6,
+        "nflcom-reynolds": 7
       }
     },
     {
@@ -1925,66 +1966,33 @@
       "conference": "NFC",
       "division": "West",
       "rank": 8,
-      "record": "8-5",
-      "score": 0.9502,
-      "scoreRaw": 0.9549,
-      "se": 0.1123,
-      "ciLow": 0.6911,
-      "ciHigh": 1.2092,
-      "meanRank": 7.67,
-      "medianRank": 9,
-      "rankSd": 2.4,
-      "rankMin": 4,
-      "rankMax": 10,
-      "rankCiLow": 5,
-      "rankCiHigh": 10,
+      "record": "9-5",
+      "score": 0.9982,
+      "scoreRaw": 1.0023,
+      "se": 0.0786,
+      "ciLow": 0.8203,
+      "ciHigh": 1.1761,
+      "meanRank": 7.2,
+      "medianRank": 8.0,
+      "rankSd": 1.32,
+      "rankMin": 5,
+      "rankMax": 9,
+      "rankCiLow": 6,
+      "rankCiHigh": 8,
       "pTop1": 0.0,
-      "pTop5": 0.0445,
-      "spread": 6,
+      "pTop5": 0.0077,
+      "spread": 4,
       "bySource": {
         "nflcom-shook": 8,
-        "cbs-prisco": 10,
-        "fox-vacchiano": 9,
-        "si-orr": 4,
-        "sportingnews-iyer": 10,
-        "sharp-summerlin": 6,
-        "thescore-staff": 9,
-        "br-experts": 9,
-        "usatoday-davis": 4
-      }
-    },
-    {
-      "team": "Cincinnati Bengals",
-      "abbr": "CIN",
-      "conference": "AFC",
-      "division": "North",
-      "rank": 9,
-      "record": "9-4",
-      "score": 0.9174,
-      "scoreRaw": 0.922,
-      "se": 0.0947,
-      "ciLow": 0.6991,
-      "ciHigh": 1.1357,
-      "meanRank": 8.0,
-      "medianRank": 8,
-      "rankSd": 1.73,
-      "rankMin": 5,
-      "rankMax": 10,
-      "rankCiLow": 7,
-      "rankCiHigh": 10,
-      "pTop1": 0.0,
-      "pTop5": 0.0005,
-      "spread": 5,
-      "bySource": {
-        "nflcom-shook": 10,
-        "cbs-prisco": 7,
-        "fox-vacchiano": 10,
-        "si-orr": 7,
+        "cbs-prisco": 9,
+        "fox-vacchiano": 8,
+        "si-orr": 6,
         "sportingnews-iyer": 8,
-        "sharp-summerlin": 10,
+        "sharp-summerlin": 6,
         "thescore-staff": 8,
-        "br-experts": 7,
-        "usatoday-davis": 5
+        "br-experts": 6,
+        "usatoday-davis": 5,
+        "nflcom-reynolds": 8
       }
     },
     {
@@ -1992,54 +2000,90 @@
       "abbr": "KC",
       "conference": "AFC",
       "division": "West",
-      "rank": 10,
-      "record": "9-4",
-      "score": 0.8751,
-      "scoreRaw": 0.8795,
-      "se": 0.0918,
-      "ciLow": 0.6634,
-      "ciHigh": 1.0868,
-      "meanRank": 8.33,
-      "medianRank": 8,
-      "rankSd": 1.58,
-      "rankMin": 6,
-      "rankMax": 11,
-      "rankCiLow": 8,
-      "rankCiHigh": 10,
+      "rank": 9,
+      "record": "9-5",
+      "score": 0.6309,
+      "scoreRaw": 0.6334,
+      "se": 0.0911,
+      "ciLow": 0.4247,
+      "ciHigh": 0.837,
+      "meanRank": 10.6,
+      "medianRank": 10.0,
+      "rankSd": 1.71,
+      "rankMin": 9,
+      "rankMax": 15,
+      "rankCiLow": 9,
+      "rankCiHigh": 11,
       "pTop1": 0.0,
       "pTop5": 0.0,
-      "spread": 5,
+      "spread": 6,
       "bySource": {
-        "nflcom-shook": 11,
-        "cbs-prisco": 9,
-        "fox-vacchiano": 7,
-        "si-orr": 8,
-        "sportingnews-iyer": 9,
-        "sharp-summerlin": 7,
-        "thescore-staff": 10,
-        "br-experts": 8,
-        "usatoday-davis": 6
+        "nflcom-shook": 15,
+        "cbs-prisco": 10,
+        "fox-vacchiano": 10,
+        "si-orr": 10,
+        "sportingnews-iyer": 10,
+        "sharp-summerlin": 10,
+        "thescore-staff": 12,
+        "br-experts": 10,
+        "usatoday-davis": 9,
+        "nflcom-reynolds": 10
       }
     },
     {
-      "team": "Cleveland Browns",
-      "abbr": "CLE",
+      "team": "Cincinnati Bengals",
+      "abbr": "CIN",
       "conference": "AFC",
       "division": "North",
+      "rank": 10,
+      "record": "9-5",
+      "score": 0.6278,
+      "scoreRaw": 0.6303,
+      "se": 0.1013,
+      "ciLow": 0.3986,
+      "ciHigh": 0.8569,
+      "meanRank": 10.6,
+      "medianRank": 9.5,
+      "rankSd": 2.17,
+      "rankMin": 8,
+      "rankMax": 14,
+      "rankCiLow": 9,
+      "rankCiHigh": 12,
+      "pTop1": 0.0,
+      "pTop5": 0.0,
+      "spread": 6,
+      "bySource": {
+        "nflcom-shook": 14,
+        "cbs-prisco": 8,
+        "fox-vacchiano": 13,
+        "si-orr": 12,
+        "sportingnews-iyer": 9,
+        "sharp-summerlin": 9,
+        "thescore-staff": 10,
+        "br-experts": 9,
+        "usatoday-davis": 13,
+        "nflcom-reynolds": 9
+      }
+    },
+    {
+      "team": "Carolina Panthers",
+      "abbr": "CAR",
+      "conference": "NFC",
+      "division": "South",
       "rank": 11,
-      "record": "8-5",
-      "score": 0.5607,
-      "scoreRaw": 0.5635,
-      "se": 0.0825,
-      "ciLow": 0.3704,
-      "ciHigh": 0.751,
-      "meanRank": 11.33,
-      "medianRank": 11,
-      "rankSd": 1.12,
+      "record": "8-6",
+      "score": 0.597,
+      "scoreRaw": 0.5994,
+      "se": 0.0762,
+      "ciLow": 0.4245,
+      "ciHigh": 0.7694,
+      "meanRank": 11.0,
+      "medianRank": 11.0,
+      "rankSd": 1.25,
       "rankMin": 9,
       "rankMax": 13,
-      "rankCiLow": 11,
-      "rankCiHigh": 11,
+      "rankCiLow": 9,
+      "rankCiHigh": 12,
       "pTop1": 0.0,
       "pTop5": 0.0,
       "spread": 4,
@@ -2048,79 +2092,12 @@
         "cbs-prisco": 11,
         "fox-vacchiano": 12,
         "si-orr": 11,
-        "sportingnews-iyer": 12,
-        "sharp-summerlin": 11,
-        "thescore-staff": 12,
-        "br-experts": 11,
-        "usatoday-davis": 13
-      }
-    },
-    {
-      "team": "Green Bay Packers",
-      "abbr": "GB",
-      "conference": "NFC",
-      "division": "North",
-      "rank": 12,
-      "record": "7-6",
-      "score": 0.324,
-      "scoreRaw": 0.3256,
-      "se": 0.0908,
-      "ciLow": 0.1147,
-      "ciHigh": 0.5333,
-      "meanRank": 13.44,
-      "medianRank": 13,
-      "rankSd": 1.51,
-      "rankMin": 11,
-      "rankMax": 16,
-      "rankCiLow": 12,
-      "rankCiHigh": 14,
-      "pTop1": 0.0,
-      "pTop5": 0.0,
-      "spread": 5,
-      "bySource": {
-        "nflcom-shook": 16,
-        "cbs-prisco": 14,
-        "fox-vacchiano": 11,
-        "si-orr": 14,
-        "sportingnews-iyer": 15,
-        "sharp-summerlin": 13,
-        "thescore-staff": 13,
-        "br-experts": 13,
-        "usatoday-davis": 12
-      }
-    },
-    {
-      "team": "Pittsburgh Steelers",
-      "abbr": "PIT",
-      "conference": "AFC",
-      "division": "North",
-      "rank": 13,
-      "record": "8-5",
-      "score": 0.311,
-      "scoreRaw": 0.3126,
-      "se": 0.0995,
-      "ciLow": 0.0815,
-      "ciHigh": 0.5406,
-      "meanRank": 13.67,
-      "medianRank": 14,
-      "rankSd": 2.0,
-      "rankMin": 11,
-      "rankMax": 17,
-      "rankCiLow": 12,
-      "rankCiHigh": 16,
-      "pTop1": 0.0,
-      "pTop5": 0.0,
-      "spread": 6,
-      "bySource": {
-        "nflcom-shook": 12,
-        "cbs-prisco": 12,
-        "fox-vacchiano": 15,
-        "si-orr": 15,
         "sportingnews-iyer": 11,
-        "sharp-summerlin": 14,
-        "thescore-staff": 17,
-        "br-experts": 12,
-        "usatoday-davis": 15
+        "sharp-summerlin": 13,
+        "thescore-staff": 9,
+        "br-experts": 11,
+        "usatoday-davis": 12,
+        "nflcom-reynolds": 11
       }
     },
     {
@@ -2128,67 +2105,69 @@
       "abbr": "LAR",
       "conference": "NFC",
       "division": "West",
-      "rank": 14,
-      "record": "7-6",
-      "score": 0.2831,
-      "scoreRaw": 0.2845,
-      "se": 0.1251,
-      "ciLow": -0.0055,
-      "ciHigh": 0.5716,
-      "meanRank": 13.78,
-      "medianRank": 13,
-      "rankSd": 2.73,
-      "rankMin": 11,
-      "rankMax": 19,
-      "rankCiLow": 12,
-      "rankCiHigh": 16,
+      "rank": 12,
+      "record": "8-6",
+      "score": 0.4361,
+      "scoreRaw": 0.4379,
+      "se": 0.106,
+      "ciLow": 0.1963,
+      "ciHigh": 0.6759,
+      "meanRank": 12.4,
+      "medianRank": 12.0,
+      "rankSd": 2.37,
+      "rankMin": 9,
+      "rankMax": 16,
+      "rankCiLow": 11,
+      "rankCiHigh": 14,
       "pTop1": 0.0,
       "pTop5": 0.0,
-      "spread": 8,
+      "spread": 7,
       "bySource": {
-        "nflcom-shook": 19,
-        "cbs-prisco": 13,
+        "nflcom-shook": 16,
+        "cbs-prisco": 12,
         "fox-vacchiano": 16,
-        "si-orr": 12,
-        "sportingnews-iyer": 14,
-        "sharp-summerlin": 12,
+        "si-orr": 9,
+        "sportingnews-iyer": 12,
+        "sharp-summerlin": 11,
         "thescore-staff": 11,
-        "br-experts": 16,
-        "usatoday-davis": 11
+        "br-experts": 14,
+        "usatoday-davis": 10,
+        "nflcom-reynolds": 13
       }
     },
     {
-      "team": "Carolina Panthers",
-      "abbr": "CAR",
+      "team": "Green Bay Packers",
+      "abbr": "GB",
       "conference": "NFC",
-      "division": "South",
-      "rank": 15,
-      "record": "7-6",
-      "score": 0.1944,
-      "scoreRaw": 0.1954,
-      "se": 0.0844,
-      "ciLow": -0.0002,
-      "ciHigh": 0.389,
-      "meanRank": 14.67,
-      "medianRank": 14,
-      "rankSd": 1.22,
-      "rankMin": 13,
-      "rankMax": 17,
-      "rankCiLow": 13,
-      "rankCiHigh": 16,
+      "division": "North",
+      "rank": 13,
+      "record": "8-6",
+      "score": 0.4268,
+      "scoreRaw": 0.4286,
+      "se": 0.0797,
+      "ciLow": 0.2465,
+      "ciHigh": 0.6072,
+      "meanRank": 12.6,
+      "medianRank": 12.5,
+      "rankSd": 1.43,
+      "rankMin": 11,
+      "rankMax": 15,
+      "rankCiLow": 11,
+      "rankCiHigh": 13,
       "pTop1": 0.0,
       "pTop5": 0.0,
       "spread": 4,
       "bySource": {
-        "nflcom-shook": 14,
-        "cbs-prisco": 17,
-        "fox-vacchiano": 14,
-        "si-orr": 16,
-        "sportingnews-iyer": 13,
+        "nflcom-shook": 11,
+        "cbs-prisco": 13,
+        "fox-vacchiano": 11,
+        "si-orr": 14,
+        "sportingnews-iyer": 14,
         "sharp-summerlin": 15,
-        "thescore-staff": 15,
-        "br-experts": 14,
-        "usatoday-davis": 14
+        "thescore-staff": 13,
+        "br-experts": 12,
+        "usatoday-davis": 11,
+        "nflcom-reynolds": 12
       }
     },
     {
@@ -2196,33 +2175,34 @@
       "abbr": "NYG",
       "conference": "NFC",
       "division": "East",
-      "rank": 16,
-      "record": "7-5-1",
-      "score": 0.1562,
-      "scoreRaw": 0.157,
-      "se": 0.1052,
-      "ciLow": -0.0864,
-      "ciHigh": 0.3988,
-      "meanRank": 15.11,
-      "medianRank": 15,
-      "rankSd": 2.15,
-      "rankMin": 13,
-      "rankMax": 19,
-      "rankCiLow": 13,
-      "rankCiHigh": 17,
+      "rank": 14,
+      "record": "8-5-1",
+      "score": 0.3208,
+      "scoreRaw": 0.3221,
+      "se": 0.1071,
+      "ciLow": 0.0786,
+      "ciHigh": 0.5631,
+      "meanRank": 13.6,
+      "medianRank": 14.5,
+      "rankSd": 2.41,
+      "rankMin": 9,
+      "rankMax": 16,
+      "rankCiLow": 12,
+      "rankCiHigh": 15,
       "pTop1": 0.0,
       "pTop5": 0.0,
-      "spread": 6,
+      "spread": 7,
       "bySource": {
-        "nflcom-shook": 13,
+        "nflcom-shook": 10,
         "cbs-prisco": 15,
-        "fox-vacchiano": 13,
-        "si-orr": 13,
-        "sportingnews-iyer": 17,
-        "sharp-summerlin": 17,
-        "thescore-staff": 14,
-        "br-experts": 15,
-        "usatoday-davis": 19
+        "fox-vacchiano": 9,
+        "si-orr": 15,
+        "sportingnews-iyer": 13,
+        "sharp-summerlin": 16,
+        "thescore-staff": 15,
+        "br-experts": 13,
+        "usatoday-davis": 16,
+        "nflcom-reynolds": 14
       }
     },
     {
@@ -2230,33 +2210,104 @@
       "abbr": "NE",
       "conference": "AFC",
       "division": "East",
-      "rank": 17,
-      "record": "7-6",
-      "score": 0.0075,
-      "scoreRaw": 0.0075,
-      "se": 0.0776,
-      "ciLow": -0.1714,
-      "ciHigh": 0.1864,
-      "meanRank": 16.44,
-      "medianRank": 16,
-      "rankSd": 0.88,
-      "rankMin": 15,
-      "rankMax": 18,
-      "rankCiLow": 16,
-      "rankCiHigh": 17,
+      "rank": 15,
+      "record": "8-6",
+      "score": 0.2623,
+      "scoreRaw": 0.2633,
+      "se": 0.0686,
+      "ciLow": 0.107,
+      "ciHigh": 0.4175,
+      "meanRank": 14.1,
+      "medianRank": 14.0,
+      "rankSd": 0.74,
+      "rankMin": 13,
+      "rankMax": 15,
+      "rankCiLow": 14,
+      "rankCiHigh": 15,
       "pTop1": 0.0,
       "pTop5": 0.0,
-      "spread": 3,
+      "spread": 2,
       "bySource": {
-        "nflcom-shook": 15,
+        "nflcom-shook": 13,
+        "cbs-prisco": 14,
+        "fox-vacchiano": 14,
+        "si-orr": 13,
+        "sportingnews-iyer": 15,
+        "sharp-summerlin": 14,
+        "thescore-staff": 14,
+        "br-experts": 15,
+        "usatoday-davis": 14,
+        "nflcom-reynolds": 15
+      }
+    },
+    {
+      "team": "Cleveland Browns",
+      "abbr": "CLE",
+      "conference": "AFC",
+      "division": "North",
+      "rank": 16,
+      "record": "8-6",
+      "score": 0.1088,
+      "scoreRaw": 0.1092,
+      "se": 0.0942,
+      "ciLow": -0.1043,
+      "ciHigh": 0.3218,
+      "meanRank": 15.5,
+      "medianRank": 16.0,
+      "rankSd": 2.01,
+      "rankMin": 12,
+      "rankMax": 18,
+      "rankCiLow": 15,
+      "rankCiHigh": 16,
+      "pTop1": 0.0,
+      "pTop5": 0.0,
+      "spread": 6,
+      "bySource": {
+        "nflcom-shook": 12,
         "cbs-prisco": 16,
-        "fox-vacchiano": 17,
-        "si-orr": 18,
-        "sportingnews-iyer": 16,
-        "sharp-summerlin": 16,
+        "fox-vacchiano": 15,
+        "si-orr": 16,
+        "sportingnews-iyer": 17,
+        "sharp-summerlin": 12,
         "thescore-staff": 16,
         "br-experts": 17,
-        "usatoday-davis": 17
+        "usatoday-davis": 18,
+        "nflcom-reynolds": 16
+      }
+    },
+    {
+      "team": "Pittsburgh Steelers",
+      "abbr": "PIT",
+      "conference": "AFC",
+      "division": "North",
+      "rank": 17,
+      "record": "8-5-1",
+      "score": -0.1248,
+      "scoreRaw": -0.1253,
+      "se": 0.0823,
+      "ciLow": -0.3111,
+      "ciHigh": 0.0615,
+      "meanRank": 17.6,
+      "medianRank": 17.0,
+      "rankSd": 1.51,
+      "rankMin": 16,
+      "rankMax": 20,
+      "rankCiLow": 17,
+      "rankCiHigh": 18,
+      "pTop1": 0.0,
+      "pTop5": 0.0,
+      "spread": 4,
+      "bySource": {
+        "nflcom-shook": 19,
+        "cbs-prisco": 17,
+        "fox-vacchiano": 17,
+        "si-orr": 20,
+        "sportingnews-iyer": 16,
+        "sharp-summerlin": 17,
+        "thescore-staff": 17,
+        "br-experts": 16,
+        "usatoday-davis": 20,
+        "nflcom-reynolds": 17
       }
     },
     {
@@ -2265,24 +2316,24 @@
       "conference": "NFC",
       "division": "East",
       "rank": 18,
-      "record": "6-6-1",
-      "score": -0.1248,
-      "scoreRaw": -0.1254,
-      "se": 0.0746,
-      "ciLow": -0.2968,
-      "ciHigh": 0.0472,
-      "meanRank": 17.67,
-      "medianRank": 18,
-      "rankSd": 0.71,
-      "rankMin": 16,
-      "rankMax": 18,
-      "rankCiLow": 18,
+      "record": "6-7-1",
+      "score": -0.1421,
+      "scoreRaw": -0.1427,
+      "se": 0.0781,
+      "ciLow": -0.3187,
+      "ciHigh": 0.0346,
+      "meanRank": 17.8,
+      "medianRank": 18.0,
+      "rankSd": 1.23,
+      "rankMin": 15,
+      "rankMax": 20,
+      "rankCiLow": 17,
       "rankCiHigh": 18,
       "pTop1": 0.0,
       "pTop5": 0.0,
-      "spread": 2,
+      "spread": 5,
       "bySource": {
-        "nflcom-shook": 18,
+        "nflcom-shook": 20,
         "cbs-prisco": 18,
         "fox-vacchiano": 18,
         "si-orr": 17,
@@ -2290,75 +2341,8 @@
         "sharp-summerlin": 18,
         "thescore-staff": 18,
         "br-experts": 18,
-        "usatoday-davis": 16
-      }
-    },
-    {
-      "team": "Tampa Bay Buccaneers",
-      "abbr": "TB",
-      "conference": "NFC",
-      "division": "South",
-      "rank": 19,
-      "record": "5-8",
-      "score": -0.2647,
-      "scoreRaw": -0.266,
-      "se": 0.0799,
-      "ciLow": -0.4489,
-      "ciHigh": -0.0804,
-      "meanRank": 19.0,
-      "medianRank": 19,
-      "rankSd": 1.0,
-      "rankMin": 17,
-      "rankMax": 20,
-      "rankCiLow": 19,
-      "rankCiHigh": 19,
-      "pTop1": 0.0,
-      "pTop5": 0.0,
-      "spread": 3,
-      "bySource": {
-        "nflcom-shook": 17,
-        "cbs-prisco": 20,
-        "fox-vacchiano": 19,
-        "si-orr": 19,
-        "sportingnews-iyer": 19,
-        "sharp-summerlin": 20,
-        "thescore-staff": 19,
-        "br-experts": 20,
-        "usatoday-davis": 18
-      }
-    },
-    {
-      "team": "Houston Texans",
-      "abbr": "HOU",
-      "conference": "AFC",
-      "division": "South",
-      "rank": 20,
-      "record": "5-8",
-      "score": -0.442,
-      "scoreRaw": -0.4442,
-      "se": 0.0899,
-      "ciLow": -0.6492,
-      "ciHigh": -0.2348,
-      "meanRank": 20.56,
-      "medianRank": 20,
-      "rankSd": 1.59,
-      "rankMin": 19,
-      "rankMax": 24,
-      "rankCiLow": 20,
-      "rankCiHigh": 21,
-      "pTop1": 0.0,
-      "pTop5": 0.0,
-      "spread": 5,
-      "bySource": {
-        "nflcom-shook": 20,
-        "cbs-prisco": 21,
-        "fox-vacchiano": 20,
-        "si-orr": 24,
-        "sportingnews-iyer": 22,
-        "sharp-summerlin": 19,
-        "thescore-staff": 20,
-        "br-experts": 19,
-        "usatoday-davis": 20
+        "usatoday-davis": 15,
+        "nflcom-reynolds": 18
       }
     },
     {
@@ -2366,50 +2350,121 @@
       "abbr": "LV",
       "conference": "AFC",
       "division": "West",
-      "rank": 21,
-      "record": "5-8",
-      "score": -0.5709,
-      "scoreRaw": -0.5737,
-      "se": 0.0808,
-      "ciLow": -0.7573,
-      "ciHigh": -0.3845,
-      "meanRank": 21.78,
-      "medianRank": 22,
-      "rankSd": 1.09,
-      "rankMin": 20,
-      "rankMax": 23,
-      "rankCiLow": 20,
-      "rankCiHigh": 22,
+      "rank": 19,
+      "record": "5-9",
+      "score": -0.3375,
+      "scoreRaw": -0.3388,
+      "se": 0.0911,
+      "ciLow": -0.5434,
+      "ciHigh": -0.1315,
+      "meanRank": 19.7,
+      "medianRank": 19.5,
+      "rankSd": 1.83,
+      "rankMin": 17,
+      "rankMax": 22,
+      "rankCiLow": 19,
+      "rankCiHigh": 20,
       "pTop1": 0.0,
       "pTop5": 0.0,
-      "spread": 3,
+      "spread": 5,
       "bySource": {
-        "nflcom-shook": 23,
-        "cbs-prisco": 23,
-        "fox-vacchiano": 22,
-        "si-orr": 20,
-        "sportingnews-iyer": 21,
-        "sharp-summerlin": 23,
+        "nflcom-shook": 17,
+        "cbs-prisco": 22,
+        "fox-vacchiano": 19,
+        "si-orr": 19,
+        "sportingnews-iyer": 20,
+        "sharp-summerlin": 22,
         "thescore-staff": 21,
-        "br-experts": 22,
-        "usatoday-davis": 21
+        "br-experts": 21,
+        "usatoday-davis": 17,
+        "nflcom-reynolds": 19
       }
     },
     {
-      "team": "Dallas Cowboys",
-      "abbr": "DAL",
-      "conference": "NFC",
+      "team": "New York Jets",
+      "abbr": "NYJ",
+      "conference": "AFC",
       "division": "East",
+      "rank": 20,
+      "record": "5-9",
+      "score": -0.4614,
+      "scoreRaw": -0.4632,
+      "se": 0.1055,
+      "ciLow": -0.7001,
+      "ciHigh": -0.2226,
+      "meanRank": 20.9,
+      "medianRank": 20.5,
+      "rankSd": 2.51,
+      "rankMin": 18,
+      "rankMax": 25,
+      "rankCiLow": 20,
+      "rankCiHigh": 23,
+      "pTop1": 0.0,
+      "pTop5": 0.0,
+      "spread": 7,
+      "bySource": {
+        "nflcom-shook": 18,
+        "cbs-prisco": 21,
+        "fox-vacchiano": 24,
+        "si-orr": 18,
+        "sportingnews-iyer": 19,
+        "sharp-summerlin": 25,
+        "thescore-staff": 23,
+        "br-experts": 22,
+        "usatoday-davis": 19,
+        "nflcom-reynolds": 20
+      }
+    },
+    {
+      "team": "Houston Texans",
+      "abbr": "HOU",
+      "conference": "AFC",
+      "division": "South",
+      "rank": 21,
+      "record": "5-9",
+      "score": -0.5748,
+      "scoreRaw": -0.5771,
+      "se": 0.0936,
+      "ciLow": -0.7866,
+      "ciHigh": -0.3629,
+      "meanRank": 21.7,
+      "medianRank": 21.0,
+      "rankSd": 1.95,
+      "rankMin": 19,
+      "rankMax": 25,
+      "rankCiLow": 20,
+      "rankCiHigh": 23,
+      "pTop1": 0.0,
+      "pTop5": 0.0,
+      "spread": 6,
+      "bySource": {
+        "nflcom-shook": 25,
+        "cbs-prisco": 24,
+        "fox-vacchiano": 21,
+        "si-orr": 21,
+        "sportingnews-iyer": 23,
+        "sharp-summerlin": 20,
+        "thescore-staff": 20,
+        "br-experts": 19,
+        "usatoday-davis": 21,
+        "nflcom-reynolds": 23
+      }
+    },
+    {
+      "team": "Tampa Bay Buccaneers",
+      "abbr": "TB",
+      "conference": "NFC",
+      "division": "South",
       "rank": 22,
-      "record": "5-8",
-      "score": -0.6112,
-      "scoreRaw": -0.6142,
-      "se": 0.1276,
-      "ciLow": -0.9054,
-      "ciHigh": -0.3169,
-      "meanRank": 22.11,
-      "medianRank": 21,
-      "rankSd": 2.71,
+      "record": "5-9",
+      "score": -0.6154,
+      "scoreRaw": -0.618,
+      "se": 0.1059,
+      "ciLow": -0.855,
+      "ciHigh": -0.3759,
+      "meanRank": 22.2,
+      "medianRank": 22.0,
+      "rankSd": 2.44,
       "rankMin": 19,
       "rankMax": 27,
       "rankCiLow": 20,
@@ -2418,100 +2473,68 @@
       "pTop5": 0.0,
       "spread": 8,
       "bySource": {
-        "nflcom-shook": 27,
-        "cbs-prisco": 19,
-        "fox-vacchiano": 21,
-        "si-orr": 21,
-        "sportingnews-iyer": 20,
-        "sharp-summerlin": 21,
-        "thescore-staff": 23,
-        "br-experts": 21,
-        "usatoday-davis": 26
+        "nflcom-shook": 24,
+        "cbs-prisco": 20,
+        "fox-vacchiano": 20,
+        "si-orr": 27,
+        "sportingnews-iyer": 21,
+        "sharp-summerlin": 24,
+        "thescore-staff": 19,
+        "br-experts": 23,
+        "usatoday-davis": 23,
+        "nflcom-reynolds": 21
       }
     },
     {
-      "team": "New York Jets",
-      "abbr": "NYJ",
-      "conference": "AFC",
+      "team": "Dallas Cowboys",
+      "abbr": "DAL",
+      "conference": "NFC",
       "division": "East",
       "rank": 23,
-      "record": "4-9",
-      "score": -0.7455,
-      "scoreRaw": -0.7492,
-      "se": 0.1008,
-      "ciLow": -0.9779,
-      "ciHigh": -0.5132,
-      "meanRank": 23.56,
-      "medianRank": 23,
-      "rankSd": 2.07,
-      "rankMin": 21,
+      "record": "5-9",
+      "score": -0.6456,
+      "scoreRaw": -0.6483,
+      "se": 0.1213,
+      "ciLow": -0.9201,
+      "ciHigh": -0.3712,
+      "meanRank": 22.4,
+      "medianRank": 22.0,
+      "rankSd": 2.91,
+      "rankMin": 19,
       "rankMax": 28,
-      "rankCiLow": 22,
+      "rankCiLow": 20,
       "rankCiHigh": 24,
       "pTop1": 0.0,
       "pTop5": 0.0,
-      "spread": 7,
+      "spread": 9,
       "bySource": {
-        "nflcom-shook": 21,
-        "cbs-prisco": 22,
-        "fox-vacchiano": 24,
-        "si-orr": 23,
-        "sportingnews-iyer": 23,
-        "sharp-summerlin": 25,
-        "thescore-staff": 28,
-        "br-experts": 24,
-        "usatoday-davis": 22
-      }
-    },
-    {
-      "team": "Baltimore Ravens",
-      "abbr": "BAL",
-      "conference": "AFC",
-      "division": "North",
-      "rank": 24,
-      "record": "4-9",
-      "score": -0.9495,
-      "scoreRaw": -0.9542,
-      "se": 0.1184,
-      "ciLow": -1.2225,
-      "ciHigh": -0.6764,
-      "meanRank": 25.22,
-      "medianRank": 25,
-      "rankSd": 2.68,
-      "rankMin": 22,
-      "rankMax": 29,
-      "rankCiLow": 23,
-      "rankCiHigh": 27,
-      "pTop1": 0.0,
-      "pTop5": 0.0,
-      "spread": 7,
-      "bySource": {
-        "nflcom-shook": 29,
-        "cbs-prisco": 25,
-        "fox-vacchiano": 27,
+        "nflcom-shook": 26,
+        "cbs-prisco": 19,
+        "fox-vacchiano": 22,
         "si-orr": 22,
-        "sportingnews-iyer": 25,
-        "sharp-summerlin": 22,
-        "thescore-staff": 29,
-        "br-experts": 23,
-        "usatoday-davis": 25
+        "sportingnews-iyer": 22,
+        "sharp-summerlin": 19,
+        "thescore-staff": 22,
+        "br-experts": 20,
+        "usatoday-davis": 28,
+        "nflcom-reynolds": 24
       }
     },
     {
-      "team": "Indianapolis Colts",
-      "abbr": "IND",
-      "conference": "AFC",
+      "team": "New Orleans Saints",
+      "abbr": "NO",
+      "conference": "NFC",
       "division": "South",
-      "rank": 25,
-      "record": "4-9",
-      "score": -0.9611,
-      "scoreRaw": -0.9658,
-      "se": 0.1007,
-      "ciLow": -1.1933,
-      "ciHigh": -0.7288,
-      "meanRank": 25.44,
-      "medianRank": 26,
-      "rankSd": 1.88,
+      "rank": 24,
+      "record": "4-10",
+      "score": -0.8916,
+      "scoreRaw": -0.8952,
+      "se": 0.1009,
+      "ciLow": -1.1199,
+      "ciHigh": -0.6633,
+      "meanRank": 24.8,
+      "medianRank": 25.0,
+      "rankSd": 2.25,
       "rankMin": 22,
       "rankMax": 28,
       "rankCiLow": 23,
@@ -2521,116 +2544,15 @@
       "spread": 6,
       "bySource": {
         "nflcom-shook": 22,
-        "cbs-prisco": 27,
-        "fox-vacchiano": 25,
-        "si-orr": 26,
-        "sportingnews-iyer": 24,
-        "sharp-summerlin": 26,
-        "thescore-staff": 24,
-        "br-experts": 27,
-        "usatoday-davis": 28
-      }
-    },
-    {
-      "team": "Arizona Cardinals",
-      "abbr": "ARI",
-      "conference": "NFC",
-      "division": "West",
-      "rank": 26,
-      "record": "4-9",
-      "score": -1.1159,
-      "scoreRaw": -1.1214,
-      "se": 0.1189,
-      "ciLow": -1.3901,
-      "ciHigh": -0.8417,
-      "meanRank": 26.78,
-      "medianRank": 28,
-      "rankSd": 2.73,
-      "rankMin": 22,
-      "rankMax": 29,
-      "rankCiLow": 24,
-      "rankCiHigh": 29,
-      "pTop1": 0.0,
-      "pTop5": 0.0,
-      "spread": 7,
-      "bySource": {
-        "nflcom-shook": 28,
-        "cbs-prisco": 29,
-        "fox-vacchiano": 29,
-        "si-orr": 29,
-        "sportingnews-iyer": 26,
-        "sharp-summerlin": 29,
-        "thescore-staff": 22,
-        "br-experts": 26,
-        "usatoday-davis": 23
-      }
-    },
-    {
-      "team": "New Orleans Saints",
-      "abbr": "NO",
-      "conference": "NFC",
-      "division": "South",
-      "rank": 27,
-      "record": "3-10",
-      "score": -1.1541,
-      "scoreRaw": -1.1598,
-      "se": 0.1238,
-      "ciLow": -1.4395,
-      "ciHigh": -0.8687,
-      "meanRank": 27.22,
-      "medianRank": 26,
-      "rankSd": 2.91,
-      "rankMin": 23,
-      "rankMax": 31,
-      "rankCiLow": 25,
-      "rankCiHigh": 30,
-      "pTop1": 0.0,
-      "pTop5": 0.0,
-      "spread": 8,
-      "bySource": {
-        "nflcom-shook": 26,
         "cbs-prisco": 26,
         "fox-vacchiano": 23,
-        "si-orr": 31,
-        "sportingnews-iyer": 29,
-        "sharp-summerlin": 24,
-        "thescore-staff": 26,
-        "br-experts": 31,
-        "usatoday-davis": 29
-      }
-    },
-    {
-      "team": "Los Angeles Chargers",
-      "abbr": "LAC",
-      "conference": "AFC",
-      "division": "West",
-      "rank": 28,
-      "record": "2-11",
-      "score": -1.2216,
-      "scoreRaw": -1.2277,
-      "se": 0.1214,
-      "ciLow": -1.5017,
-      "ciHigh": -0.9416,
-      "meanRank": 27.89,
-      "medianRank": 29,
-      "rankSd": 2.67,
-      "rankMin": 24,
-      "rankMax": 31,
-      "rankCiLow": 26,
-      "rankCiHigh": 30,
-      "pTop1": 0.0,
-      "pTop5": 0.0,
-      "spread": 7,
-      "bySource": {
-        "nflcom-shook": 25,
-        "cbs-prisco": 30,
-        "fox-vacchiano": 30,
-        "si-orr": 25,
-        "sportingnews-iyer": 31,
-        "sharp-summerlin": 27,
-        "thescore-staff": 30,
-        "br-experts": 29,
-        "usatoday-davis": 24
+        "si-orr": 28,
+        "sportingnews-iyer": 26,
+        "sharp-summerlin": 23,
+        "thescore-staff": 25,
+        "br-experts": 28,
+        "usatoday-davis": 22,
+        "nflcom-reynolds": 25
       }
     },
     {
@@ -2638,33 +2560,139 @@
       "abbr": "ATL",
       "conference": "NFC",
       "division": "South",
-      "rank": 29,
-      "record": "3-10",
-      "score": -1.2482,
-      "scoreRaw": -1.2544,
-      "se": 0.1208,
-      "ciLow": -1.5269,
-      "ciHigh": -0.9696,
-      "meanRank": 28.11,
-      "medianRank": 28,
-      "rankSd": 2.62,
-      "rankMin": 24,
-      "rankMax": 31,
-      "rankCiLow": 26,
-      "rankCiHigh": 31,
+      "rank": 25,
+      "record": "4-10",
+      "score": -0.9033,
+      "scoreRaw": -0.907,
+      "se": 0.0879,
+      "ciLow": -1.1022,
+      "ciHigh": -0.7044,
+      "meanRank": 24.9,
+      "medianRank": 25.0,
+      "rankSd": 1.79,
+      "rankMin": 22,
+      "rankMax": 28,
+      "rankCiLow": 24,
+      "rankCiHigh": 27,
+      "pTop1": 0.0,
+      "pTop5": 0.0,
+      "spread": 6,
+      "bySource": {
+        "nflcom-shook": 27,
+        "cbs-prisco": 23,
+        "fox-vacchiano": 25,
+        "si-orr": 26,
+        "sportingnews-iyer": 25,
+        "sharp-summerlin": 28,
+        "thescore-staff": 24,
+        "br-experts": 25,
+        "usatoday-davis": 24,
+        "nflcom-reynolds": 22
+      }
+    },
+    {
+      "team": "Baltimore Ravens",
+      "abbr": "BAL",
+      "conference": "AFC",
+      "division": "North",
+      "rank": 26,
+      "record": "4-9-1",
+      "score": -0.9927,
+      "scoreRaw": -0.9967,
+      "se": 0.0991,
+      "ciLow": -1.2168,
+      "ciHigh": -0.7685,
+      "meanRank": 25.6,
+      "medianRank": 25.5,
+      "rankSd": 2.32,
+      "rankMin": 21,
+      "rankMax": 29,
+      "rankCiLow": 24,
+      "rankCiHigh": 28,
+      "pTop1": 0.0,
+      "pTop5": 0.0,
+      "spread": 8,
+      "bySource": {
+        "nflcom-shook": 29,
+        "cbs-prisco": 25,
+        "fox-vacchiano": 26,
+        "si-orr": 25,
+        "sportingnews-iyer": 24,
+        "sharp-summerlin": 21,
+        "thescore-staff": 28,
+        "br-experts": 24,
+        "usatoday-davis": 27,
+        "nflcom-reynolds": 27
+      }
+    },
+    {
+      "team": "Tennessee Titans",
+      "abbr": "TEN",
+      "conference": "AFC",
+      "division": "South",
+      "rank": 27,
+      "record": "3-11",
+      "score": -1.1239,
+      "scoreRaw": -1.1285,
+      "se": 0.1264,
+      "ciLow": -1.4099,
+      "ciHigh": -0.838,
+      "meanRank": 27.0,
+      "medianRank": 28.0,
+      "rankSd": 2.94,
+      "rankMin": 21,
+      "rankMax": 30,
+      "rankCiLow": 25,
+      "rankCiHigh": 29,
+      "pTop1": 0.0,
+      "pTop5": 0.0,
+      "spread": 9,
+      "bySource": {
+        "nflcom-shook": 21,
+        "cbs-prisco": 29,
+        "fox-vacchiano": 29,
+        "si-orr": 23,
+        "sportingnews-iyer": 30,
+        "sharp-summerlin": 27,
+        "thescore-staff": 29,
+        "br-experts": 27,
+        "usatoday-davis": 29,
+        "nflcom-reynolds": 26
+      }
+    },
+    {
+      "team": "Indianapolis Colts",
+      "abbr": "IND",
+      "conference": "AFC",
+      "division": "South",
+      "rank": 28,
+      "record": "4-10",
+      "score": -1.1831,
+      "scoreRaw": -1.188,
+      "se": 0.1078,
+      "ciLow": -1.4271,
+      "ciHigh": -0.9392,
+      "meanRank": 27.6,
+      "medianRank": 28.5,
+      "rankSd": 2.41,
+      "rankMin": 23,
+      "rankMax": 30,
+      "rankCiLow": 27,
+      "rankCiHigh": 30,
       "pTop1": 0.0,
       "pTop5": 0.0,
       "spread": 7,
       "bySource": {
-        "nflcom-shook": 31,
-        "cbs-prisco": 24,
-        "fox-vacchiano": 26,
-        "si-orr": 30,
-        "sportingnews-iyer": 28,
-        "sharp-summerlin": 31,
-        "thescore-staff": 25,
-        "br-experts": 28,
-        "usatoday-davis": 30
+        "nflcom-shook": 23,
+        "cbs-prisco": 27,
+        "fox-vacchiano": 28,
+        "si-orr": 24,
+        "sportingnews-iyer": 27,
+        "sharp-summerlin": 29,
+        "thescore-staff": 30,
+        "br-experts": 29,
+        "usatoday-davis": 30,
+        "nflcom-reynolds": 29
       }
     },
     {
@@ -2672,16 +2700,51 @@
       "abbr": "PHI",
       "conference": "NFC",
       "division": "East",
+      "rank": 29,
+      "record": "4-10",
+      "score": -1.2823,
+      "scoreRaw": -1.2876,
+      "se": 0.0829,
+      "ciLow": -1.4698,
+      "ciHigh": -1.0949,
+      "meanRank": 28.4,
+      "medianRank": 28.0,
+      "rankSd": 1.65,
+      "rankMin": 26,
+      "rankMax": 31,
+      "rankCiLow": 27,
+      "rankCiHigh": 31,
+      "pTop1": 0.0,
+      "pTop5": 0.0,
+      "spread": 5,
+      "bySource": {
+        "nflcom-shook": 28,
+        "cbs-prisco": 28,
+        "fox-vacchiano": 27,
+        "si-orr": 29,
+        "sportingnews-iyer": 29,
+        "sharp-summerlin": 31,
+        "thescore-staff": 27,
+        "br-experts": 26,
+        "usatoday-davis": 31,
+        "nflcom-reynolds": 28
+      }
+    },
+    {
+      "team": "Arizona Cardinals",
+      "abbr": "ARI",
+      "conference": "NFC",
+      "division": "West",
       "rank": 30,
-      "record": "4-9",
-      "score": -1.296,
-      "scoreRaw": -1.3024,
-      "se": 0.1124,
-      "ciLow": -1.5552,
-      "ciHigh": -1.0368,
-      "meanRank": 28.44,
-      "medianRank": 28,
-      "rankSd": 2.4,
+      "record": "4-10",
+      "score": -1.3649,
+      "scoreRaw": -1.3705,
+      "se": 0.0981,
+      "ciLow": -1.5869,
+      "ciHigh": -1.143,
+      "meanRank": 29.1,
+      "medianRank": 30.0,
+      "rankSd": 2.13,
       "rankMin": 25,
       "rankMax": 32,
       "rankCiLow": 27,
@@ -2691,48 +2754,50 @@
       "spread": 7,
       "bySource": {
         "nflcom-shook": 32,
-        "cbs-prisco": 28,
-        "fox-vacchiano": 28,
-        "si-orr": 27,
-        "sportingnews-iyer": 27,
+        "cbs-prisco": 30,
+        "fox-vacchiano": 30,
+        "si-orr": 30,
+        "sportingnews-iyer": 28,
         "sharp-summerlin": 30,
-        "thescore-staff": 27,
-        "br-experts": 25,
-        "usatoday-davis": 32
+        "thescore-staff": 26,
+        "br-experts": 30,
+        "usatoday-davis": 25,
+        "nflcom-reynolds": 30
       }
     },
     {
-      "team": "Tennessee Titans",
-      "abbr": "TEN",
+      "team": "Los Angeles Chargers",
+      "abbr": "LAC",
       "conference": "AFC",
-      "division": "South",
+      "division": "West",
       "rank": 31,
-      "record": "2-11",
-      "score": -1.328,
-      "scoreRaw": -1.3346,
-      "se": 0.1165,
-      "ciLow": -1.5967,
-      "ciHigh": -1.0593,
-      "meanRank": 28.89,
-      "medianRank": 30,
-      "rankSd": 2.37,
-      "rankMin": 24,
+      "record": "2-12",
+      "score": -1.45,
+      "scoreRaw": -1.4559,
+      "se": 0.093,
+      "ciLow": -1.6604,
+      "ciHigh": -1.2396,
+      "meanRank": 29.9,
+      "medianRank": 31.0,
+      "rankSd": 2.08,
+      "rankMin": 26,
       "rankMax": 31,
-      "rankCiLow": 28,
+      "rankCiLow": 29,
       "rankCiHigh": 31,
       "pTop1": 0.0,
       "pTop5": 0.0,
-      "spread": 7,
+      "spread": 5,
       "bySource": {
-        "nflcom-shook": 24,
+        "nflcom-shook": 30,
         "cbs-prisco": 31,
         "fox-vacchiano": 31,
-        "si-orr": 28,
-        "sportingnews-iyer": 30,
-        "sharp-summerlin": 28,
+        "si-orr": 31,
+        "sportingnews-iyer": 31,
+        "sharp-summerlin": 26,
         "thescore-staff": 31,
-        "br-experts": 30,
-        "usatoday-davis": 27
+        "br-experts": 31,
+        "usatoday-davis": 26,
+        "nflcom-reynolds": 31
       }
     },
     {
@@ -2741,24 +2806,24 @@
       "conference": "AFC",
       "division": "East",
       "rank": 32,
-      "record": "1-12",
-      "score": -1.6309,
-      "scoreRaw": -1.639,
-      "se": 0.0754,
-      "ciLow": -1.8047,
-      "ciHigh": -1.4571,
-      "meanRank": 31.67,
-      "medianRank": 32,
-      "rankSd": 0.71,
-      "rankMin": 30,
+      "record": "1-13",
+      "score": -1.6596,
+      "scoreRaw": -1.6664,
+      "se": 0.0648,
+      "ciLow": -1.8062,
+      "ciHigh": -1.513,
+      "meanRank": 31.9,
+      "medianRank": 32.0,
+      "rankSd": 0.32,
+      "rankMin": 31,
       "rankMax": 32,
       "rankCiLow": 32,
       "rankCiHigh": 32,
       "pTop1": 0.0,
       "pTop5": 0.0,
-      "spread": 2,
+      "spread": 1,
       "bySource": {
-        "nflcom-shook": 30,
+        "nflcom-shook": 31,
         "cbs-prisco": 32,
         "fox-vacchiano": 32,
         "si-orr": 32,
@@ -2766,7 +2831,8 @@
         "sharp-summerlin": 32,
         "thescore-staff": 32,
         "br-experts": 32,
-        "usatoday-davis": 31
+        "usatoday-davis": 32,
+        "nflcom-reynolds": 32
       }
     }
   ],
@@ -2775,125 +2841,149 @@
       "source": "nflcom-shook",
       "values": [
         1.0,
-        0.935,
-        0.949,
-        0.937,
-        0.949,
-        0.946,
-        0.932,
+        0.928,
+        0.953,
+        0.952,
         0.938,
-        0.933
+        0.912,
+        0.929,
+        0.93,
+        0.923,
+        0.955
       ]
     },
     {
       "source": "cbs-prisco",
       "values": [
-        0.935,
+        0.928,
         1.0,
+        0.974,
+        0.96,
+        0.992,
+        0.964,
+        0.983,
         0.984,
-        0.959,
-        0.984,
-        0.966,
-        0.966,
-        0.981,
-        0.937
+        0.942,
+        0.988
       ]
     },
     {
       "source": "fox-vacchiano",
       "values": [
-        0.949,
-        0.984,
-        1.0,
         0.953,
+        0.974,
+        1.0,
+        0.946,
+        0.978,
+        0.955,
         0.976,
-        0.97,
-        0.974,
-        0.974,
-        0.934
+        0.979,
+        0.95,
+        0.981
       ]
     },
     {
       "source": "si-orr",
       "values": [
-        0.937,
-        0.959,
-        0.953,
+        0.952,
+        0.96,
+        0.946,
         1.0,
-        0.965,
-        0.967,
-        0.945,
-        0.971,
-        0.962
+        0.969,
+        0.956,
+        0.955,
+        0.968,
+        0.952,
+        0.968
       ]
     },
     {
       "source": "sportingnews-iyer",
       "values": [
-        0.949,
-        0.984,
-        0.976,
-        0.965,
+        0.938,
+        0.992,
+        0.978,
+        0.969,
         1.0,
-        0.967,
-        0.971,
-        0.988,
-        0.946
+        0.965,
+        0.984,
+        0.985,
+        0.961,
+        0.989
       ]
     },
     {
       "source": "sharp-summerlin",
       "values": [
-        0.946,
-        0.966,
-        0.97,
-        0.967,
-        0.967,
+        0.912,
+        0.964,
+        0.955,
+        0.956,
+        0.965,
         1.0,
-        0.954,
-        0.963,
+        0.96,
+        0.968,
+        0.94,
         0.957
       ]
     },
     {
       "source": "thescore-staff",
       "values": [
-        0.932,
-        0.966,
-        0.974,
-        0.945,
-        0.971,
-        0.954,
+        0.929,
+        0.983,
+        0.976,
+        0.955,
+        0.984,
+        0.96,
         1.0,
-        0.963,
-        0.941
+        0.98,
+        0.961,
+        0.985
       ]
     },
     {
       "source": "br-experts",
       "values": [
-        0.938,
-        0.981,
-        0.974,
-        0.971,
-        0.988,
-        0.963,
-        0.963,
+        0.93,
+        0.984,
+        0.979,
+        0.968,
+        0.985,
+        0.968,
+        0.98,
         1.0,
-        0.951
+        0.945,
+        0.984
       ]
     },
     {
       "source": "usatoday-davis",
       "values": [
-        0.933,
-        0.937,
-        0.934,
-        0.962,
-        0.946,
+        0.923,
+        0.942,
+        0.95,
+        0.952,
+        0.961,
+        0.94,
+        0.961,
+        0.945,
+        1.0,
+        0.966
+      ]
+    },
+    {
+      "source": "nflcom-reynolds",
+      "values": [
+        0.955,
+        0.988,
+        0.981,
+        0.968,
+        0.989,
         0.957,
-        0.941,
-        0.951,
+        0.985,
+        0.984,
+        0.966,
         1.0
       ]
     }
@@ -2901,22 +2991,22 @@
   "mostContested": [
     {
       "team": "Dallas Cowboys",
+      "spread": 9
+    },
+    {
+      "team": "Tennessee Titans",
+      "spread": 9
+    },
+    {
+      "team": "Baltimore Ravens",
       "spread": 8
     },
     {
-      "team": "Los Angeles Rams",
-      "spread": 8
-    },
-    {
-      "team": "New Orleans Saints",
+      "team": "Tampa Bay Buccaneers",
       "spread": 8
     },
     {
       "team": "Arizona Cardinals",
-      "spread": 7
-    },
-    {
-      "team": "Atlanta Falcons",
       "spread": 7
     }
   ],
@@ -2964,8 +3054,8 @@
       "Denver Broncos"
     ],
     "AFC South": [
-      "Tennessee Titans",
       "Indianapolis Colts",
+      "Tennessee Titans",
       "Houston Texans",
       "Jacksonville Jaguars"
     ]
