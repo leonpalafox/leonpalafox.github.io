@@ -233,6 +233,30 @@ omitted Tampa Bay from its list but named it in the prose.
 `run.py` prints `playoff status: N clinched, M eliminated (as of DATE)` when the
 merge runs. A week mismatch is reported and the merge is skipped.
 
+### The rest-of-season simulation (`seasonsim.py`)
+
+`playoffs.simulate` answers the counterfactual "if the season ended today".
+`seasonsim.simulate_season` plays the remaining regular-season games first and
+then plays the bracket:
+
+- remaining games (weeks N..18, unplayed rows from the nflverse feed) are
+  independent draws from the same blended-strength model plus home field
+- the simulated final records seed each conference: four division winners, then
+  three wild cards; ties broken by blended strength
+- the league's own statuses are hard constraints: a clinched division winner
+  stays its division winner however the last weeks go, and an eliminated team
+  is never seeded
+
+The bundle field `seasonSim` carries, per team, `pPlayoffs`, `pDivision`,
+`pBye`, `pDivisional`, `pConference`, `pSuperBowl`, `pChampion`, a seed
+distribution and the most likely matchups per round. The post's "If the season
+plays out" section renders it.
+
+Caveats, stated on the page: the NFL's head-to-head tiebreaker chain is not
+modelled (record, then blended strength) and strengths are held at the week's
+values (no injuries, no rest). `--season-sims` sets the run count (default
+20,000).
+
 ## Adding or changing sources
 
 `SOURCES.md` is the operating manual: the full inventory, per-source structure

@@ -16,15 +16,16 @@ This is the same poll of polls as previous weeks: the week's rankings standardis
   <details>
     <summary>
       <span class="toc-kicker">Contents</span>
-      <span class="toc-count">6 sections</span>
+      <span class="toc-count">7 sections</span>
     </summary>
     <ol>
       <li><a href="#consensus"><span class="toc-n">01</span><span class="toc-t">The consensus</span><span class="toc-d">All 32 teams, filterable by conference</span></a></li>
-      <li><a href="#movers"><span class="toc-n">02</span><span class="toc-t">Who went up and down</span><span class="toc-d">Changes since Week 12</span></a></li>
+      <li><a href="#movers"><span class="toc-n">02</span><span class="toc-t">Who went up and down</span><span class="toc-d">Changes since Week 15</span></a></li>
       <li><a href="#h2h"><span class="toc-n">03</span><span class="toc-t">This week's matchups, priced</span><span class="toc-d">All 16 games, plus any matchup you build</span></a></li>
-      <li><a href="#superbowl"><span class="toc-n">04</span><span class="toc-t">Path to the Super Bowl</span><span class="toc-d">50,000 brackets, seeded on both signals</span></a></li>
-      <li><a href="#panel"><span class="toc-n">05</span><span class="toc-t">The panel</span><span class="toc-d">Nine outlets and how they agree</span></a></li>
-      <li><a href="#sources"><span class="toc-n">06</span><span class="toc-t">Sources and method</span><span class="toc-d">Where every number comes from</span></a></li>
+      <li><a href="#superbowl"><span class="toc-n">04</span><span class="toc-t">Path to the Super Bowl</span><span class="toc-d">50,000 brackets on today&#39;s seedings</span></a></li>
+      <li><a href="#season"><span class="toc-n">05</span><span class="toc-t">If the season plays out</span><span class="toc-d">18 contenders, 48 games, 20,000 seasons</span></a></li>
+      <li><a href="#panel"><span class="toc-n">06</span><span class="toc-t">The panel</span><span class="toc-d">Ten outlets and how they agree</span></a></li>
+      <li><a href="#sources"><span class="toc-n">07</span><span class="toc-t">Sources and method</span><span class="toc-d">Where every number comes from</span></a></li>
     </ol>
   </details>
 </nav>
@@ -877,13 +878,11 @@ Twenty-seven of 32 teams moved, and **agreement is the highest of the season**: 
 
 **The new Playoffs column is the league's own status, not the model's.** Four teams have clinched a berth, all as division winners: San Francisco (NFC West), Carolina (NFC South), Buffalo (AFC East) and Jacksonville (AFC South). Fourteen are eliminated: Miami, the Chargers, Tennessee, Philadelphia, New Orleans, Arizona, Indianapolis, Atlanta, Baltimore, Dallas, the Jets, Las Vegas, Houston and Tampa Bay. The other fourteen are still in contention, with three weeks to play.
 
-## The panel
-
 <a id="movers"></a>
 
 <div id="mv-root" class="mv-root">
   <div class="mv-head">
-    <div class="mv-kicker" id="mv-kicker">Week 12 → Week 15</div>
+    <div class="mv-kicker" id="mv-kicker">Week 15 → Week 16</div>
     <h3 class="mv-title" id="mv-title">Movement</h3>
     <p class="mv-summary" id="mv-summary"></p>
   </div>
@@ -1762,7 +1761,162 @@ Sixteen games in Week 16: every team plays, with a Christmas triple-header on Fr
     }).join(', ') + '.';
 })();
 </script>
+<a id="season"></a>
+
+## If the season plays out
+
+The bracket above answers a narrower question: who wins if the season ended today. Three weeks and 48 games are still to be played, and the field is not settled. Four teams have clinched a berth — San Francisco, Carolina, Buffalo and Jacksonville — and fourteen are eliminated. The other fourteen are playing for the ten spots that remain.
+
+This simulation plays out all 48 remaining games with the same blended-strength model, seeds each conference from the simulated final records, and then plays the bracket, 20,000 times. Two league facts are hard constraints: a clinched division winner stays its division winner however the last weeks go, and an eliminated team cannot be seeded. Tiebreakers are approximated by blended strength rather than the NFL's head-to-head chain.
+
+<div id="ss-root" class="ss-root">
+  <div class="ss-kicker" id="ss-kicker">Weeks 16–18, then the bracket</div>
+  <p class="ss-lede" id="ss-lede"></p>
+
+  <h3 class="ss-sub">Playoff odds — all 18 teams still in contention</h3>
+  <div class="ss-table-wrap">
+    <table class="ss-table">
+      <thead>
+        <tr>
+          <th class="ss-th-team">Team</th>
+          <th class="ss-th-num">Rec</th>
+          <th class="ss-th-num" title="Probability of making the 14-team field">Playoffs</th>
+          <th class="ss-th-num" title="Probability of winning the division">Division</th>
+          <th class="ss-th-num" title="Probability of the No. 1 seed and a first-round bye">Bye</th>
+          <th class="ss-th-num" title="Probability of reaching the Super Bowl">Reach SB</th>
+          <th class="ss-th-num" title="Probability of winning the Super Bowl">Win SB</th>
+        </tr>
+      </thead>
+      <tbody id="ss-body"></tbody>
+    </table>
+  </div>
+
+  <div class="ss-cols">
+    <div class="ss-col">
+      <h3 class="ss-sub">Most likely wild-card games</h3>
+      <ul class="ss-list" id="ss-wc"></ul>
+    </div>
+    <div class="ss-col">
+      <h3 class="ss-sub">Most likely conference championships</h3>
+      <ul class="ss-list" id="ss-conf"></ul>
+    </div>
+    <div class="ss-col">
+      <h3 class="ss-sub">Most likely Super Bowls</h3>
+      <ul class="ss-list" id="ss-sb"></ul>
+    </div>
+  </div>
+
+  <p class="ss-foot" id="ss-foot"></p>
+</div>
+
+<style>
+  .ss-root {
+    --ink: #0a0a0a; --muted: #6b6b6b; --hair: #e0dcd4; --paper: #fbfaf7;
+    --wash: rgba(255, 255, 255, 0.55); --up: #1f6f43;
+    background: var(--paper); color: var(--ink);
+    border: 1px solid var(--hair); border-radius: 2px;
+    padding: 28px 24px 22px; margin: 32px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+  }
+  .ss-root *, .ss-root *::before, .ss-root *::after { box-sizing: border-box; }
+  .ss-root img { border: 0; margin: 0; max-width: none; }
+  .ss-kicker { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .ss-lede { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+  .ss-lede strong { color: var(--ink); font-weight: 600; }
+  .ss-sub { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 26px 0 8px; font-weight: 600; }
+  .ss-table-wrap { width: 100%; overflow-x: auto; }
+  .ss-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
+  .ss-table thead th {
+    text-align: right; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--ink); white-space: nowrap;
+  }
+  .ss-th-team { text-align: left !important; }
+  .ss-table tbody tr { border-bottom: 1px solid var(--hair); }
+  .ss-table th, .ss-table td { padding: 7px 5px; vertical-align: middle; }
+  .ss-td-team { white-space: nowrap; }
+  .ss-team-cell { display: flex; align-items: center; gap: 8px; }
+  .ss-team-name { font-weight: 600; }
+  .ss-tag { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--up); margin-left: 6px; font-weight: 600; }
+  .ss-td-num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; }
+  .ss-strong { font-weight: 600; }
+  .ss-mark { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; flex: none; }
+  .ss-mark img { width: 20px; height: 20px; object-fit: contain; display: block; }
+  .ss-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 22px; }
+  .ss-list { list-style: none; margin: 0; padding: 0; }
+  .ss-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--hair); font-size: 12.5px; }
+  .ss-list li:last-child { border-bottom: 0; }
+  .ss-mt { display: flex; align-items: center; gap: 5px; }
+  .ss-vs { color: var(--muted); font-size: 10px; letter-spacing: 0.08em; padding: 0 2px; }
+  .ss-mt-pct { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 12px; }
+  .ss-foot { font-size: 11.5px; line-height: 1.55; color: var(--muted); margin: 18px 0 0; max-width: 72ch; }
+</style>
+
+<script>
+(function () {
+  var data = (window.__POP_DATA__ && window.__POP_DATA__.seasonSim) || null;
+  var root = document.getElementById('ss-root');
+  if (!root) { return; }
+  if (!data) {
+    document.getElementById('ss-lede').textContent = 'The rest-of-season simulation is unavailable in this edition.';
+    return;
+  }
+
+  var logoUrl = function (abbr) { return '/images/nfl/' + abbr.toLowerCase() + '.svg'; };
+  var logoTag = function (abbr) {
+    return '<span class="ss-mark"><img src="' + logoUrl(abbr) + '" alt="" aria-hidden="true"' +
+      ' loading="lazy" decoding="async" onerror="this.style.display=\'none\'"></span>';
+  };
+  var pct = function (x, digits) { return (x * 100).toFixed(digits === undefined ? 1 : digits) + '%'; };
+
+  var alive = data.teams.filter(function (t) { return t.pPlayoffs > 0; });
+
+  document.getElementById('ss-lede').innerHTML =
+    '<strong>' + data.nSims.toLocaleString() + ' simulated seasons.</strong> All ' + data.gamesSimulated +
+    ' remaining games (weeks ' + data.weeks[0] + '\u2013' + data.weeks[data.weeks.length - 1] + ') are played out, ' +
+    'the bracket is seeded from the simulated final records, then played. Clinched division winners are locked in; ' +
+    'eliminated teams are not eligible. Every team below can still make the field.';
+
+  document.getElementById('ss-body').innerHTML = alive.map(function (t) {
+    return '<tr>' +
+      '<td class="ss-td-team"><div class="ss-team-cell">' + logoTag(t.abbr) +
+        '<span class="ss-team-name">' + t.team +
+          (t.status === 'clinched' ? '<span class="ss-tag">clinched</span>' : '') +
+        '</span></div></td>' +
+      '<td class="ss-td-num">' + t.record + '</td>' +
+      '<td class="ss-td-num ss-strong">' + pct(t.pPlayoffs) + '</td>' +
+      '<td class="ss-td-num">' + pct(t.pDivision) + '</td>' +
+      '<td class="ss-td-num">' + pct(t.pBye) + '</td>' +
+      '<td class="ss-td-num">' + pct(t.pSuperBowl) + '</td>' +
+      '<td class="ss-td-num">' + pct(t.pChampion) + '</td>' +
+      '</tr>';
+  }).join('');
+
+  function matchupList(id, items) {
+    document.getElementById(id).innerHTML = items.map(function (m) {
+      return '<li><span class="ss-mt">' + logoTag(m.a) + '<span>' + m.a + '</span>' +
+        '<span class="ss-vs">vs</span>' + logoTag(m.b) + '<span>' + m.b + '</span></span>' +
+        '<span class="ss-mt-pct">' + pct(m.probability) + '</span></li>';
+    }).join('');
+  }
+  matchupList('ss-wc', data.matchups.wildCard);
+  matchupList('ss-conf', data.matchups.conference);
+  matchupList('ss-sb', data.matchups.superBowl);
+
+  document.getElementById('ss-foot').innerHTML =
+    'Method: each remaining game is an independent draw from the same blended strength (and home-field term) ' +
+    'that prices the bracket above; the final records are then reseeded by record and the bracket is played. ' +
+    'Ties in the standings are broken by blended strength \u2014 the NFL\u2019s head-to-head chain is not modelled. ' +
+    'The four clinched division winners are held as division winners however the last weeks go, and the fourteen ' +
+    'eliminated teams are ineligible. Strengths are held at this week\u2019s values; no injuries or rest. ' +
+    'Seeded simulation (' + data.seed + '), so the numbers are reproducible.';
+})();
+</script>
+
+
 <a id="panel"></a>
+
+## The panel
 
 10 outlets this week. Mean distance from the consensus order, in rank positions:
 

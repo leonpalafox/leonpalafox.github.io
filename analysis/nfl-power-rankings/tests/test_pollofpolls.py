@@ -865,5 +865,70 @@ class TestPlayoffStatus(unittest.TestCase):
         self.assertIn('colspan="10"', text)
 
 
+class TestSeasonSim(unittest.TestCase):
+    """Rest-of-season simulation honours the league's clinched/eliminated statuses."""
+
+    @staticmethod
+    def _toy_rows():
+        rows = []
+        for conf, prefix in (("AFC", "A"), ("NFC", "N")):
+            for div, d in (("East", "E"), ("West", "W")):
+                for i in range(4):
+                    abbr = f"{prefix}{d}{i}"
+                    rows.append({
+                        "team": f"{abbr} Team", "abbr": abbr,
+                        "conference": conf, "division": div,
+                        "record": f"{8 - i}-{6 + i}",
+                        "score": 1.0 - 0.1 * i,
+                    })
+        return rows
+
+    def _sim(self, **kw):
+        from pollofpolls import seasonsim
+
+        opts = dict(n_sims=60, seed=7, weight=0.5, sigma=13.16)
+        opts.update(kw)
+        return seasonsim.simulate_season(self._toy_rows(), opts.pop("games", []), **opts)
+
+    def test_clinched_division_winner_is_locked_in(self):
+        # AE3 is the worst team in its division (5-9); clinched, it must still win it.
+        out = self._sim(clinched_divisions={"AE3": "East"})
+        ae3 = next(t for t in out["teams"] if t["abbr"] == "AE3")
+        self.assertEqual(ae3["pDivision"], 1.0)
+        self.assertEqual(ae3["pPlayoffs"], 1.0)
+
+    def test_eliminated_team_is_never_seeded(self):
+        # AE0 has the best record in the toy league but is eliminated.
+        out = self._sim(eliminated=["AE0"])
+        ae0 = next(t for t in out["teams"] if t["abbr"] == "AE0")
+        self.assertEqual(ae0["pPlayoffs"], 0.0)
+        self.assertEqual(ae0["pChampion"], 0.0)
+
+    def test_probabilities_partition(self):
+        out = self._sim(eliminated=["AE0"])
+        # 14 playoff spots, two conferences of seven; one champion; eight divisions.
+        self.assertAlmostEqual(sum(t["pPlayoffs"] for t in out["teams"]), 14.0, places=3)
+        self.assertAlmostEqual(sum(t["pChampion"] for t in out["teams"]), 1.0, places=3)
+        self.assertAlmostEqual(sum(t["pDivision"] for t in out["teams"]), 8.0, places=3)
+
+    def test_remaining_games_are_played(self):
+        games = [
+            {"week": 2, "home": "AE1", "away": "AE0"},
+            {"week": 2, "home": "AE2", "away": "NE0"},
+            {"week": 3, "home": "AE0", "away": "AE3"},
+        ]
+        out = self._sim(games=games)
+        self.assertEqual(out["gamesSimulated"], 3)
+        self.assertEqual(out["weeks"], [2, 3])
+        # records are the ones entering the week; the sim cannot finish below them
+        ae0 = next(t for t in out["teams"] if t["abbr"] == "AE0")
+        self.assertEqual(ae0["record"], "8-6")
+
+    def test_same_seed_same_answer(self):
+        a = self._sim(seed=11)
+        b = self._sim(seed=11)
+        self.assertEqual(a["teams"], b["teams"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

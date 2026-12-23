@@ -31,7 +31,7 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from pollofpolls import fetch, games, headtohead, playoffs, report, sources, stats, teams, validate, weighted  # noqa: E402
+from pollofpolls import fetch, games, headtohead, playoffs, report, seasonsim, sources, stats, teams, validate, weighted  # noqa: E402
 
 METHOD_NOTE = (
     "Each source's 1-32 ballot is standardised to rank-standard-deviation units, "
@@ -232,6 +232,8 @@ def main(argv: list[str] | None = None) -> int:
         help="prior week's site bundle, for rank movement (default: bundled week-N-1, if present)",
     )
     parser.add_argument("--bootstrap", type=int, default=4000, help="bootstrap resamples (default 4000)")
+    parser.add_argument("--season-sims", type=int, default=seasonsim.DEFAULT_SEASON_SIMS,
+                        help="rest-of-season simulation runs (default 20000)")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
 
@@ -243,6 +245,17 @@ def main(argv: list[str] | None = None) -> int:
     if not week or not season:
         print("error: week/season must be set in sources.json or passed explicitly", file=sys.stderr)
         return 2
+
+    # Official playoff status (clinched divisions, eliminations) for this week.
+    # Hand-maintained in playoff-status.json and guarded by season+week; loaded
+    # once and used twice: the rest-of-season simulation honours it, and the
+    # site bundle carries it to the Playoffs column.
+    status = None
+    status_path = HERE / "playoff-status.json"
+    if status_path.exists():
+        candidate_status = json.loads(status_path.read_text(encoding="utf-8"))
+        if candidate_status.get("season") == season and candidate_status.get("week") == week:
+            status = candidate_status
 
     cache_dir = HERE / "cache" / f"{season}-wk{week:02d}"
     out_dir = HERE / "out"
@@ -540,6 +553,47 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print("playoff simulation skipped (no records)", file=sys.stderr)
 
+    # --- the rest of the season: remaining games, then the bracket ----------
+    # The bracket above is the "if the season ended today" counterfactual. This
+    # one plays out the remaining regular-season games and reseeds from the
+    # simulated final records, honouring the league's statuses: clinched
+    # division winners are locked in, eliminated teams cannot be seeded.
+    season_sim = None
+    if playoff_rows and slate_csv:
+        remaining: list[dict] = []
+        for future_week in range(week, 19):  # this week is still unplayed too
+            for game in games.parse_nflverse_games(slate_csv, season=season, week=future_week):
+                if game.played:
+                    continue
+                remaining.append({
+                    "week": future_week,
+                    "home": teams.TEAMS[game.home][0],
+                    "away": teams.TEAMS[game.away][0],
+                })
+        if remaining:
+            season_sim = seasonsim.simulate_season(
+                playoff_rows,
+                remaining,
+                clinched_divisions=(status or {}).get("clinched", {}),
+                eliminated=(status or {}).get("eliminated", []),
+                n_sims=args.season_sims,
+                seed=season * 10000 + week + 100,
+                weight=playoff_sim["weight"] if playoff_sim else 1.0,
+                sigma=headtohead.DEFAULT_MODEL.sigma,
+                record_model=blended["recordModel"] if blended else None,
+            )
+            if verbose:
+                print(f"\nrest of the season ({season_sim['gamesSimulated']} games, weeks "
+                      f"{season_sim['weeks'][0]}-{season_sim['weeks'][-1]}, "
+                      f"{season_sim['nSims']:,} sims):")
+                for entry in season_sim["teams"][:8]:
+                    print(f"  {entry['abbr']:4} playoffs {entry['pPlayoffs']*100:5.1f}%  "
+                          f"division {entry['pDivision']*100:5.1f}%  "
+                          f"reach SB {entry['pSuperBowl']*100:5.1f}%  "
+                          f"win SB {entry['pChampion']*100:5.1f}%")
+    else:
+        print("rest-of-season simulation skipped (no records or schedule)", file=sys.stderr)
+
     site_bundle = report.build_site_bundle(
         week=week,
         season=season,
@@ -558,35 +612,33 @@ def main(argv: list[str] | None = None) -> int:
         playoffs=playoff_sim,
         weighted=blended,
     )
+    if season_sim is not None:
+        site_bundle["seasonSim"] = season_sim
+
     # --- playoff status: clinched / eliminated ------------------------------
     # Not a model output. These are official league declarations, so they come
     # from a small hand-maintained file (playoff-status.json) and are merged in
     # here rather than derived. The season/week guard means a stale file cannot
     # label a later week's table.
-    status_path = HERE / "playoff-status.json"
-    if status_path.exists():
-        status = json.loads(status_path.read_text(encoding="utf-8"))
-        if status.get("season") == season and status.get("week") == week:
-            clinched = status.get("clinched", {})
-            out = set(status.get("eliminated", []))
-            for team in site_bundle["teams"]:
-                abbr = team["abbr"]
-                if abbr in clinched:
-                    team["playoffStatus"] = "clinched"
-                    team["clinchedDivision"] = clinched[abbr]
-                elif abbr in out:
-                    team["playoffStatus"] = "eliminated"
-            site_bundle["playoffStatus"] = {
-                "asOf": status.get("asOf"),
-                "source": status.get("source"),
-                "clinched": clinched,
-                "eliminated": sorted(out),
-            }
-            if verbose:
-                print(f"\nplayoff status: {len(clinched)} clinched, {len(out)} eliminated "
-                      f"(as of {status.get('asOf')})")
-        else:
-            print("playoff-status.json is for a different week; ignored", file=sys.stderr)
+    if status is not None:
+        clinched = status.get("clinched", {})
+        out = set(status.get("eliminated", []))
+        for team in site_bundle["teams"]:
+            abbr = team["abbr"]
+            if abbr in clinched:
+                team["playoffStatus"] = "clinched"
+                team["clinchedDivision"] = clinched[abbr]
+            elif abbr in out:
+                team["playoffStatus"] = "eliminated"
+        site_bundle["playoffStatus"] = {
+            "asOf": status.get("asOf"),
+            "source": status.get("source"),
+            "clinched": clinched,
+            "eliminated": sorted(out),
+        }
+        if verbose:
+            print(f"\nplayoff status: {len(clinched)} clinched, {len(out)} eliminated "
+                  f"(as of {status.get('asOf')})")
 
     report.write_json(out_dir / "site-data.json", site_bundle)
 
