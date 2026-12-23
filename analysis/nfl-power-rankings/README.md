@@ -209,6 +209,30 @@ Display choices that follow from the rule:
 Ties inside a division or conference are broken by consensus rank alone. Real
 tiebreakers (head-to-head, division record, common games) are not modelled.
 
+### Clinched and eliminated (the Playoffs column)
+
+The `Playoffs` column in the main consensus table is the league's own declaration,
+not a model output. It is read from `playoff-status.json` (hand-maintained;
+guarded by `season` and `week` so a stale file cannot label a later week) and
+merged into each team as `playoffStatus: "clinched" | "eliminated"`, plus
+`clinchedDivision` for the clinched. Teams without a status are still in
+contention.
+
+Two league sources are needed because they answer different halves of the
+question:
+
+- the weekly **playoff scenarios** page on `media.nfl.com` lists the `CLINCHED`
+  teams (`https://media.nfl.com/football-information/2026/playoff-scenarios/week-16-playoff-scenarios`)
+- the NFL's **elimination roundup** on `nfl.com/news` names the teams knocked out
+
+Check that the two agree with arithmetic: after Week 15 of 2026 they did — 4
+clinched, 14 eliminated, 18 in contention for 14 spots, 32 teams in total. The
+elimination list is the easier one to under-count: Sporting News's tracker
+omitted Tampa Bay from its list but named it in the prose.
+
+`run.py` prints `playoff status: N clinched, M eliminated (as of DATE)` when the
+merge runs. A week mismatch is reported and the merge is skipped.
+
 ## Adding or changing sources
 
 `SOURCES.md` is the operating manual: the full inventory, per-source structure

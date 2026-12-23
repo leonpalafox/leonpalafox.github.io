@@ -1,7 +1,7 @@
 {
   "week": 16,
   "season": 2026,
-  "generated": "2026-12-23T22:04:19+00:00",
+  "generated": "2026-12-23T22:16:19+00:00",
   "sources": [
     {
       "id": "nflcom-shook",
@@ -12,7 +12,7 @@
       "extract": "nflcom_rank_marker",
       "prior_weight": 1.0,
       "tier": "League site column.",
-      "provenance": "network",
+      "provenance": "cache",
       "content_sha256": "24ff10a4017e25b3"
     },
     {
@@ -24,8 +24,8 @@
       "extract": "cbs_table",
       "prior_weight": 1.0,
       "tier": "Analyst column; the hub is the usual route and served week 16 in place this time.",
-      "provenance": "network",
-      "content_sha256": "dad08afd5fd11a04"
+      "provenance": "cache",
+      "content_sha256": "3f72ec3dba0e6fca"
     },
     {
       "id": "fox-vacchiano",
@@ -36,7 +36,7 @@
       "extract": "si_numbered",
       "prior_weight": 0.9,
       "tier": "Analyst column; 'N. Team Name' inside h2 anchors.",
-      "provenance": "network",
+      "provenance": "cache",
       "content_sha256": "1007ff2faa0a9035"
     },
     {
@@ -48,7 +48,7 @@
       "extract": "si_numbered",
       "prior_weight": 0.9,
       "tier": "Analyst column, found via si.com's q4 article sitemap.",
-      "provenance": "network",
+      "provenance": "cache",
       "content_sha256": "695218192ec63a4b"
     },
     {
@@ -60,8 +60,8 @@
       "extract": "sportingnews_numbered",
       "prior_weight": 0.85,
       "tier": "Analyst column; the hash is not derivable. Yahoo also syndicates this column.",
-      "provenance": "network",
-      "content_sha256": "1dff66f604dee18d"
+      "provenance": "cache",
+      "content_sha256": "46eb3ec7a12ca94b"
     },
     {
       "id": "sharp-summerlin",
@@ -72,7 +72,7 @@
       "extract": "sharp_embedded_table",
       "prior_weight": 0.75,
       "tier": "Fixed hub page updated in place; embeds a JSON rank table.",
-      "provenance": "network",
+      "provenance": "cache",
       "content_sha256": "9d635eccffb978fe"
     },
     {
@@ -84,7 +84,7 @@
       "extract": "thescore_numbered",
       "prior_weight": 0.8,
       "tier": "Editorial panel; 'N. Team (record)' plus 'Previous rank' blocks.",
-      "provenance": "network",
+      "provenance": "cache",
       "content_sha256": "cb725f3429f561f2"
     },
     {
@@ -96,7 +96,7 @@
       "extract": "si_numbered",
       "prior_weight": 0.8,
       "tier": "Staff panel; numbered slide headings.",
-      "provenance": "network",
+      "provenance": "cache",
       "content_sha256": "bc98fa9db5aec8d2"
     },
     {
@@ -108,8 +108,8 @@
       "extract": "usatoday_numbered",
       "prior_weight": 0.9,
       "tier": "Nate Davis's national column, read from an independent TownNews reprint (galvnews.com). usatoday.com and every Gannett domain return HTTP 402 to all user agents; the Buffalo News reprint carried no ranking text. Reprints have no publication metadata, so the freshness gate logs this as unverified.",
-      "provenance": "network",
-      "content_sha256": "9cf1796afe1ceab5"
+      "provenance": "cache",
+      "content_sha256": "ac4236e10e85d29f"
     },
     {
       "id": "nflcom-reynolds",
@@ -120,7 +120,7 @@
       "extract": "nflcom_reynolds",
       "prior_weight": 0.85,
       "tier": "UK desk column. Only the year-suffixed slug works. Published this week after a one-off return in week 11 and long absences before that.",
-      "provenance": "network",
+      "provenance": "cache",
       "content_sha256": "7e7e3635a89a1a2f"
     }
   ],

@@ -809,5 +809,61 @@ class TestBareRankFallback(unittest.TestCase):
         self.assertEqual(found[list(teams.TEAMS)[3]], 4)
 
 
+class TestPlayoffStatus(unittest.TestCase):
+    """The Playoffs column: league declarations merged into the bundle.
+
+    Clinched berths and eliminations are official NFL statuses, not model output,
+    so the pipeline reads them from playoff-status.json rather than deriving
+    them. These checks guard the merge: the three groups must partition the
+    32 teams, and the post must still carry the column that shows them.
+    """
+
+    ANALYSIS = pathlib.Path(__file__).resolve().parents[1]
+    REPO = ANALYSIS.parents[1]
+
+    def _newest_status_bundle(self):
+        data_dir = self.REPO / "src" / "data"
+        bundles = []
+        for path in sorted(data_dir.glob("nfl-power-rankings-20*-wk*.json")):
+            try:
+                bundle = json.loads(path.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            if "playoffStatus" in bundle:
+                bundles.append(bundle)
+        if not bundles:
+            self.skipTest("no bundle with a playoffStatus block yet")
+        return max(bundles, key=lambda b: b["week"])
+
+    def test_status_partitions_the_league(self):
+        bundle = self._newest_status_bundle()
+        teams_by_abbr = {t["abbr"]: t for t in bundle["teams"]}
+        self.assertEqual(len(teams_by_abbr), 32)
+
+        clinched = {a for a, t in teams_by_abbr.items() if t.get("playoffStatus") == "clinched"}
+        eliminated = {a for a, t in teams_by_abbr.items() if t.get("playoffStatus") == "eliminated"}
+
+        self.assertFalse(clinched & eliminated, "a team cannot be both clinched and eliminated")
+        self.assertEqual(clinched, set(bundle["playoffStatus"]["clinched"]))
+        self.assertEqual(eliminated, set(bundle["playoffStatus"]["eliminated"]))
+        for abbr in clinched:
+            self.assertTrue(teams_by_abbr[abbr].get("clinchedDivision"), f"{abbr} needs its division")
+        self.assertLess(len(clinched) + len(eliminated), 32, "someone is still in contention")
+        for abbr, team in teams_by_abbr.items():
+            self.assertIn(team.get("playoffStatus"), (None, "clinched", "eliminated"))
+
+    def test_post_carries_the_playoffs_column(self):
+        bundle = self._newest_status_bundle()
+        post = self.REPO / "src" / "content" / "blog" / f"nfl-power-rankings-week-{bundle['week']}.md"
+        if not post.exists():
+            self.skipTest(f"no post for week {bundle['week']}")
+        text = post.read_text(encoding="utf-8")
+        self.assertIn('class="pop-th-status"', text)
+        self.assertIn("pop-td-status", text)
+        self.assertIn("statusTag(t)", text)
+        self.assertIn("colSpan = 10", text)
+        self.assertIn('colspan="10"', text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

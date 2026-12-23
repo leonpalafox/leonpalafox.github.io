@@ -123,6 +123,7 @@ Here is where the panel landed after Week 15.
         <tr>
           <th class="pop-th-rank">#</th>
           <th class="pop-th-team">Team</th>
+          <th class="pop-th-status" title="Playoff status: clinched berth, or eliminated">Playoffs</th>
           <th class="pop-th-num">Score</th>
           <th class="pop-th-num pop-hide-sm">95% CI</th>
           <th class="pop-th-num pop-hide-sm">Mean</th>
@@ -138,6 +139,8 @@ Here is where the panel landed after Week 15.
     <span class="pop-legend-item"><span class="pop-swatch pop-swatch-band"></span> interquartile spread of the panel</span>
     <span class="pop-legend-item"><span class="pop-swatch pop-swatch-dot"></span> one outlet's rank</span>
     <span class="pop-legend-item">Scale: 1 → 32, left to right</span>
+    <span class="pop-legend-item"><span class="pop-status is-in">Clinched</span> berth secured</span>
+    <span class="pop-legend-item"><span class="pop-status is-out">Eliminated</span> mathematically out</span>
   </div>
 
   <div class="pop-sources">
@@ -146,7 +149,7 @@ Here is where the panel landed after Week 15.
   </div>
 
   <div class="pop-footnote">
-    Scores are pooled and shrunk toward the panel mean (empirical Bayes). Rank intervals and P(No. 1) come from 4,000 bootstrap resamples over the nine sources. Club marks are the official team logos, used here for identification only. Full derivation, code, and the weekly replication checklist are documented at the end of this post.
+    Scores are pooled and shrunk toward the panel mean (empirical Bayes). Rank intervals and P(No. 1) come from 4,000 bootstrap resamples over the ten sources. The Playoffs column is the league's own status as of 23 December — a clinched berth or mathematical elimination — not a model output; it is merged from the NFL's Week 16 playoff scenarios. Club marks are the official team logos, used here for identification only. Full derivation, code, and the weekly replication checklist are documented at the end of this post.
   </div>
 </div>
 
@@ -253,6 +256,14 @@ Here is where the panel landed after Week 15.
   .pop-th-rank { width: 34px; }
   .pop-th-num { text-align: right !important; }
   .pop-th-spread { width: 42%; min-width: 200px; }
+  .pop-th-status { width: 84px; }
+  .pop-td-status { white-space: nowrap; }
+  .pop-status {
+    display: inline-block; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 600; padding: 2px 6px; border-radius: 2px; border: 1px solid transparent;
+  }
+  .pop-status.is-in { color: #1f6f43; background: rgba(31, 111, 67, 0.10); border-color: rgba(31, 111, 67, 0.30); }
+  .pop-status.is-out { color: #9a958d; background: rgba(154, 149, 141, 0.10); border-color: rgba(154, 149, 141, 0.24); }
   .pop-playoff-only, .pop-td-field { display: none; }
   .pop-table.is-playoff .pop-playoff-only,
   .pop-table.is-playoff .pop-td-field { display: table-cell; }
@@ -445,6 +456,20 @@ Here is where the panel landed after Week 15.
     document.getElementById('pop-tie-note').textContent = note;
   }
 
+  // Playoff status comes from the bundle, merged from the NFL's own clinching
+  // and elimination declarations. It is not a model output, so an absent field
+  // means "still in contention", not an error.
+  function statusTag(t) {
+    if (t.playoffStatus === 'clinched') {
+      return '<span class="pop-status is-in" title="Clinched a playoff berth' +
+        (t.clinchedDivision ? ' — ' + t.clinchedDivision : '') + '">Clinched</span>';
+    }
+    if (t.playoffStatus === 'eliminated') {
+      return '<span class="pop-status is-out" title="Eliminated from playoff contention">Eliminated</span>';
+    }
+    return '';
+  }
+
   function renderRows() {
     var body = document.getElementById('pop-body');
     var html = '';
@@ -477,6 +502,7 @@ Here is where the panel landed after Week 15.
               (t.record ? '<span class="pop-record">' + t.record + '</span>' : '') + '</span>' +
               '<span class="pop-div">' + t.conference + ' ' + t.division + '</span></div>' +
             '</div></td>' +
+          '<td class="pop-td-status">' + statusTag(t) + '</td>' +
           '<td class="pop-td-num">' + (t.score > 0 ? '+' : '') + t.score.toFixed(3) + '</td>' +
           '<td class="pop-td-num pop-ci pop-hide-sm">' + t.ciLow.toFixed(2) + ' … ' + t.ciHigh.toFixed(2) + '</td>' +
           '<td class="pop-td-num pop-hide-sm">' + t.meanRank.toFixed(2) + '</td>' +
@@ -670,7 +696,7 @@ Here is where the panel landed after Week 15.
         var head = document.createElement('tr');
         head.className = 'pop-group-head';
         var cell = document.createElement('td');
-        cell.colSpan = 9;
+        cell.colSpan = 10;
         cell.textContent = groups[gi].label;
         head.appendChild(cell);
         body.appendChild(head);
@@ -791,7 +817,7 @@ Here is where the panel landed after Week 15.
     }
     var tr = document.createElement('tr');
     tr.className = 'pop-ballots';
-    tr.innerHTML = '<td colspan="9"><div class="pop-ballots-inner">' +
+    tr.innerHTML = '<td colspan="10"><div class="pop-ballots-inner">' +
       '<div class="pop-ballot-head">' + logoTag(team.abbr, 'sm') +
         '<span>' + team.team + ' — every ballot</span></div>' + cells + '</div></td>';
     row.parentNode.insertBefore(tr, row.nextSibling);
@@ -848,6 +874,8 @@ Buffalo climbs to second and Chicago slips to third after the Bills won their me
 **Cleveland is the week's biggest fall, down five to 16th**, after losing to the Giants. Carolina, Atlanta and Tennessee are the biggest climbers at four apiece — the Panthers on the back of that 45–20 win over Cincinnati.
 
 Twenty-seven of 32 teams moved, and **agreement is the highest of the season**: ρ = 0.962, with every outlet except NFL.com within 1.75 positions of the consensus.
+
+**The new Playoffs column is the league's own status, not the model's.** Four teams have clinched a berth, all as division winners: San Francisco (NFC West), Carolina (NFC South), Buffalo (AFC East) and Jacksonville (AFC South). Fourteen are eliminated: Miami, the Chargers, Tennessee, Philadelphia, New Orleans, Arizona, Indianapolis, Atlanta, Baltimore, Dallas, the Jets, Las Vegas, Houston and Tampa Bay. The other fourteen are still in contention, with three weeks to play.
 
 ## The panel
 
@@ -1765,6 +1793,13 @@ Records are the standings each team carried into the week, computed from the
 same results feed. The matchups are priced from the consensus score, and the
 Super Bowl bracket is seeded and priced on a blend of the rankings and those
 records. Both derivations are in [METHODOLOGY.md](https://github.com/leonpalafox/leonpalafox.github.io/blob/master/analysis/nfl-power-rankings/METHODOLOGY.md).
+
+Playoff status in the main table is the league's own declaration rather than a
+computation. The clinched berths and eliminations come from the NFL's
+[Week 16 playoff scenarios](https://media.nfl.com/football-information/2026/playoff-scenarios/week-16-playoff-scenarios)
+and its [elimination roundup](https://www.nfl.com/news/eighteen-nfl-teams-remain-in-playoff-race-with-three-weeks-remaining-in-regular-season)
+— 18 teams in contention for 14 spots as of 23 December — and are merged into
+the data file from `playoff-status.json` in the analysis directory.
 
 The code and replication instructions are public:
 

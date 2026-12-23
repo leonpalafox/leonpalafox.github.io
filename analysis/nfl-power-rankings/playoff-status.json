@@ -1,0 +1,15 @@
+{
+  "season": 2026,
+  "week": 16,
+  "asOf": "2026-12-23",
+  "source": "https://media.nfl.com/football-information/2026/playoff-scenarios/week-16-playoff-scenarios",
+  "source_crosscheck": "https://www.nfl.com/news/eighteen-nfl-teams-remain-in-playoff-race-with-three-weeks-remaining-in-regular-season",
+  "note": "Official league declarations, not model output. Clinched = guaranteed a playoff berth (all four clinched as division winners). Eliminated = mathematically out. 18 teams remain in contention for 14 spots.",
+  "clinched": {
+    "SF": "NFC West",
+    "CAR": "NFC South",
+    "BUF": "AFC East",
+    "JAX": "AFC South"
+  },
+  "eliminated": ["MIA", "LAC", "TEN", "PHI", "NO", "ARI", "IND", "ATL", "BAL", "DAL", "NYJ", "LV", "HOU", "TB"]
+}

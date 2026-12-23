@@ -1,7 +1,7 @@
 {
   "week": 16,
   "season": 2026,
-  "generated": "2026-12-23T22:04:19Z",
+  "generated": "2026-12-23T22:16:19Z",
   "method": "Each source's 1-32 ballot is standardised to rank-standard-deviation units, pooled in a one-way random-effects model, and shrunk toward the panel mean (empirical Bayes), with uncertainty from both the residual disagreement and a bootstrap over sources. Full derivation in the post.",
   "movement": {
     "previousWeek": 15,
@@ -1748,7 +1748,9 @@
         "br-experts": 1,
         "usatoday-davis": 1,
         "nflcom-reynolds": 1
-      }
+      },
+      "playoffStatus": "clinched",
+      "clinchedDivision": "NFC West"
     },
     {
       "team": "Buffalo Bills",
@@ -1783,7 +1785,9 @@
         "br-experts": 2,
         "usatoday-davis": 2,
         "nflcom-reynolds": 2
-      }
+      },
+      "playoffStatus": "clinched",
+      "clinchedDivision": "AFC East"
     },
     {
       "team": "Chicago Bears",
@@ -1923,7 +1927,9 @@
         "br-experts": 7,
         "usatoday-davis": 8,
         "nflcom-reynolds": 6
-      }
+      },
+      "playoffStatus": "clinched",
+      "clinchedDivision": "AFC South"
     },
     {
       "team": "Minnesota Vikings",
@@ -2098,7 +2104,9 @@
         "br-experts": 11,
         "usatoday-davis": 12,
         "nflcom-reynolds": 11
-      }
+      },
+      "playoffStatus": "clinched",
+      "clinchedDivision": "NFC South"
     },
     {
       "team": "Los Angeles Rams",
@@ -2378,7 +2386,8 @@
         "br-experts": 21,
         "usatoday-davis": 17,
         "nflcom-reynolds": 19
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "New York Jets",
@@ -2413,7 +2422,8 @@
         "br-experts": 22,
         "usatoday-davis": 19,
         "nflcom-reynolds": 20
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Houston Texans",
@@ -2448,7 +2458,8 @@
         "br-experts": 19,
         "usatoday-davis": 21,
         "nflcom-reynolds": 23
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Tampa Bay Buccaneers",
@@ -2483,7 +2494,8 @@
         "br-experts": 23,
         "usatoday-davis": 23,
         "nflcom-reynolds": 21
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Dallas Cowboys",
@@ -2518,7 +2530,8 @@
         "br-experts": 20,
         "usatoday-davis": 28,
         "nflcom-reynolds": 24
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "New Orleans Saints",
@@ -2553,7 +2566,8 @@
         "br-experts": 28,
         "usatoday-davis": 22,
         "nflcom-reynolds": 25
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Atlanta Falcons",
@@ -2588,7 +2602,8 @@
         "br-experts": 25,
         "usatoday-davis": 24,
         "nflcom-reynolds": 22
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Baltimore Ravens",
@@ -2623,7 +2638,8 @@
         "br-experts": 24,
         "usatoday-davis": 27,
         "nflcom-reynolds": 27
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Tennessee Titans",
@@ -2658,7 +2674,8 @@
         "br-experts": 27,
         "usatoday-davis": 29,
         "nflcom-reynolds": 26
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Indianapolis Colts",
@@ -2693,7 +2710,8 @@
         "br-experts": 29,
         "usatoday-davis": 30,
         "nflcom-reynolds": 29
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Philadelphia Eagles",
@@ -2728,7 +2746,8 @@
         "br-experts": 26,
         "usatoday-davis": 31,
         "nflcom-reynolds": 28
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Arizona Cardinals",
@@ -2763,7 +2782,8 @@
         "br-experts": 30,
         "usatoday-davis": 25,
         "nflcom-reynolds": 30
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Los Angeles Chargers",
@@ -2798,7 +2818,8 @@
         "br-experts": 31,
         "usatoday-davis": 26,
         "nflcom-reynolds": 31
-      }
+      },
+      "playoffStatus": "eliminated"
     },
     {
       "team": "Miami Dolphins",
@@ -2833,7 +2854,8 @@
         "br-experts": 32,
         "usatoday-davis": 32,
         "nflcom-reynolds": 32
-      }
+      },
+      "playoffStatus": "eliminated"
     }
   ],
   "agreement": [
@@ -3058,6 +3080,32 @@
       "Tennessee Titans",
       "Houston Texans",
       "Jacksonville Jaguars"
+    ]
+  },
+  "playoffStatus": {
+    "asOf": "2026-12-23",
+    "source": "https://media.nfl.com/football-information/2026/playoff-scenarios/week-16-playoff-scenarios",
+    "clinched": {
+      "SF": "NFC West",
+      "CAR": "NFC South",
+      "BUF": "AFC East",
+      "JAX": "AFC South"
+    },
+    "eliminated": [
+      "ARI",
+      "ATL",
+      "BAL",
+      "DAL",
+      "HOU",
+      "IND",
+      "LAC",
+      "LV",
+      "MIA",
+      "NO",
+      "NYJ",
+      "PHI",
+      "TB",
+      "TEN"
     ]
   }
 }

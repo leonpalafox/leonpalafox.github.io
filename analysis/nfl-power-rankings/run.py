@@ -124,6 +124,11 @@ def collect_ballots(
                         user_agent=entry.get("user_agent") or None,
                     )
                     resolved_url = candidate
+                    if provenance in ("cache", "stale-cache"):
+                        # The cache is keyed by source id, so a hit proves the
+                        # *content*, not that this candidate URL exists. Prefer
+                        # the URL the cached page was actually fetched from.
+                        resolved_url = fetch.cached_url(cache_dir, source_id) or candidate
                     break
                 except fetch.FetchError as exc:
                     if verbose:
@@ -553,6 +558,36 @@ def main(argv: list[str] | None = None) -> int:
         playoffs=playoff_sim,
         weighted=blended,
     )
+    # --- playoff status: clinched / eliminated ------------------------------
+    # Not a model output. These are official league declarations, so they come
+    # from a small hand-maintained file (playoff-status.json) and are merged in
+    # here rather than derived. The season/week guard means a stale file cannot
+    # label a later week's table.
+    status_path = HERE / "playoff-status.json"
+    if status_path.exists():
+        status = json.loads(status_path.read_text(encoding="utf-8"))
+        if status.get("season") == season and status.get("week") == week:
+            clinched = status.get("clinched", {})
+            out = set(status.get("eliminated", []))
+            for team in site_bundle["teams"]:
+                abbr = team["abbr"]
+                if abbr in clinched:
+                    team["playoffStatus"] = "clinched"
+                    team["clinchedDivision"] = clinched[abbr]
+                elif abbr in out:
+                    team["playoffStatus"] = "eliminated"
+            site_bundle["playoffStatus"] = {
+                "asOf": status.get("asOf"),
+                "source": status.get("source"),
+                "clinched": clinched,
+                "eliminated": sorted(out),
+            }
+            if verbose:
+                print(f"\nplayoff status: {len(clinched)} clinched, {len(out)} eliminated "
+                      f"(as of {status.get('asOf')})")
+        else:
+            print("playoff-status.json is for a different week; ignored", file=sys.stderr)
+
     report.write_json(out_dir / "site-data.json", site_bundle)
 
     if not args.no_site:

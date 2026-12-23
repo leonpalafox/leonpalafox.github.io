@@ -101,6 +101,13 @@ def fetch(
                 if not html.strip():
                     raise FetchError(f"{source_id}: empty body from {url}")
                 path.write_text(html, encoding="utf-8")
+                # Remember which URL produced this cached copy. The cache is
+                # keyed by source id, so a cache hit can satisfy a different
+                # candidate URL than the one that was actually fetched.
+                try:
+                    path.with_suffix(".url").write_text(url, encoding="utf-8")
+                except OSError:
+                    pass
                 return html, "network"
         except urllib.error.HTTPError as exc:
             last_error = FetchError(f"{source_id}: HTTP {exc.code} for {url}")
@@ -115,6 +122,15 @@ def fetch(
     if path.exists():
         return path.read_text(encoding="utf-8"), "stale-cache"
     raise last_error or FetchError(f"{source_id}: unreachable")
+
+
+def cached_url(cache_dir: pathlib.Path, source_id: str) -> str | None:
+    """The URL a cached page was fetched from, if it was recorded."""
+    path = cache_path(cache_dir, source_id).with_suffix(".url")
+    try:
+        return path.read_text(encoding="utf-8").strip() or None
+    except OSError:
+        return None
 
 
 GOOGLEBOT_UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
