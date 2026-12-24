@@ -1,7 +1,7 @@
 {
   "week": 16,
   "season": 2026,
-  "generated": "2026-12-23T23:55:12Z",
+  "generated": "2026-12-24T00:10:18Z",
   "method": "Each source's 1-32 ballot is standardised to rank-standard-deviation units, pooled in a one-way random-effects model, and shrunk toward the panel mean (empirical Bayes), with uncertainty from both the residual disagreement and a bootstrap over sources. Full derivation in the post.",
   "movement": {
     "previousWeek": 15,
@@ -855,6 +855,340 @@
       "fieldChangedVsRankings": false,
       "nChangedVsRecords": 5,
       "nChangedVsRankings": 0
+    },
+    "projectedBracket": {
+      "conferences": {
+        "AFC": {
+          "seeds": [
+            {
+              "seed": 1,
+              "abbr": "BUF",
+              "record": "12-2",
+              "team": "Buffalo Bills",
+              "strength": 11.97
+            },
+            {
+              "seed": 2,
+              "abbr": "DEN",
+              "record": "11-3",
+              "team": "Denver Broncos",
+              "strength": 10.256
+            },
+            {
+              "seed": 3,
+              "abbr": "JAX",
+              "record": "10-4",
+              "team": "Jacksonville Jaguars",
+              "strength": 9.5
+            },
+            {
+              "seed": 4,
+              "abbr": "CIN",
+              "record": "9-5",
+              "team": "Cincinnati Bengals",
+              "strength": 7.568
+            },
+            {
+              "seed": 5,
+              "abbr": "KC",
+              "record": "9-5",
+              "team": "Kansas City Chiefs",
+              "strength": 7.576
+            },
+            {
+              "seed": 6,
+              "abbr": "NE",
+              "record": "8-6",
+              "team": "New England Patriots",
+              "strength": 5.963
+            },
+            {
+              "seed": 7,
+              "abbr": "CLE",
+              "record": "8-6",
+              "team": "Cleveland Browns",
+              "strength": 5.566
+            }
+          ],
+          "wildCardSlots": [
+            {
+              "type": "bye",
+              "abbr": "BUF",
+              "seed": 1,
+              "record": "12-2",
+              "team": "Buffalo Bills"
+            },
+            {
+              "type": "game",
+              "game": {
+                "home": "CIN",
+                "homeSeed": 4,
+                "away": "KC",
+                "awaySeed": 5,
+                "homeRecord": "9-5",
+                "awayRecord": "9-5",
+                "homeTeam": "Cincinnati Bengals",
+                "awayTeam": "Kansas City Chiefs",
+                "pHome": 0.5741,
+                "pAway": 0.4259,
+                "winner": "CIN"
+              }
+            },
+            {
+              "type": "game",
+              "game": {
+                "home": "DEN",
+                "homeSeed": 2,
+                "away": "CLE",
+                "awaySeed": 7,
+                "homeRecord": "11-3",
+                "awayRecord": "8-6",
+                "homeTeam": "Denver Broncos",
+                "awayTeam": "Cleveland Browns",
+                "pHome": 0.7067,
+                "pAway": 0.2933,
+                "winner": "DEN"
+              }
+            },
+            {
+              "type": "game",
+              "game": {
+                "home": "JAX",
+                "homeSeed": 3,
+                "away": "NE",
+                "awaySeed": 6,
+                "homeRecord": "10-4",
+                "awayRecord": "8-6",
+                "homeTeam": "Jacksonville Jaguars",
+                "awayTeam": "New England Patriots",
+                "pHome": 0.6759,
+                "pAway": 0.3241,
+                "winner": "JAX"
+              }
+            }
+          ],
+          "divisional": [
+            {
+              "home": "BUF",
+              "homeSeed": 1,
+              "away": "CIN",
+              "awaySeed": 4,
+              "homeRecord": "12-2",
+              "awayRecord": "9-5",
+              "homeTeam": "Buffalo Bills",
+              "awayTeam": "Cincinnati Bengals",
+              "pHome": 0.6992,
+              "pAway": 0.3008,
+              "winner": "BUF"
+            },
+            {
+              "home": "DEN",
+              "homeSeed": 2,
+              "away": "JAX",
+              "awaySeed": 3,
+              "homeRecord": "11-3",
+              "awayRecord": "10-4",
+              "homeTeam": "Denver Broncos",
+              "awayTeam": "Jacksonville Jaguars",
+              "pHome": 0.5968,
+              "pAway": 0.4032,
+              "winner": "DEN"
+            }
+          ],
+          "championship": {
+            "home": "BUF",
+            "homeSeed": 1,
+            "away": "DEN",
+            "awaySeed": 2,
+            "homeRecord": "12-2",
+            "awayRecord": "11-3",
+            "homeTeam": "Buffalo Bills",
+            "awayTeam": "Denver Broncos",
+            "pHome": 0.6247,
+            "pAway": 0.3753,
+            "winner": "BUF"
+          },
+          "champion": {
+            "abbr": "BUF",
+            "seed": 1,
+            "team": "Buffalo Bills",
+            "record": "12-2",
+            "strength": 11.97
+          }
+        },
+        "NFC": {
+          "seeds": [
+            {
+              "seed": 1,
+              "abbr": "SF",
+              "record": "13-1",
+              "team": "San Francisco 49ers",
+              "strength": 13.983
+            },
+            {
+              "seed": 2,
+              "abbr": "CHI",
+              "record": "11-3",
+              "team": "Chicago Bears",
+              "strength": 11.853
+            },
+            {
+              "seed": 3,
+              "abbr": "CAR",
+              "record": "8-6",
+              "team": "Carolina Panthers",
+              "strength": 7.505
+            },
+            {
+              "seed": 4,
+              "abbr": "NYG",
+              "record": "8-5-1",
+              "team": "New York Giants",
+              "strength": 7.176
+            },
+            {
+              "seed": 5,
+              "abbr": "DET",
+              "record": "11-3",
+              "team": "Detroit Lions",
+              "strength": 11.685
+            },
+            {
+              "seed": 6,
+              "abbr": "MIN",
+              "record": "10-4",
+              "team": "Minnesota Vikings",
+              "strength": 10.161
+            },
+            {
+              "seed": 7,
+              "abbr": "SEA",
+              "record": "9-5",
+              "team": "Seattle Seahawks",
+              "strength": 9.275
+            }
+          ],
+          "wildCardSlots": [
+            {
+              "type": "bye",
+              "abbr": "SF",
+              "seed": 1,
+              "record": "13-1",
+              "team": "San Francisco 49ers"
+            },
+            {
+              "type": "game",
+              "game": {
+                "home": "CAR",
+                "homeSeed": 3,
+                "away": "MIN",
+                "awaySeed": 6,
+                "homeRecord": "8-6",
+                "awayRecord": "10-4",
+                "homeTeam": "Carolina Panthers",
+                "awayTeam": "Minnesota Vikings",
+                "pHome": 0.4943,
+                "pAway": 0.5057,
+                "winner": "MIN"
+              }
+            },
+            {
+              "type": "game",
+              "game": {
+                "home": "CHI",
+                "homeSeed": 2,
+                "away": "SEA",
+                "awaySeed": 7,
+                "homeRecord": "11-3",
+                "awayRecord": "9-5",
+                "homeTeam": "Chicago Bears",
+                "awayTeam": "Seattle Seahawks",
+                "pHome": 0.6493,
+                "pAway": 0.3507,
+                "winner": "CHI"
+              }
+            },
+            {
+              "type": "game",
+              "game": {
+                "home": "NYG",
+                "homeSeed": 4,
+                "away": "DET",
+                "awaySeed": 5,
+                "homeRecord": "8-5-1",
+                "awayRecord": "11-3",
+                "homeTeam": "New York Giants",
+                "awayTeam": "Detroit Lions",
+                "pHome": 0.4384,
+                "pAway": 0.5616,
+                "winner": "DET"
+              }
+            }
+          ],
+          "divisional": [
+            {
+              "home": "SF",
+              "homeSeed": 1,
+              "away": "MIN",
+              "awaySeed": 6,
+              "homeRecord": "13-1",
+              "awayRecord": "10-4",
+              "homeTeam": "San Francisco 49ers",
+              "awayTeam": "Minnesota Vikings",
+              "pHome": 0.6837,
+              "pAway": 0.3163,
+              "winner": "SF"
+            },
+            {
+              "home": "CHI",
+              "homeSeed": 2,
+              "away": "DET",
+              "awaySeed": 5,
+              "homeRecord": "11-3",
+              "awayRecord": "11-3",
+              "homeTeam": "Chicago Bears",
+              "awayTeam": "Detroit Lions",
+              "pHome": 0.5794,
+              "pAway": 0.4206,
+              "winner": "CHI"
+            }
+          ],
+          "championship": {
+            "home": "SF",
+            "homeSeed": 1,
+            "away": "CHI",
+            "awaySeed": 2,
+            "homeRecord": "13-1",
+            "awayRecord": "11-3",
+            "homeTeam": "San Francisco 49ers",
+            "awayTeam": "Chicago Bears",
+            "pHome": 0.6366,
+            "pAway": 0.3634,
+            "winner": "SF"
+          },
+          "champion": {
+            "abbr": "SF",
+            "seed": 1,
+            "team": "San Francisco 49ers",
+            "record": "13-1",
+            "strength": 13.983
+          }
+        }
+      },
+      "superBowl": {
+        "home": "BUF",
+        "homeSeed": 1,
+        "away": "SF",
+        "awaySeed": 1,
+        "homeRecord": "12-2",
+        "awayRecord": "13-1",
+        "homeTeam": "Buffalo Bills",
+        "awayTeam": "San Francisco 49ers",
+        "pHome": 0.4392,
+        "pAway": 0.5608,
+        "winner": "SF"
+      },
+      "champion": "SF"
     }
   },
   "weighted": {

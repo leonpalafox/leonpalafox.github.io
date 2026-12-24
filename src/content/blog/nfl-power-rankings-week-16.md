@@ -1444,6 +1444,10 @@ Sixteen games in Week 16: every team plays, with a Christmas triple-header on Fr
   <h2 class="sb-headline" id="sb-headline">Loading…</h2>
   <p class="sb-lede" id="sb-lede"></p>
 
+  <h3 class="sb-sub">The bracket, if the season ended today</h3>
+  <p class="sb-note">The favourite advances in every game (bold) and its win probability is shown beside it. The NFL reseeds after the wild card round, so the No. 1 seed takes the lowest surviving seed: the wild-card slots are drawn in the order that feeds the divisional round. Seeds are the same blended-strength seedings the simulation uses; the Super Bowl is a neutral site.</p>
+  <div class="br-scroll" id="br-root"></div>
+
   <div class="sb-conferences" id="sb-conferences"></div>
 
   <h3 class="sb-sub">Wild card round</h3>
@@ -1761,6 +1765,121 @@ Sixteen games in Week 16: every team plays, with a Christmas triple-header on Fr
     }).join(', ') + '.';
 })();
 </script>
+<style>
+  .br-scroll { overflow-x: auto; margin: 0 0 4px; padding: 6px 0 2px; }
+  .br-svg { display: block; width: 100%; min-width: 600px; height: auto; }
+  .br-box { fill: #fff; stroke: #e0dcd4; stroke-width: 1; }
+  .br-winband { fill: rgba(31, 111, 67, 0.09); }
+  .br-team { font-size: 12px; font-weight: 500; fill: #6b6b6b; }
+  .br-seed { font-weight: 700; fill: #9a958d; }
+  .br-team.is-win { fill: #0a0a0a; font-weight: 700; }
+  .br-team.is-win .br-seed { fill: #1f6f43; }
+  .br-pct { font-size: 9.5px; fill: #9a958d; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .br-pct.is-win { fill: #0a0a0a; font-weight: 700; }
+  .br-line { fill: none; stroke: #c9c3b8; stroke-width: 1.2; }
+  .br-conf-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; fill: #0a0a0a; }
+  .br-round-label { font-size: 8.5px; letter-spacing: .12em; fill: #6b6b6b; }
+  .br-bye-tag { font-size: 8px; letter-spacing: .1em; fill: #9a958d; }
+  .br-champ-label { font-size: 8.5px; letter-spacing: .14em; fill: #6b6b6b; }
+  .br-champ { font-size: 19px; font-weight: 700; fill: #1f6f43; }
+</style>
+
+<script>
+(function () {
+  var d = (window.__POP_DATA__ && window.__POP_DATA__.playoffs) || null;
+  var pb = d && d.projectedBracket;
+  var root = document.getElementById('br-root');
+  if (!root) { return; }
+  if (!pb) { root.textContent = 'The bracket is unavailable in this edition.'; return; }
+
+  var W = 700;
+  var CW = 86;
+  var XA = [0, 100, 200];        // AFC wild card, divisional, conference
+  var XN = [614, 514, 414];      // NFC, mirrored
+  var SBX = 307;                  // 86 wide, centred on 350
+  var SLOT_Y = [66, 166, 266, 366];
+  var DIV_Y = [116, 316];
+  var CONF_Y = 216;
+
+  function pct(x) { return (x * 100).toFixed(1) + '%'; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function row(x, y, abbr, seed, p, win) {
+    return '<text class="br-team' + (win ? ' is-win' : '') + '" x="' + (x + 6) + '" y="' + y + '">' +
+        '<tspan class="br-seed">' + seed + '</tspan> ' + esc(abbr) + '</text>' +
+      '<text class="br-pct' + (win ? ' is-win' : '') + '" x="' + (x + CW - 5) + '" y="' + y + '" text-anchor="end">' + pct(p) + '</text>';
+  }
+
+  function card(x, cy, g) {
+    var y = cy - 20;
+    var homeWin = g.winner === g.home;
+    var band = homeWin
+      ? '<rect class="br-winband" x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (CW - 2) + '" height="19" rx="2"/>'
+      : '<rect class="br-winband" x="' + (x + 1) + '" y="' + (y + 20) + '" width="' + (CW - 2) + '" height="19" rx="2"/>';
+    return '<g class="br-game">' +
+      '<title>' + g.homeSeed + ' ' + esc(g.home) + ' (' + esc(g.homeRecord) + ') vs ' +
+        g.awaySeed + ' ' + esc(g.away) + ' (' + esc(g.awayRecord) + ') — projected winner ' + esc(g.winner) + '</title>' +
+      '<rect class="br-box" x="' + x + '" y="' + y + '" width="' + CW + '" height="40" rx="3"/>' + band +
+      row(x, y + 14, g.home, g.homeSeed, g.pHome, homeWin) +
+      row(x, y + 31, g.away, g.awaySeed, g.pAway, !homeWin) +
+      '</g>';
+  }
+
+  function byeCard(x, cy, slot) {
+    return '<g class="br-game">' +
+      '<title>' + slot.seed + ' ' + esc(slot.abbr) + ' — first-round bye</title>' +
+      '<rect class="br-box" x="' + x + '" y="' + (cy - 12) + '" width="' + CW + '" height="24" rx="3"/>' +
+      '<text class="br-team is-win" x="' + (x + 6) + '" y="' + (cy + 4) + '"><tspan class="br-seed">' + slot.seed + '</tspan> ' + esc(slot.abbr) + '</text>' +
+      '<text class="br-bye-tag" x="' + (x + CW - 5) + '" y="' + (cy + 4) + '" text-anchor="end">BYE</text>' +
+      '</g>';
+  }
+
+  // Bracket lines: from the two source cards to the midpoint, a vertical join,
+  // then into the next-round card.
+  function wire(sx, y1, y2, tx, ty) {
+    var mid = (sx + tx) / 2;
+    return '<path class="br-line" d="M' + sx + ' ' + y1 + ' H' + mid + ' M' + sx + ' ' + y2 + ' H' + mid +
+      ' M' + mid + ' ' + y1 + ' V' + y2 + ' M' + mid + ' ' + ty + ' H' + tx + '"/>';
+  }
+
+  var p = [];
+  p.push('<text class="br-conf-label" x="0" y="16">AFC</text>');
+  p.push('<text class="br-conf-label" x="' + W + '" y="16" text-anchor="end">NFC</text>');
+  [[43, 'WILD CARD'], [143, 'DIVISIONAL'], [243, 'CONFERENCE'], [350, 'SUPER BOWL'],
+   [457, 'CONFERENCE'], [557, 'DIVISIONAL'], [657, 'WILD CARD']].forEach(function (l) {
+    p.push('<text class="br-round-label" x="' + l[0] + '" y="40" text-anchor="middle">' + l[1] + '</text>');
+  });
+
+  ['AFC', 'NFC'].forEach(function (conf) {
+    var c = pb.conferences[conf];
+    var xs = conf === 'AFC' ? XA : XN;
+    c.wildCardSlots.forEach(function (slot, i) {
+      var cy = SLOT_Y[i];
+      p.push(slot.type === 'bye' ? byeCard(xs[0], cy, slot) : card(xs[0], cy, slot.game));
+    });
+    c.divisional.forEach(function (g, i) { p.push(card(xs[1], DIV_Y[i], g)); });
+    p.push(card(xs[2], CONF_Y, c.championship));
+  });
+
+  // AFC connectors (left to centre)
+  for (var i = 0; i < 2; i++) { p.push(wire(86, SLOT_Y[2 * i], SLOT_Y[2 * i + 1], 100, DIV_Y[i])); }
+  p.push(wire(186, DIV_Y[0], DIV_Y[1], 200, CONF_Y));
+  p.push('<path class="br-line" d="M286 ' + CONF_Y + ' H' + SBX + '"/>');
+  // NFC connectors (right to centre)
+  for (var j = 0; j < 2; j++) { p.push(wire(614, SLOT_Y[2 * j], SLOT_Y[2 * j + 1], 600, DIV_Y[j])); }
+  p.push(wire(514, DIV_Y[0], DIV_Y[1], 500, CONF_Y));
+  p.push('<path class="br-line" d="M414 ' + CONF_Y + ' H' + (SBX + CW) + '"/>');
+
+  p.push(card(SBX, CONF_Y, pb.superBowl));
+  p.push('<text class="br-champ-label" x="350" y="262" text-anchor="middle">PROJECTED CHAMPION</text>');
+  p.push('<text class="br-champ" x="350" y="286" text-anchor="middle">' + esc(pb.champion) + '</text>');
+
+  root.innerHTML = '<svg class="br-svg" viewBox="0 0 ' + W + ' 430" role="img" ' +
+    'aria-label="Projected NFL playoff bracket: AFC and NFC wild card, divisional round, conference championship and Super Bowl. The favourite advances in every game." ' +
+    'xmlns="http://www.w3.org/2000/svg">' + p.join('') + '</svg>';
+})();
+</script>
+
 <a id="season"></a>
 
 ## If the season plays out

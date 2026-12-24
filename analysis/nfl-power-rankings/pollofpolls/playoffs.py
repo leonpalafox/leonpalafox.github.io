@@ -444,3 +444,106 @@ def simulate(
             for conf, field in fields.items()
         },
     }
+
+
+def projected_bracket(sim: dict) -> dict:
+    """One drawn bracket from the simulation's seedings: favourites advance.
+
+    Not a new model -- it is the simulation's own seeds, strengths and prices,
+    used to pick the single most likely path through the bracket. Wild-card
+    games use the exact prices from ``sim["wildCard"]``; later rounds recompute
+    the same normal margin from the same blended strength and home field. The
+    bye team hosts the lowest surviving seed, as in the NFL rule the simulation
+    follows, so the wild-card slots are returned in tree order: slots 0 and 1
+    feed the first divisional game, slots 2 and 3 the second.
+    """
+    hf = sim["homeField"]
+    sigma = sim["sigma"]
+
+    def prob(home_strength: float, away_strength: float, neutral: bool = False) -> float:
+        margin = home_strength - away_strength + (0.0 if neutral else hf)
+        return headtohead.normal_cdf(margin / sigma)
+
+    out: dict = {"conferences": {}, "superBowl": None, "champion": None}
+    conference_champions: dict[str, dict] = {}
+    # Global lookups: the Super Bowl crosses conferences.
+    strength = {t["abbr"]: t["strength"] for ts in sim["conferences"].values() for t in ts}
+    seed_of = {t["abbr"]: t["seed"] for ts in sim["conferences"].values() for t in ts}
+    team_of = {t["abbr"]: t["team"] for ts in sim["conferences"].values() for t in ts}
+    record_of = {t["abbr"]: t["record"] for ts in sim["conferences"].values() for t in ts}
+
+    for conf in sorted(sim["conferences"]):
+        seeds = {t["seed"]: t for t in sim["conferences"][conf]}
+
+        def game(home_abbr: str, away_abbr: str, *, neutral: bool = False,
+                 p_home: float | None = None) -> dict:
+            if p_home is None:
+                p_home = prob(strength[home_abbr], strength[away_abbr], neutral=neutral)
+            p_home = round(p_home, 4)
+            winner = home_abbr if p_home >= 0.5 else away_abbr
+            return {
+                "home": home_abbr, "homeSeed": seed_of[home_abbr],
+                "away": away_abbr, "awaySeed": seed_of[away_abbr],
+                "homeRecord": record_of[home_abbr], "awayRecord": record_of[away_abbr],
+                "homeTeam": team_of[home_abbr], "awayTeam": team_of[away_abbr],
+                "pHome": p_home, "pAway": round(1.0 - p_home, 4),
+                "winner": winner,
+            }
+
+        # Wild card round: the simulation's exact prices. The favourite is the
+        # side the model gives better than 50% to -- not always the home team.
+        wc = []
+        for g in sim["wildCard"][conf]:
+            wc.append(game(g["homeAbbr"], g["awayAbbr"], p_home=g["pHome"]))
+        wc_winners = sorted(seed_of[g["winner"]] for g in wc)   # three seeds, ascending
+
+        # Divisional round, by the NFL's reseeding: the No. 1 seed hosts the
+        # lowest surviving seed; the other two survivors meet.
+        div0 = game(seeds[1]["abbr"], seeds[wc_winners[-1]]["abbr"])
+        div1 = game(seeds[wc_winners[0]]["abbr"], seeds[wc_winners[1]]["abbr"])
+
+        # Conference championship: higher seed hosts.
+        finalists = sorted([seed_of[div0["winner"]], seed_of[div1["winner"]]])
+        conf_game = game(seeds[finalists[0]]["abbr"], seeds[finalists[1]]["abbr"])
+        champ = conf_game["winner"]
+        conference_champions[conf] = {
+            "abbr": champ, "seed": seed_of[champ], "team": team_of[champ],
+            "record": record_of[champ], "strength": strength[champ],
+        }
+
+        # Tree order for drawing: the bye, then the game whose winner it meets,
+        # then the other two. Slots 0-1 feed div0, slots 2-3 feed div1.
+        def slot_for(winner_seed: int) -> dict:
+            for g in wc:
+                if seed_of[g["winner"]] == winner_seed:
+                    return {"type": "game", "game": g}
+            raise KeyError(winner_seed)
+
+        slots = [
+            {"type": "bye", "abbr": seeds[1]["abbr"], "seed": 1,
+             "record": seeds[1]["record"], "team": seeds[1]["team"]},
+            slot_for(wc_winners[-1]),
+            slot_for(wc_winners[0]),
+            slot_for(wc_winners[1]),
+        ]
+
+        out["conferences"][conf] = {
+            "seeds": [
+                {"seed": t["seed"], "abbr": t["abbr"], "record": t["record"],
+                 "team": t["team"], "strength": t["strength"]}
+                for t in sim["conferences"][conf]
+            ],
+            "wildCardSlots": slots,
+            "divisional": [div0, div1],
+            "championship": conf_game,
+            "champion": conference_champions[conf],
+        }
+
+    confs = sorted(conference_champions)
+    if len(confs) == 2:
+        left, right = conference_champions[confs[0]], conference_champions[confs[1]]
+        sb = game(left["abbr"], right["abbr"], neutral=True)
+        out["superBowl"] = sb
+        out["champion"] = sb["winner"]
+
+    return out

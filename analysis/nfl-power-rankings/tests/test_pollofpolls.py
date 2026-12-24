@@ -930,5 +930,57 @@ class TestSeasonSim(unittest.TestCase):
         self.assertEqual(a["teams"], b["teams"])
 
 
+class TestProjectedBracket(unittest.TestCase):
+    """The drawn bracket: favourites advance, and the tree is internally consistent."""
+
+    REPO = pathlib.Path(__file__).resolve().parents[3]
+
+    def _bundle(self):
+        data_dir = self.REPO / "src" / "data"
+        bundles = []
+        for path in sorted(data_dir.glob("nfl-power-rankings-20*-wk*.json")):
+            try:
+                b = json.loads(path.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            if "projectedBracket" in b.get("playoffs", {}):
+                bundles.append(b)
+        if not bundles:
+            self.skipTest("no bundle with a projectedBracket yet")
+        return max(bundles, key=lambda b: b["week"])
+
+    def test_favourite_always_advances(self):
+        pb = self._bundle()["playoffs"]["projectedBracket"]
+        games = [g for c in pb["conferences"].values() for g in c["divisional"] + [c["championship"]]]
+        games.append(pb["superBowl"])
+        for c in pb["conferences"].values():
+            games += [s["game"] for s in c["wildCardSlots"] if s["type"] == "game"]
+        for g in games:
+            self.assertIn(g["winner"], (g["home"], g["away"]))
+            winner_p = g["pHome"] if g["winner"] == g["home"] else g["pAway"]
+            self.assertGreaterEqual(winner_p, 0.5)
+            self.assertAlmostEqual(g["pHome"] + g["pAway"], 1.0, places=3)
+
+    def test_tree_is_complete(self):
+        pb = self._bundle()["playoffs"]["projectedBracket"]
+        for conf, c in pb["conferences"].items():
+            slots = c["wildCardSlots"]
+            self.assertEqual(len(slots), 4)
+            self.assertEqual(slots[0]["type"], "bye")
+            teams = {slots[0]["abbr"]}
+            for slot in slots[1:]:
+                teams |= {slot["game"]["home"], slot["game"]["away"]}
+            self.assertEqual(len(teams), 7, f"{conf} should have seven distinct seeds")
+            # The bye meets the winner of slot 1; slots 2 and 3 feed the other game.
+            self.assertEqual(c["divisional"][0]["home"], slots[0]["abbr"])
+            self.assertEqual(c["divisional"][0]["away"], slots[1]["game"]["winner"])
+            self.assertEqual(c["divisional"][1]["home"], slots[2]["game"]["winner"])
+            self.assertEqual(c["divisional"][1]["away"], slots[3]["game"]["winner"])
+            self.assertEqual(c["championship"]["winner"], c["champion"]["abbr"])
+        self.assertEqual(pb["superBowl"]["home"], pb["conferences"]["AFC"]["champion"]["abbr"])
+        self.assertEqual(pb["superBowl"]["away"], pb["conferences"]["NFC"]["champion"]["abbr"])
+        self.assertEqual(pb["champion"], pb["superBowl"]["winner"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

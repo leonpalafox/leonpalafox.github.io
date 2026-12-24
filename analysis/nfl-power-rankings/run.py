@@ -542,6 +542,9 @@ def main(argv: list[str] | None = None) -> int:
             weight=playoff_sim["weight"],
             record_model=blended["recordModel"] if blended else None,
         )
+        # One drawn bracket for the page: the same seeds, strengths and prices,
+        # with the favourite advancing in every game (the "chalk" path).
+        playoff_sim["projectedBracket"] = playoffs.projected_bracket(playoff_sim)
         if verbose:
             leader = playoff_sim["teams"][0]
             print(f"\npath to the Super Bowl ({playoff_sim['nSims']:,} brackets, seed {playoff_sim['seed']}, "

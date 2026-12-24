@@ -257,6 +257,25 @@ modelled (record, then blended strength) and strengths are held at the week's
 values (no injuries, no rest). `--season-sims` sets the run count (default
 20,000).
 
+### The drawn bracket (`playoffs.projected_bracket`)
+
+`playoff_sim["projectedBracket"]` feeds the March-Madness-style SVG in the
+"Path to the Super Bowl" section. It is the same seeds, strengths and prices
+with the **favourite advancing in every game**:
+
+- the four wild-card games per conference use the exact prices from
+  `sim["wildCard"]`; later rounds recompute the same normal margin
+- the wild-card slots are returned in **tree order** because the NFL reseeds:
+  slot 0 is the bye, slot 1 the game whose winner it meets (the lowest surviving
+  seed), slots 2-3 feed the other divisional game
+- `pHome`/`pAway` are the model's win probabilities; `winner` is the side at or
+  above 0.5
+
+The SVG (`viewBox 0 0 700 430`, drawn by inline JS from the bundle) lays the
+AFC down the left and the NFC down the right, with the Super Bowl and projected
+champion in the middle. It scales to the column (`min-width: 600px`) and
+scrolls on narrow screens.
+
 ## Adding or changing sources
 
 `SOURCES.md` is the operating manual: the full inventory, per-source structure
